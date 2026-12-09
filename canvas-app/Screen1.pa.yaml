@@ -1,0 +1,499 @@
+Screens:
+  Screen1:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - ScreenContainer1:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(241, 245, 249, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.Semilight
+                  Fill: =RGBA(15, 23, 42, 1)
+                  FillPortions: =0
+                  Height: =72
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =72
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =If(Screen1.Width >= 960, 40, 16)
+                  PaddingRight: =If(Screen1.Width >= 960, 40, 16)
+                  PaddingTop: =8
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conS1Nav:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =48
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =48
+                        LayoutMinWidth: =200
+                        Visible: =Screen1.Width >= 760
+                        Width: =416
+                      Children:
+                        - btnS1NavKb:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Knowledge base"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =RGBA(226, 232, 240, 1)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: =Notify("Sign in to browse the IT knowledge base.", NotificationType.Information)
+                              Size: =14
+                              Text: ="Knowledge Base"
+                              Width: =136
+                        - btnS1NavStatus:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="System status"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =RGBA(226, 232, 240, 1)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: =Notify("All core IT services are operational.", NotificationType.Success)
+                              Size: =14
+                              Text: ="System Status"
+                              Width: =128
+                        - btnS1NavContact:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Contact IT"
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =RGBA(56, 189, 248, 1)
+                              Color: =RGBA(255, 255, 255, 1)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Notify("IT Service Desk: ext. 4357 · Mon–Fri, 8am–6pm.", NotificationType.Information)
+                              Size: =14
+                              Text: ="Contact IT"
+                              Width: =128
+                  - conS1Brand:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =48
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =48
+                        LayoutMinWidth: =200
+                        Width: =280
+                      Children:
+                        - icoS1Logo:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="IT Service Desk logo"
+                              Fill: =RGBA(2, 132, 199, 1)
+                              Height: =40
+                              Icon: ="Shield"
+                              IconColor: =RGBA(255, 255, 255, 1)
+                              IconStyle: =IconStyle.Filled
+                              LayoutMinHeight: =40
+                              LayoutMinWidth: =40
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Width: =40
+                        - txtS1Brand:
+                            Control: ModernText
+                            Properties:
+                              Color: =RGBA(255, 255, 255, 1)
+                              FillPortions: =1
+                              FontWeight: =FontWeight.Bold
+                              Height: =40
+                              LayoutMinWidth: =120
+                              Size: =19
+                              Text: ="IT Service Desk"
+                              Wrap: =false
+            - MainContainer1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Screen1.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                  LayoutMinHeight: =If(Screen1.Width >= 960, 680, 960)
+                  LayoutMinWidth: =16
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conS1LoginPane:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(241, 245, 249, 1)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =680
+                        LayoutMinWidth: =If(Screen1.Width >= 960, 480, 0)
+                        PaddingBottom: =32
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =32
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - conS1LoginCard:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =RGBA(226, 232, 240, 1)
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.Regular
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(IsBlank(locError), 564, 610)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =564
+                              LayoutMinWidth: =240
+                              PaddingBottom: =32
+                              PaddingLeft: =32
+                              PaddingRight: =32
+                              PaddingTop: =32
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              Width: =Min(420, Parent.Width - 32)
+                            Children:
+                              - txtS1LoginTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(15, 23, 42, 1)
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =40
+                                    LayoutMinWidth: =120
+                                    Size: =26
+                                    Text: ="Sign in"
+                              - txtS1LoginSub:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(71, 85, 105, 1)
+                                    Height: =44
+                                    LayoutMinWidth: =120
+                                    Size: =14
+                                    Text: ="Use your company account to access the IT portal."
+                                    VerticalAlign: =VerticalAlign.Top
+                              - txtS1UserLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(15, 23, 42, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =24
+                                    LayoutMinHeight: =24
+                                    LayoutMinWidth: =120
+                                    Size: =13
+                                    Text: ="Username or email"
+                              - inpS1Username:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Username or email"
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =120
+                                    OnChange: |-
+                                      =UpdateContext({locError: Blank()})
+                                    Placeholder: ="name@company.com"
+                                    Required: =true
+                                    ValidationState: =If(locSubmitted && IsBlank(Trim(Self.Text)), ValidationState.Error, ValidationState.None)
+                              - txtS1PassLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(15, 23, 42, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =24
+                                    LayoutMinHeight: =24
+                                    LayoutMinWidth: =120
+                                    Size: =13
+                                    Text: ="Password"
+                              - inpS1Password:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Password"
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =120
+                                    OnChange: |-
+                                      =UpdateContext({locError: Blank()})
+                                    Placeholder: ="Enter your password"
+                                    Required: =true
+                                    Type: =TextInputType.Password
+                                    ValidationState: =If(locSubmitted && IsBlank(Self.Text), ValidationState.Error, ValidationState.None)
+                              - conS1Options:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =36
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =120
+                                  Children:
+                                    - chkS1Remember:
+                                        Control: ModernCheckbox
+                                        Properties:
+                                          AccessibleLabel: ="Remember me on this device"
+                                          Height: =36
+                                          Label: ="Remember me"
+                                          LayoutMinHeight: =36
+                                          LayoutMinWidth: =110
+                                          Width: =124
+                                    - btnS1Forgot:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Forgot password"
+                                          Appearance: =ButtonAppearance.Subtle
+                                          Color: =RGBA(2, 132, 199, 1)
+                                          Height: =36
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =36
+                                          LayoutMinWidth: =110
+                                          OnSelect: =Notify("To reset your password, contact the IT Service Desk at ext. 4357.", NotificationType.Information)
+                                          Size: =13
+                                          Text: ="Forgot password?"
+                                          Width: =136
+                              - txtS1Error:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(185, 28, 28, 1)
+                                    Fill: =RGBA(254, 226, 226, 1)
+                                    Height: =36
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =120
+                                    PaddingLeft: =12
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =13
+                                    Text: =locError
+                                    Visible: =!IsBlank(locError)
+                              - btnS1SignIn:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Sign in"
+                                    BasePaletteColor: =RGBA(2, 132, 199, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Icon: ="ArrowRight"
+                                    Layout: =ButtonLayout.IconAfter
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =120
+                                    OnSelect: |-
+                                      =UpdateContext({locSubmitted: true});
+                                      If(
+                                          IsBlank(Trim(inpS1Username.Text)) || IsBlank(inpS1Password.Text),
+                                          UpdateContext({locError: "Enter both your username and password."}),
+                                          UpdateContext({locError: Blank(), locSubmitted: false});
+                                          Notify("Sign-in submitted for " & Trim(inpS1Username.Text) & ".", NotificationType.Success)
+                                      )
+                                    Size: =15
+                                    Text: ="Sign in"
+                              - txtS1Or:
+                                  Control: ModernText
+                                  Properties:
+                                    Align: =Align.Center
+                                    Color: =RGBA(100, 116, 139, 1)
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =120
+                                    PaddingBottom: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="or"
+                              - btnS1Sso:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Continue with company single sign-on"
+                                    Appearance: =ButtonAppearance.Outline
+                                    Height: =44
+                                    Icon: ="Person"
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =120
+                                    OnSelect: =Notify("You're signed in with your Microsoft account as " & User().FullName & " (" & User().Email & ").", NotificationType.Success)
+                                    Size: =14
+                                    Text: ="Continue with company SSO"
+                              - txtS1HelpNote:
+                                  Control: ModernText
+                                  Properties:
+                                    Align: =Align.Center
+                                    Color: =RGBA(100, 116, 139, 1)
+                                    Height: =36
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =120
+                                    Size: =12
+                                    Text: ="Need access? Contact the IT Service Desk · ext. 4357"
+                  - conS1Hero:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(15, 23, 42, 1)
+                        FillPortions: =If(Screen1.Width >= 960, 1, 0)
+                        Height: =280
+                        LayoutMinHeight: =280
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - imgS1Hero:
+                            Control: Image
+                            Properties:
+                              AccessibleLabel: ="Server room with illuminated network equipment"
+                              Height: =Parent.Height
+                              Image: ="https://cdn.hubblecontent.osi.office.net/m365content/publish/25474d7b-2fd0-4f14-b751-5d4e3c787e97/thumbnails/xlarge.jpg"
+                              ImagePosition: =ImagePosition.Fill
+                              Width: =Parent.Width
+                        - conS1HeroShade:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(15, 23, 42, 0.78)
+                              Height: =Parent.Height
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =Parent.Width
+                        - txtS1HeroEyebrow:
+                            Control: ModernText
+                            Properties:
+                              Color: =RGBA(56, 189, 248, 1)
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              Size: =13
+                              Text: ="INFORMATION TECHNOLOGY DEPARTMENT"
+                              Width: =Min(Parent.Width - 2 * Self.X, 560)
+                              Wrap: =false
+                              X: =If(Screen1.Width >= 960, 56, 24)
+                              Y: =(Parent.Height - If(Screen1.Width >= 960, 340, 140)) / 2
+                        - txtS1HeroTitle:
+                            Control: ModernText
+                            Properties:
+                              Color: =RGBA(255, 255, 255, 1)
+                              FontWeight: =FontWeight.Bold
+                              Height: =If(Screen1.Width >= 960, 104, 96)
+                              Size: =If(Screen1.Width >= 960, 38, 26)
+                              Text: ="Everything IT, one secure sign-in."
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =Min(Parent.Width - 2 * Self.X, 560)
+                              X: =txtS1HeroEyebrow.X
+                              Y: =txtS1HeroEyebrow.Y + txtS1HeroEyebrow.Height + 8
+                        - txtS1HeroBody:
+                            Control: ModernText
+                            Properties:
+                              Color: =RGBA(226, 232, 240, 1)
+                              Height: =80
+                              Size: =16
+                              Text: ="Raise tickets, track requests, manage devices and browse the knowledge base from the IT Service Desk portal."
+                              VerticalAlign: =VerticalAlign.Top
+                              Visible: =Screen1.Width >= 960
+                              Width: =Min(Parent.Width - 2 * Self.X, 520)
+                              X: =txtS1HeroEyebrow.X
+                              Y: =txtS1HeroTitle.Y + txtS1HeroTitle.Height + 12
+                        - txtS1HeroPoints:
+                            Control: ModernText
+                            Properties:
+                              Color: =RGBA(186, 230, 253, 1)
+                              FontWeight: =FontWeight.Semibold
+                              Height: =96
+                              Text: ="✓  24/7 incident reporting" & Char(10) & "✓  Software and hardware requests" & Char(10) & "✓  Live status of IT services"
+                              VerticalAlign: =VerticalAlign.Top
+                              Visible: =Screen1.Width >= 960
+                              Width: =Min(Parent.Width - 2 * Self.X, 520)
+                              X: =txtS1HeroEyebrow.X
+                              Y: =txtS1HeroBody.Y + txtS1HeroBody.Height + 16
+            - FooterContainer1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(15, 23, 42, 1)
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =56
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =If(Screen1.Width >= 960, 40, 16)
+                  PaddingRight: =If(Screen1.Width >= 960, 40, 16)
+                  PaddingTop: =8
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - txtS1FooterLinks:
+                      Control: ModernText
+                      Properties:
+                        Align: =Align.Right
+                        Color: =RGBA(148, 163, 184, 1)
+                        Size: =12
+                        Text: ="Privacy  ·  Acceptable Use  ·  Accessibility"
+                        Visible: =Screen1.Width >= 760
+                        Width: =300
+                        Wrap: =false
+                  - txtS1Copyright:
+                      Control: ModernText
+                      Properties:
+                        Color: =RGBA(148, 163, 184, 1)
+                        FillPortions: =1
+                        Size: =12
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Wrap: =false
