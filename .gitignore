@@ -1,0 +1,4 @@
+.env
+.dataverse/
+__pycache__/
+*.pyc
