@@ -13,6 +13,7 @@ import argparse
 import sys
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
@@ -377,7 +378,7 @@ ARTICLES = [
 
 
 def ensure_row(dv, entity_set, name, body):
-    safe = name.replace("'", "''")
+    safe = quote(name.replace("'", "''"), safe="")
     rows = dv.get_all(f"{entity_set}?$select=itd_name&$filter=itd_name eq '{safe}'")
     if rows:
         return False
@@ -389,7 +390,7 @@ def seed(dv, admin_email):
     who = dv.req("GET", "WhoAmI")
     me = dv.req("GET", f"systemusers({who['UserId']})?$select=fullname,internalemailaddress,domainname")
     email = admin_email or me.get("internalemailaddress") or me.get("domainname")
-    rows = dv.get_all(f"itd_portalusers?$select=itd_email&$filter=itd_email eq '{email}'")
+    rows = dv.get_all(f"itd_portalusers?$select=itd_email&$filter=itd_email eq '{quote(email, safe='@')}'")
     if not rows:
         dv.req("POST", "itd_portalusers", {"itd_name": me.get("fullname") or email, "itd_email": email,
                                            "itd_portalrole": OPT + 2, "itd_accessstatus": OPT,

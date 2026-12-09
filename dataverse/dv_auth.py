@@ -16,13 +16,13 @@ CACHE_DIR = Path(os.environ.get("DATAVERSE_TOKEN_CACHE_DIR", Path(__file__).reso
 CACHE_FILE = CACHE_DIR / "msal_cache.json"
 
 
-def _app():
+def _app(client_id=None):
     CACHE_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
     (CACHE_DIR / ".gitignore").write_text("*\n")
     cache = msal.SerializableTokenCache()
     if CACHE_FILE.exists():
         cache.deserialize(CACHE_FILE.read_text())
-    app = msal.PublicClientApplication(CLIENT_ID, authority=AUTHORITY, token_cache=cache)
+    app = msal.PublicClientApplication(client_id or CLIENT_ID, authority=AUTHORITY, token_cache=cache)
     return app, cache
 
 
@@ -34,8 +34,12 @@ def _save(cache):
 
 def get_token(resource: str) -> str:
     """Return an access token for a Dataverse resource URL, signing in with device code if needed."""
-    scope = [resource.rstrip("/") + "/user_impersonation"]
-    app, cache = _app()
+    return get_token_for_scopes([resource.rstrip("/") + "/user_impersonation"])
+
+
+def get_token_for_scopes(scope, client_id=None) -> str:
+    """Return an access token for the given scopes, signing in with device code if needed."""
+    app, cache = _app(client_id)
     result = None
     for account in app.get_accounts():
         result = app.acquire_token_silent(scope, account=account)
