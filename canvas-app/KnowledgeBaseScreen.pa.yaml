@@ -851,7 +851,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                Width: =Parent.TemplateWidth
+                                                Width: =galKbArticles.TemplateWidth
                                                 Height: =Parent.TemplateHeight
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
