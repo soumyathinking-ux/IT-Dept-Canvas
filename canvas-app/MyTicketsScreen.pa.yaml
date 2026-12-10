@@ -132,7 +132,6 @@ Screens:
                                     AlignInContainer: =AlignInContainer.Center
                                     Badge: =PresenceBadge.None
                                     Height: =36
-                                    Image: =User().Image
                                     LayoutMinHeight: =36
                                     LayoutMinWidth: =36
                                     Name: =Coalesce(gblPortalUser.'Full Name', User().FullName)
