@@ -128,7 +128,6 @@ Screens:
                                     Badge: =PresenceBadge.None
                                     FillPortions: =0
                                     Height: =36
-                                    Image: =User().Image
                                     LayoutMinHeight: =36
                                     LayoutMinWidth: =36
                                     Name: =Coalesce(gblPortalUser.'Full Name', User().FullName)

@@ -281,7 +281,6 @@ Screens:
                                           Badge: =PresenceBadge.None
                                           FillPortions: =0
                                           Height: =If(LoginScreen.Width >= 480, 48, 40)
-                                          Image: =User().Image
                                           LayoutMinHeight: =If(LoginScreen.Width >= 480, 48, 40)
                                           LayoutMinWidth: =If(LoginScreen.Width >= 480, 48, 40)
                                           Name: =User().FullName
