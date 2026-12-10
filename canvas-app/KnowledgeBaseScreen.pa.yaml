@@ -5,7 +5,8 @@ Screens:
       LoadingSpinner: =LoadingSpinner.Data
       LoadingSpinnerColor: =nfColorSky
       OnVisible: |-
-        =If(!IsBlank(gblKbFocusArticle),
+        =UpdateContext({locKbAll: Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes)});
+        If(!IsBlank(gblKbFocusArticle),
           UpdateContext({locKbArticle: gblKbFocusArticle, locKbCategory: Blank(), locKbReading: true});
           Reset(inpKbSearch);
           Set(gblKbFocusArticle, Blank()))
@@ -711,7 +712,7 @@ Screens:
                                           Text: |-
                                             =With({q: Trim(inpKbSearch.Text)},
                                               With({n: CountRows(Filter(
-                                                  Sort(Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes && (IsBlank(locKbCategory) || Category = locKbCategory)), Title, SortOrder.Ascending),
+                                                  Sort(Filter(locKbAll, IsBlank(locKbCategory) || Category = locKbCategory), Title, SortOrder.Ascending),
                                                   IsBlank(q) || q in Title || q in Summary))},
                                                 "Showing " & n & If(n = 1, " article", " articles") &
                                                 If(IsBlank(locKbCategory), " · All categories", " · " & Text(locKbCategory)) &
@@ -795,7 +796,7 @@ Screens:
                                           Items: |-
                                             =With({q: Trim(inpKbSearch.Text)},
                                               Filter(
-                                                Sort(Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes && (IsBlank(locKbCategory) || Category = locKbCategory)), Title, SortOrder.Ascending),
+                                                Sort(Filter(locKbAll, IsBlank(locKbCategory) || Category = locKbCategory), Title, SortOrder.Ascending),
                                                 IsBlank(q) || q in Title || q in Summary))
                                           TabIndex: =0
                                           TemplatePadding: =0
@@ -803,7 +804,7 @@ Screens:
                                           Visible: |-
                                             =With({q: Trim(inpKbSearch.Text)},
                                               CountRows(Filter(
-                                                Sort(Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes && (IsBlank(locKbCategory) || Category = locKbCategory)), Title, SortOrder.Ascending),
+                                                Sort(Filter(locKbAll, IsBlank(locKbCategory) || Category = locKbCategory), Title, SortOrder.Ascending),
                                                 IsBlank(q) || q in Title || q in Summary)) > 0)
                                         Children:
                                           - conKbArticleRow:
@@ -972,7 +973,7 @@ Screens:
                                           Visible: |-
                                             =With({q: Trim(inpKbSearch.Text)},
                                               CountRows(Filter(
-                                                Sort(Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes && (IsBlank(locKbCategory) || Category = locKbCategory)), Title, SortOrder.Ascending),
+                                                Sort(Filter(locKbAll, IsBlank(locKbCategory) || Category = locKbCategory), Title, SortOrder.Ascending),
                                                 IsBlank(q) || q in Title || q in Summary)) = 0)
                                         Children:
                                           - conKbListEmptyIcon:
