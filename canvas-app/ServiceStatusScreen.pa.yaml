@@ -19,44 +19,38 @@ Screens:
           Control: GroupContainer
           Variant: AutoLayout
           Properties:
-            Width: =Parent.Width
-            Height: =Parent.Height
-            LayoutMinWidth: =0
-            LayoutMinHeight: =0
-            LayoutDirection: =LayoutDirection.Vertical
-            LayoutAlignItems: =LayoutAlignItems.Stretch
-            LayoutOverflowY: =LayoutOverflow.Scroll
-            LayoutGap: =0
             Fill: =nfColorPage
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
           Children:
             - conStatHeader:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Vertical
-                  LayoutAlignItems: =LayoutAlignItems.Stretch
-                  LayoutGap: =0
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
-                  FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  Height: =116
                   Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =116
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
                 Children:
                   - conStatTopBar:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                        LayoutAlignItems: =LayoutAlignItems.Center
-                        LayoutGap: =12
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Stretch
-                        Height: =64
                         Fill: =nfColorNavy
+                        FillPortions: =0
+                        Height: =64
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
                         PaddingLeft: =If(ServiceStatusScreen.Width >= 960, 40, 16)
                         PaddingRight: =If(ServiceStatusScreen.Width >= 960, 40, 16)
                       Children:
@@ -64,126 +58,115 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =12
-                              LayoutMinWidth: =0
                               LayoutMinHeight: =0
-                              FillPortions: =1
-                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
                             Children:
                               - conStatLogoTile:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Horizontal
-                                    LayoutAlignItems: =LayoutAlignItems.Center
-                                    LayoutJustifyContent: =LayoutJustifyContent.Center
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
-                                    Width: =40
-                                    Height: =40
                                     Fill: =nfColorSky
-                                    RadiusTopLeft: =10
-                                    RadiusTopRight: =10
+                                    FillPortions: =0
+                                    Height: =40
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
                                     RadiusBottomLeft: =10
                                     RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    Width: =40
                                   Children:
                                     - icoStatLogo:
                                         Control: ModernIcon
                                         Properties:
+                                          AccessibleLabel: ="IT Service Desk logo"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =24
                                           Icon: ="Shield"
                                           IconColor: =RGBA(255, 255, 255, 1)
                                           Width: =24
-                                          Height: =24
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Center
-                                          AccessibleLabel: ="IT Service Desk logo"
                               - txtStatBrand:
                                   Control: ModernText
                                   Properties:
-                                    Text: ="IT Service Desk"
-                                    Size: =19
-                                    FontWeight: =FontWeight.Bold
+                                    AccessibleLabel: ="IT Service Desk"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Color: =RGBA(255, 255, 255, 1)
-                                    Wrap: =false
-                                    Width: =180
+                                    FontWeight: =FontWeight.Bold
                                     Height: =30
-                                    PaddingTop: =0
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: ="IT Service Desk"
+                                    PaddingTop: =0
+                                    Size: =19
+                                    Text: ="IT Service Desk"
                                     Visible: =ServiceStatusScreen.Width >= 480
+                                    Width: =180
+                                    Wrap: =false
                         - conStatUserArea:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutJustifyContent: =LayoutJustifyContent.End
-                              LayoutAlignItems: =LayoutAlignItems.Center
-                              LayoutGap: =12
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                              FillPortions: =0
                               AlignInContainer: =AlignInContainer.Center
-                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(ServiceStatusScreen.Width >= 760, 220 + 12, 0) + If(ServiceStatusScreen.Width >= 480, 120, 44))
+                              FillPortions: =0
                               Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(ServiceStatusScreen.Width >= 760, 220 + 12, 0) + If(ServiceStatusScreen.Width >= 480, 120, 44))
                             Children:
-                              - imgStatAvatar:
-                                  Control: Image
+                              - avtStatUser:
+                                  Control: ModernAvatar
                                   Properties:
-                                    TabIndex: =0
-                                    Image: =User().Image
-                                    ImagePosition: =ImagePosition.Fill
                                     AccessibleLabel: ="Profile photo of " & User().FullName
-                                    Width: =36
-                                    Height: =36
-                                    RadiusTopLeft: =18
-                                    RadiusTopRight: =18
-                                    RadiusBottomLeft: =18
-                                    RadiusBottomRight: =18
-                                    FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    Badge: =PresenceBadge.None
+                                    Height: =36
+                                    Image: =User().Image
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =36
+                                    Name: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Shape: =AvatarShape.Circular
                                     Visible: =!IsBlank(gblPortalUser)
+                                    Width: =36
                               - txtStatUserName:
                                   Control: ModernText
                                   Properties:
-                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
-                                    Size: =14
-                                    FontWeight: =FontWeight.Semibold
-                                    Color: =RGBA(255, 255, 255, 1)
+                                    AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
                                     Align: =Align.Right
-                                    Wrap: =false
-                                    Width: =220
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
                                     Height: =22
-                                    PaddingTop: =0
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
                                     Visible: =!IsBlank(gblPortalUser) && ServiceStatusScreen.Width >= 760
+                                    Width: =220
+                                    Wrap: =false
                               - btnStatSignOut:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(ServiceStatusScreen.Width >= 480, "Sign out", "")
-                                    Icon: ="SignOut"
+                                    AccessibleLabel: ="Sign out of the IT portal"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Outline
                                     BasePaletteColor: =nfColorSkyLight
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Sign out of the IT portal"
-                                    Width: =If(ServiceStatusScreen.Width >= 480, 120, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: ="SignOut"
                                     OnSelect: |-
                                       =Set(gblPortalUser, Blank());
                                       Set(gblDenyReason, Blank());
@@ -192,34 +175,34 @@ Screens:
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
                                       Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: =If(ServiceStatusScreen.Width >= 480, "Sign out", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(ServiceStatusScreen.Width >= 480, 120, 44)
                               - btnStatSignIn:
                                   Control: ModernButton
                                   Properties:
-                                    Text: ="Sign in"
-                                    Appearance: =ButtonAppearance.Primary
+                                    AccessibleLabel: ="Go to the sign-in page"
+                                    AlignInContainer: =AlignInContainer.Center
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Go to the sign-in page"
-                                    Width: =112
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =IsBlank(gblPortalUser)
                                     OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: ="Sign in"
+                                    Visible: =IsBlank(gblPortalUser)
+                                    Width: =112
                   - conStatNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutAlignItems: =LayoutAlignItems.Center
-                        LayoutGap: =4
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Stretch
-                        Height: =52
                         Fill: =nfColorNavy2
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
                         PaddingLeft: =If(ServiceStatusScreen.Width >= 960, 40, 16)
                         PaddingRight: =If(ServiceStatusScreen.Width >= 960, 40, 16)
                       Children:
@@ -227,363 +210,211 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =4
-                              LayoutMinWidth: =0
                               LayoutMinHeight: =0
-                              FillPortions: =1
-                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
                             Children:
                               - btnStatNavHome:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(ServiceStatusScreen.Width >= 960, "Home", "")
-                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "Home")
-                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="Home"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="Home"
-                                    Width: =If(ServiceStatusScreen.Width >= 960, 88, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "Home")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+                                    Text: =If(ServiceStatusScreen.Width >= 960, "Home", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(ServiceStatusScreen.Width >= 960, 88, 44)
                               - btnStatNavMyTickets:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(ServiceStatusScreen.Width >= 960, "My Tickets", "")
-                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "TicketDiagonal")
-                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="My Tickets"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="My Tickets"
-                                    Width: =If(ServiceStatusScreen.Width >= 960, 112, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "TicketDiagonal")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                                    Text: =If(ServiceStatusScreen.Width >= 960, "My Tickets", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(ServiceStatusScreen.Width >= 960, 112, 44)
                               - btnStatNavKb:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(ServiceStatusScreen.Width >= 960, "Knowledge Base", "")
-                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "BookOpen")
-                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="Knowledge Base"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="Knowledge Base"
-                                    Width: =If(ServiceStatusScreen.Width >= 960, 136, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "BookOpen")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                                    Text: =If(ServiceStatusScreen.Width >= 960, "Knowledge Base", "")
+                                    Width: =If(ServiceStatusScreen.Width >= 960, 136, 44)
                               - btnStatNavStatus:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(ServiceStatusScreen.Width >= 960, "Service Status", "")
-                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "Pulse")
-                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
-                                    Appearance: =ButtonAppearance.Primary
+                                    AccessibleLabel: ="Service Status (current page)"
+                                    AlignInContainer: =AlignInContainer.Center
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Service Status (current page)"
-                                    Width: =If(ServiceStatusScreen.Width >= 960, 132, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "Pulse")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+                                    Text: =If(ServiceStatusScreen.Width >= 960, "Service Status", "")
+                                    Width: =If(ServiceStatusScreen.Width >= 960, 132, 44)
                               - btnStatNavDevices:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(ServiceStatusScreen.Width >= 960, "My Devices", "")
-                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "Laptop")
-                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="My Devices"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="My Devices"
-                                    Width: =If(ServiceStatusScreen.Width >= 960, 116, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "Laptop")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
+                                    Text: =If(ServiceStatusScreen.Width >= 960, "My Devices", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(ServiceStatusScreen.Width >= 960, 116, 44)
                         - btnStatNavNewTicket:
                             Control: ModernButton
                             Properties:
-                              Text: =If(ServiceStatusScreen.Width >= 960, "New ticket", "")
-                              Icon: ="Add"
+                              AccessibleLabel: ="New ticket"
+                              AlignInContainer: =AlignInContainer.Center
                               Appearance: =ButtonAppearance.Outline
                               BasePaletteColor: =nfColorSkyLight
                               Color: =RGBA(255, 255, 255, 1)
                               FontWeight: =FontWeight.Semibold
-                              AccessibleLabel: ="New ticket"
-                              Width: =If(ServiceStatusScreen.Width >= 960, 132, 44)
                               Height: =44
-                              FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Center
-                              Visible: =!IsBlank(gblPortalUser)
+                              Icon: ="Add"
                               OnSelect: |-
                                 =Set(gblTicketPrefill, Blank());
                                 Navigate(NewTicketScreen, ScreenTransition.None)
+                              Text: =If(ServiceStatusScreen.Width >= 960, "New ticket", "")
+                              Visible: =!IsBlank(gblPortalUser)
+                              Width: =If(ServiceStatusScreen.Width >= 960, 132, 44)
             - conStatBody:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Vertical
-                  LayoutAlignItems: =LayoutAlignItems.Center
-                  LayoutGap: =0
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
                   FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  PaddingTop: =24
-                  PaddingBottom: =32
                   Height: =Max(conStatContent.Height + 56, ServiceStatusScreen.Height - 172)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =32
+                  PaddingTop: =24
                 Children:
                   - conStatContent:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Vertical
-                        LayoutAlignItems: =LayoutAlignItems.Stretch
-                        LayoutGap: =24
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
                         AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Height: =conStatHealthBand.Height + 24 + conStatMain.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =24
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
                         Width: =Min(1200, ServiceStatusScreen.Width - 2 * If(ServiceStatusScreen.Width >= 960, 40, 16))
-                        Height: =conStatTitleBlock.Height + 24 + conStatBanner.Height + 24 + conStatMain.Height
                       Children:
-                        - conStatTitleBlock:
+                        - conStatHealthBand:
                             Control: GroupContainer
-                            Variant: AutoLayout
+                            Variant: ManualLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Vertical
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =4
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                              FillPortions: =0
                               AlignInContainer: =AlignInContainer.Stretch
-                              Height: =txtStatEyebrow.Height + 4 + txtStatTitle.Height + 4 + txtStatSubtitle.Height
+                              FillPortions: =0
+                              Height: =htmStatHealth.Height
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
                             Children:
-                              - txtStatEyebrow:
+                              - htmStatHealth:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    AutoHeight: =true
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    HtmlText: |-
+                                      =With({n: CountIf(nfServicesWithIssues, true), wide: ServiceStatusScreen.Width >= 760},
+                                        "<div style=""" & nfCssFont &
+                                          If(IsEmpty(nfServicesWithIssues), nfCssHealthyBg, !IsBlank(LookUp(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')), nfCssDangerBg, nfCssWarningBg) &
+                                          nfCssPanel &
+                                          "box-sizing:border-box;width:100%;margin:0;text-align:center;color:#FFFFFF;padding:" &
+                                          If(wide, "32px 32px 96px 32px", "20px 20px 132px 20px") & ";"">" &
+                                          "<div style=""" & nfCssEyebrow & "color:rgba(255,255,255,0.85);margin:0;"">SYSTEM HEALTH</div>" &
+                                          "<h1 style=""" & nfCssHeadline & If(wide, "", "font-size:26px;line-height:34px;") & "color:#FFFFFF;margin:8px 0 0 0;"">Service status</h1>" &
+                                          "<div aria-hidden=""true"" style=""box-sizing:border-box;width:64px;height:64px;margin:20px auto 0 auto;border-radius:50%;background:rgba(255,255,255,0.18);border:2px solid rgba(255,255,255,0.6);color:#FFFFFF;font-size:30px;line-height:60px;font-weight:700;"">" &
+                                            If(IsEmpty(nfServicesWithIssues), "&#10003;", !IsBlank(LookUp(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')), "&#10005;", "&#9888;") &
+                                          "</div>" &
+                                          "<div style=""margin:16px 0 0 0;color:#FFFFFF;font-weight:600;" & If(wide, "font-size:22px;line-height:30px;", "font-size:20px;line-height:28px;") & """>" &
+                                            If(n = 0, "All systems operational", n & If(n = 1, " service", " services") & " with issues") &
+                                          "</div>" &
+                                          "<div style=""margin:8px auto 0 auto;max-width:720px;color:#FFFFFF;font-size:15px;line-height:22px;"">" &
+                                            If(n = 0, "Every IT service is running normally. No action needed.",
+                                              "Affected: " &
+                                                Substitute(Substitute(Substitute(Concat(FirstN(Sort(nfServicesWithIssues, 'Sort Order', SortOrder.Ascending), 3), 'Service Name', ", "), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") &
+                                                If(n > 3, " and " & (n - 3) & " more", "") &
+                                                ". Details are listed below.") &
+                                          "</div>" &
+                                        "</div>")
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =0
+                              - txtStatBannerChecked:
                                   Control: ModernText
                                   Properties:
-                                    Text: ="SYSTEM HEALTH"
-                                    Size: =12
+                                    AccessibleLabel: =Self.Text
+                                    Align: =Align.Center
+                                    Color: =If(locStatRefreshFailed && !locStatRefreshing, nfColorDangerFg, nfColorMuted)
+                                    Fill: =nfColorSurface
                                     FontWeight: =FontWeight.Semibold
-                                    Color: =nfColorSky
-                                    Wrap: =false
-                                    Height: =18
-                                    PaddingTop: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
-                                    PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    AccessibleLabel: ="System health"
-                              - txtStatTitle:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: ="Service status"
-                                    Size: =If(ServiceStatusScreen.Width >= 760, 28, 24)
-                                    FontWeight: =FontWeight.Bold
-                                    Color: =nfColorText
-                                    Wrap: =false
-                                    Height: =If(ServiceStatusScreen.Width >= 760, 42, 36)
-                                    PaddingTop: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
-                                    PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    AccessibleLabel: ="Service status"
-                              - txtStatSubtitle:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: ="Live health of IT services and the latest announcements from the IT team."
-                                    Size: =15
-                                    Color: =nfColorMuted
-                                    Wrap: =true
-                                    VerticalAlign: =VerticalAlign.Top
-                                    Height: =If(ServiceStatusScreen.Width >= 760, 24, 46)
-                                    PaddingTop: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
-                                    PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    AccessibleLabel: ="Live health of IT services and the latest announcements from the IT team."
-                        - conStatBanner:
-                            Control: GroupContainer
-                            Variant: AutoLayout
-                            Properties:
-                              LayoutDirection: =If(ServiceStatusScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =If(ServiceStatusScreen.Width >= 760, 16, 12)
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                              FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
-                              Height: =If(ServiceStatusScreen.Width >= 760, 48 + Max(48, conStatBannerText.Height), 32 + 40 + 12 + conStatBannerText.Height + 12 + 44)
-                              Fill: |-
-                                =If(IsEmpty(nfServicesWithIssues), nfColorSuccessBg,
-                                  !IsBlank(LookUp(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')), nfColorDangerBg,
-                                  nfColorWarningBg)
-                              BorderColor: |-
-                                =If(IsEmpty(nfServicesWithIssues), nfColorSuccessFg,
-                                  !IsBlank(LookUp(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')), nfColorDangerFg,
-                                  nfColorWarningFg)
-                              BorderThickness: =1
-                              RadiusTopLeft: =14
-                              RadiusTopRight: =14
-                              RadiusBottomLeft: =14
-                              RadiusBottomRight: =14
-                              DropShadow: =DropShadow.Regular
-                              PaddingTop: =If(ServiceStatusScreen.Width >= 760, 24, 16)
-                              PaddingBottom: =If(ServiceStatusScreen.Width >= 760, 24, 16)
-                              PaddingLeft: =If(ServiceStatusScreen.Width >= 760, 24, 16)
-                              PaddingRight: =If(ServiceStatusScreen.Width >= 760, 24, 16)
-                            Children:
-                              - conStatBannerIconTile:
-                                  Control: GroupContainer
-                                  Variant: AutoLayout
-                                  Properties:
-                                    LayoutDirection: =LayoutDirection.Horizontal
-                                    LayoutAlignItems: =LayoutAlignItems.Center
-                                    LayoutJustifyContent: =LayoutJustifyContent.Center
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =If(ServiceStatusScreen.Width >= 760, AlignInContainer.Center, AlignInContainer.Start)
-                                    Width: =If(ServiceStatusScreen.Width >= 760, 48, 40)
-                                    Height: =If(ServiceStatusScreen.Width >= 760, 48, 40)
-                                    Fill: |-
-                                      =If(IsEmpty(nfServicesWithIssues), nfColorSuccessFg,
-                                        !IsBlank(LookUp(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')), nfColorDangerFg,
-                                        nfColorWarningFg)
-                                    RadiusTopLeft: =12
-                                    RadiusTopRight: =12
-                                    RadiusBottomLeft: =12
-                                    RadiusBottomRight: =12
-                                  Children:
-                                    - icoStatBanner:
-                                        Control: ModernIcon
-                                        Properties:
-                                          Icon: |-
-                                            =If(IsEmpty(nfServicesWithIssues), "CheckmarkCircle",
-                                              !IsBlank(LookUp(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')), "ErrorCircle",
-                                              "Warning")
-                                          IconColor: =RGBA(255, 255, 255, 1)
-                                          Width: =If(ServiceStatusScreen.Width >= 760, 28, 24)
-                                          Height: =If(ServiceStatusScreen.Width >= 760, 28, 24)
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Center
-                                          AccessibleLabel: |-
-                                            =If(IsEmpty(nfServicesWithIssues), "Healthy status",
-                                              !IsBlank(LookUp(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')), "Major outage status",
-                                              "Service issues status")
-                              - conStatBannerText:
-                                  Control: GroupContainer
-                                  Variant: AutoLayout
-                                  Properties:
-                                    LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutGap: =4
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =If(ServiceStatusScreen.Width >= 760, 1, 0)
-                                    AlignInContainer: =If(ServiceStatusScreen.Width >= 760, AlignInContainer.Center, AlignInContainer.Stretch)
-                                    Height: =txtStatBannerHeadline.Height + 4 + txtStatBannerDetail.Height + 4 + txtStatBannerChecked.Height
-                                  Children:
-                                    - txtStatBannerHeadline:
-                                        Control: ModernText
-                                        Properties:
-                                          Text: |-
-                                            =With({n: CountIf(nfServicesWithIssues, true)},
-                                              If(n = 0, "All systems operational",
-                                                n & If(n = 1, " service", " services") & " with issues"))
-                                          Size: =If(ServiceStatusScreen.Width >= 760, 20, 18)
-                                          FontWeight: =FontWeight.Semibold
-                                          Color: =nfColorText
-                                          Wrap: =true
-                                          VerticalAlign: =VerticalAlign.Top
-                                          Height: =If(ServiceStatusScreen.Width >= 760, 30, 54)
-                                          PaddingTop: =0
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: =Self.Text
-                                    - txtStatBannerDetail:
-                                        Control: ModernText
-                                        Properties:
-                                          Text: |-
-                                            =With({n: CountIf(nfServicesWithIssues, true)},
-                                              If(n = 0, "Every IT service is running normally. No action needed.",
-                                                "Affected: " &
-                                                  Concat(FirstN(Sort(nfServicesWithIssues, 'Sort Order', SortOrder.Ascending), 3), 'Service Name', ", ") &
-                                                  If(n > 3, " and " & (n - 3) & " more", "") &
-                                                  ". Details are listed below."))
-                                          Size: =14
-                                          Color: =nfColorText
-                                          Wrap: =true
-                                          VerticalAlign: =VerticalAlign.Top
-                                          Height: |-
-                                            =If(ServiceStatusScreen.Width >= 760,
-                                              If(IsEmpty(nfServicesWithIssues), 21, 42),
-                                              If(IsEmpty(nfServicesWithIssues), 42, 84))
-                                          PaddingTop: =0
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: =Self.Text
-                                    - txtStatBannerChecked:
-                                        Control: ModernText
-                                        Properties:
-                                          Text: |-
-                                            =If(locStatRefreshing, "Checking for the latest status…",
-                                              locStatRefreshFailed,
-                                                "Couldn't refresh. " &
-                                                If(IsBlank(locStatCheckedAt), "Try again in a moment.",
-                                                  "Showing status from " & Text(locStatCheckedAt, "h:mm AM/PM") & "."),
-                                              IsBlank(locStatCheckedAt), "Checking for the latest status…",
-                                              "Last checked " & Text(locStatCheckedAt, "h:mm AM/PM"))
-                                          Size: =12
-                                          Color: =If(locStatRefreshFailed && !locStatRefreshing, nfColorDangerFg, nfColorMuted)
-                                          Wrap: =true
-                                          VerticalAlign: =VerticalAlign.Top
-                                          Height: =If(ServiceStatusScreen.Width >= 760, 18, 36)
-                                          PaddingTop: =0
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: =Self.Text
+                                    Height: =If(ServiceStatusScreen.Width >= 760, 36, 44)
+                                    PaddingBottom: =2
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =2
+                                    RadiusBottomLeft: =nfRadiusInner
+                                    RadiusBottomRight: =nfRadiusInner
+                                    RadiusTopLeft: =nfRadiusInner
+                                    RadiusTopRight: =nfRadiusInner
+                                    Size: =12
+                                    Text: |-
+                                      =If(locStatRefreshing, "Checking for the latest status…",
+                                        locStatRefreshFailed,
+                                          "Couldn't refresh. " &
+                                          If(IsBlank(locStatCheckedAt), "Try again in a moment.",
+                                            "Showing status from " & Text(locStatCheckedAt, "h:mm AM/PM") & "."),
+                                        IsBlank(locStatCheckedAt), "Checking for the latest status…",
+                                        "Last checked " & Text(locStatCheckedAt, "h:mm AM/PM"))
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =If(ServiceStatusScreen.Width >= 760, 360, Parent.Width - 40)
+                                    X: =If(ServiceStatusScreen.Width >= 760, (Parent.Width - (360 + 12 + 144)) / 2, 20)
+                                    Y: =If(ServiceStatusScreen.Width >= 760, Parent.Height - 32 - 40, Parent.Height - 20 - 44 - 8 - 44)
                               - btnStatRefresh:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(locStatRefreshing, "Refreshing…", "Refresh")
-                                    Icon: ="ArrowClockwise"
-                                    Layout: =ButtonLayout.IconBefore
-                                    Appearance: =ButtonAppearance.Outline
-                                    BasePaletteColor: =nfColorSky
-                                    Color: =nfColorSky
-                                    FontWeight: =FontWeight.Semibold
                                     AccessibleLabel: ="Refresh service status and announcements"
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =RGBA(255, 255, 255, 1)
+                                    Color: =RGBA(255, 255, 255, 1)
                                     DisplayMode: =If(locStatRefreshing, DisplayMode.Disabled, DisplayMode.Edit)
-                                    Width: =144
+                                    FontWeight: =FontWeight.Semibold
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =If(ServiceStatusScreen.Width >= 760, AlignInContainer.Center, AlignInContainer.Start)
+                                    Icon: ="ArrowClockwise"
                                     OnSelect: |-
                                       =UpdateContext({locStatRefreshing: true, locStatRefreshFailed: false});
                                       IfError(
@@ -594,178 +425,162 @@ Screens:
                                         UpdateContext({locStatRefreshFailed: true})
                                       );
                                       UpdateContext({locStatRefreshing: false})
+                                    Text: =If(locStatRefreshing, "Refreshing…", "Refresh")
+                                    Width: =144
+                                    X: =If(ServiceStatusScreen.Width >= 760, (Parent.Width - (360 + 12 + 144)) / 2 + 360 + 12, (Parent.Width - 144) / 2)
+                                    Y: =If(ServiceStatusScreen.Width >= 760, Parent.Height - 32 - 44, Parent.Height - 20 - 44)
                         - conStatMain:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =If(ServiceStatusScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =24
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
                               FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
                               Height: =If(ServiceStatusScreen.Width >= 960, Max(540, ServiceStatusScreen.Height - 228), 2 * Max(540, ServiceStatusScreen.Height - 228) + 24)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(ServiceStatusScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutGap: =24
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
                             Children:
                               - conStatSvcCard:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutGap: =12
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =If(ServiceStatusScreen.Width >= 960, 3, 0)
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    Height: =Max(540, ServiceStatusScreen.Height - 228)
-                                    Fill: =nfColorSurface
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
-                                    RadiusTopLeft: =12
-                                    RadiusTopRight: =12
-                                    RadiusBottomLeft: =12
-                                    RadiusBottomRight: =12
                                     DropShadow: =DropShadow.Semilight
-                                    PaddingTop: =If(ServiceStatusScreen.Width >= 760, 20, 16)
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(ServiceStatusScreen.Width >= 960, 3, 0)
+                                    Height: =Max(540, ServiceStatusScreen.Height - 228)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
                                     PaddingBottom: =If(ServiceStatusScreen.Width >= 760, 20, 16)
                                     PaddingLeft: =If(ServiceStatusScreen.Width >= 760, 20, 16)
                                     PaddingRight: =If(ServiceStatusScreen.Width >= 760, 20, 16)
+                                    PaddingTop: =If(ServiceStatusScreen.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
                                   Children:
                                     - conStatSvcHead:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Horizontal
-                                          LayoutAlignItems: =LayoutAlignItems.Center
-                                          LayoutGap: =12
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
                                           FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
                                           Height: =50
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                         Children:
                                           - conStatSvcHeadIcon:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                Width: =40
-                                                Height: =40
                                                 Fill: =nfColorInfoBg
-                                                RadiusTopLeft: =10
-                                                RadiusTopRight: =10
+                                                FillPortions: =0
+                                                Height: =40
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 RadiusBottomLeft: =10
                                                 RadiusBottomRight: =10
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                Width: =40
                                               Children:
                                                 - icoStatSvcHead:
                                                     Control: ModernIcon
                                                     Properties:
+                                                      AccessibleLabel: ="Services"
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Height: =22
                                                       Icon: ="Pulse"
                                                       IconColor: =nfColorSky
                                                       Width: =22
-                                                      Height: =22
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: ="Services"
                                           - conStatSvcHeadText:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutGap: =2
-                                                LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
-                                                FillPortions: =1
-                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
                                               Children:
                                                 - txtStatSvcTitle:
                                                     Control: ModernText
                                                     Properties:
-                                                      Text: ="Services"
-                                                      Size: =20
-                                                      FontWeight: =FontWeight.Semibold
+                                                      AccessibleLabel: ="Services"
+                                                      AlignInContainer: =AlignInContainer.Stretch
                                                       Color: =nfColorText
-                                                      Wrap: =false
+                                                      FontWeight: =FontWeight.Semibold
                                                       Height: =30
-                                                      PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      AccessibleLabel: ="Services"
+                                                      PaddingTop: =0
+                                                      Size: =20
+                                                      Text: ="Services"
+                                                      Wrap: =false
                                                 - txtStatSvcCaption:
                                                     Control: ModernText
                                                     Properties:
-                                                      Text: ="Live state of each service"
-                                                      Size: =12
+                                                      AccessibleLabel: ="Live state of each service"
+                                                      AlignInContainer: =AlignInContainer.Stretch
                                                       Color: =nfColorMuted
-                                                      Wrap: =false
                                                       Height: =18
-                                                      PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      AccessibleLabel: ="Live state of each service"
+                                                      PaddingTop: =0
+                                                      Size: =12
+                                                      Text: ="Live state of each service"
+                                                      Wrap: =false
                                     - galStatServices:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
-                                          TabIndex: =0
-                                          Items: =Sort('IT Services', 'Sort Order', SortOrder.Ascending)
-                                          TemplateSize: =If(ServiceStatusScreen.Width >= 760, 163, 213)
-                                          TemplatePadding: =0
-                                          Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
-                                          ShowScrollbar: =true
                                           AccessibleLabel: ="IT services and their current status, in priority order"
                                           FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
+                                          Items: =Sort('IT Services', 'Sort Order', SortOrder.Ascending)
+                                          TabIndex: =0
+                                          TemplatePadding: =0
+                                          TemplateSize: =If(ServiceStatusScreen.Width >= 760, 163, 213)
                                           Visible: =!IsEmpty('IT Services')
                                         Children:
                                           - conStatSvcRow:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                Width: =Parent.TemplateWidth
-                                                Height: =Parent.TemplateHeight
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                LayoutDirection: =LayoutDirection.Vertical
-                                                LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                LayoutGap: =0
                                                 Fill: =nfColorSurface
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                Width: =Parent.TemplateWidth
                                               Children:
                                                 - conStatSvcRowBody:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =12
-                                                      LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
-                                                      FillPortions: =1
-                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
                                                     Children:
                                                       - conStatSvcAccent:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
-                                                            LayoutMinWidth: =0
-                                                            LayoutMinHeight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Stretch
-                                                            Width: =4
                                                             Fill: |-
                                                               =Switch(ThisItem.'Service State',
                                                                 'Service State (IT Services)'.Operational, nfColorSuccessFg,
@@ -774,65 +589,67 @@ Screens:
                                                                 'Service State (IT Services)'.'Major Outage', nfColorDangerFg,
                                                                 'Service State (IT Services)'.'Under Maintenance', nfColorPurpleFg,
                                                                 nfColorNeutralFg)
+                                                            FillPortions: =0
+                                                            LayoutDirection: =LayoutDirection.Horizontal
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            Width: =4
                                                       - conStatSvcInfo:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
-                                                            LayoutDirection: =LayoutDirection.Vertical
                                                             LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                            LayoutDirection: =LayoutDirection.Vertical
                                                             LayoutGap: =6
-                                                            LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
-                                                            FillPortions: =1
-                                                            AlignInContainer: =AlignInContainer.Stretch
-                                                            PaddingTop: =12
+                                                            LayoutMinWidth: =0
                                                             PaddingBottom: =12
                                                             PaddingRight: =16
+                                                            PaddingTop: =12
                                                           Children:
                                                             - conStatSvcTop:
                                                                 Control: GroupContainer
                                                                 Variant: AutoLayout
                                                                 Properties:
-                                                                  LayoutDirection: =If(ServiceStatusScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
-                                                                  LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                                  LayoutGap: =If(ServiceStatusScreen.Width >= 760, 12, 6)
-                                                                  LayoutMinWidth: =0
-                                                                  LayoutMinHeight: =0
                                                                   FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Height: =If(ServiceStatusScreen.Width >= 760, 44, 74)
+                                                                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                                  LayoutDirection: =If(ServiceStatusScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                                                  LayoutGap: =If(ServiceStatusScreen.Width >= 760, 12, 6)
+                                                                  LayoutMinHeight: =0
+                                                                  LayoutMinWidth: =0
                                                                 Children:
                                                                   - txtStatSvcName:
                                                                       Control: ModernText
                                                                       Properties:
-                                                                        Text: =ThisItem.'Service Name'
-                                                                        Size: =15
-                                                                        FontWeight: =FontWeight.Semibold
+                                                                        AccessibleLabel: ="Service " & ThisItem.'Service Name'
+                                                                        AlignInContainer: =AlignInContainer.Stretch
                                                                         Color: =nfColorText
-                                                                        Wrap: =true
-                                                                        VerticalAlign: =If(ServiceStatusScreen.Width >= 760, VerticalAlign.Middle, VerticalAlign.Top)
+                                                                        FillPortions: =If(ServiceStatusScreen.Width >= 760, 1, 0)
+                                                                        FontWeight: =FontWeight.Semibold
                                                                         Height: =44
                                                                         LayoutMinWidth: =0
-                                                                        PaddingTop: =0
                                                                         PaddingBottom: =0
                                                                         PaddingLeft: =0
                                                                         PaddingRight: =0
-                                                                        FillPortions: =If(ServiceStatusScreen.Width >= 760, 1, 0)
-                                                                        AlignInContainer: =AlignInContainer.Stretch
-                                                                        AccessibleLabel: ="Service " & ThisItem.'Service Name'
-                                                                  - txtStatSvcPill:
-                                                                      Control: ModernText
+                                                                        PaddingTop: =0
+                                                                        Text: =ThisItem.'Service Name'
+                                                                        VerticalAlign: =If(ServiceStatusScreen.Width >= 760, VerticalAlign.Middle, VerticalAlign.Top)
+                                                                  - bdgStatSvcState:
+                                                                      Control: ModernBadge
                                                                       Properties:
-                                                                        Text: |-
-                                                                          =Switch(ThisItem.'Service State',
-                                                                            'Service State (IT Services)'.Operational, "Operational",
-                                                                            'Service State (IT Services)'.'Degraded Performance', "Degraded Performance",
-                                                                            'Service State (IT Services)'.'Partial Outage', "Partial Outage",
-                                                                            'Service State (IT Services)'.'Major Outage', "Major Outage",
-                                                                            'Service State (IT Services)'.'Under Maintenance', "Under Maintenance",
-                                                                            "Unknown")
-                                                                        Size: =12
-                                                                        FontWeight: =FontWeight.Semibold
+                                                                        AccessibleLabel: |-
+                                                                          ="Current status " &
+                                                                            Switch(ThisItem.'Service State',
+                                                                              'Service State (IT Services)'.Operational, "Operational",
+                                                                              'Service State (IT Services)'.'Degraded Performance', "Degraded Performance",
+                                                                              'Service State (IT Services)'.'Partial Outage', "Partial Outage",
+                                                                              'Service State (IT Services)'.'Major Outage', "Major Outage",
+                                                                              'Service State (IT Services)'.'Under Maintenance', "Under Maintenance",
+                                                                              "Unknown")
+                                                                        Align: =Align.Center
+                                                                        AlignInContainer: =If(ServiceStatusScreen.Width >= 760, AlignInContainer.Center, AlignInContainer.Start)
+                                                                        Appearance: =BadgeAppearance.Filled
                                                                         Color: |-
                                                                           =Switch(ThisItem.'Service State',
                                                                             'Service State (IT Services)'.Operational, nfColorSuccessFg,
@@ -849,9 +666,27 @@ Screens:
                                                                             'Service State (IT Services)'.'Major Outage', nfColorDangerBg,
                                                                             'Service State (IT Services)'.'Under Maintenance', nfColorPurpleBg,
                                                                             nfColorNeutralBg)
-                                                                        Align: =Align.Center
-                                                                        VerticalAlign: =VerticalAlign.Middle
-                                                                        Wrap: =false
+                                                                        Content: |-
+                                                                          =Switch(ThisItem.'Service State',
+                                                                            'Service State (IT Services)'.Operational, "Operational",
+                                                                            'Service State (IT Services)'.'Degraded Performance', "Degraded Performance",
+                                                                            'Service State (IT Services)'.'Partial Outage', "Partial Outage",
+                                                                            'Service State (IT Services)'.'Major Outage', "Major Outage",
+                                                                            'Service State (IT Services)'.'Under Maintenance', "Under Maintenance",
+                                                                            "Unknown")
+                                                                        FontWeight: =FontWeight.Semibold
+                                                                        Height: =24
+                                                                        LayoutMinHeight: =0
+                                                                        LayoutMinWidth: =0
+                                                                        PaddingBottom: =0
+                                                                        PaddingLeft: =10
+                                                                        PaddingRight: =10
+                                                                        PaddingTop: =0
+                                                                        RadiusBottomLeft: =12
+                                                                        RadiusBottomRight: =12
+                                                                        RadiusTopLeft: =12
+                                                                        RadiusTopRight: =12
+                                                                        Size: =12
                                                                         Width: |-
                                                                           =Switch(ThisItem.'Service State',
                                                                             'Service State (IT Services)'.Operational, 108,
@@ -860,341 +695,305 @@ Screens:
                                                                             'Service State (IT Services)'.'Major Outage', 116,
                                                                             'Service State (IT Services)'.'Under Maintenance', 148,
                                                                             80)
-                                                                        Height: =24
-                                                                        PaddingTop: =0
-                                                                        PaddingBottom: =0
-                                                                        PaddingLeft: =10
-                                                                        PaddingRight: =10
-                                                                        RadiusTopLeft: =12
-                                                                        RadiusTopRight: =12
-                                                                        RadiusBottomLeft: =12
-                                                                        RadiusBottomRight: =12
-                                                                        FillPortions: =0
-                                                                        AlignInContainer: =If(ServiceStatusScreen.Width >= 760, AlignInContainer.Center, AlignInContainer.Start)
-                                                                        AccessibleLabel: ="Current status " & Self.Text
                                                             - txtStatSvcMessage:
                                                                 Control: ModernText
                                                                 Properties:
-                                                                  Text: =ThisItem.'Status Message'
-                                                                  Size: =14
+                                                                  AccessibleLabel: =ThisItem.'Status Message'
+                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Color: =nfColorMuted
-                                                                  Wrap: =true
-                                                                  VerticalAlign: =VerticalAlign.Top
                                                                   Height: =If(ServiceStatusScreen.Width >= 760, 64, 84)
-                                                                  PaddingTop: =0
                                                                   PaddingBottom: =0
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
-                                                                  FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
-                                                                  AccessibleLabel: =ThisItem.'Status Message'
+                                                                  PaddingTop: =0
+                                                                  Size: =14
+                                                                  Text: =ThisItem.'Status Message'
+                                                                  VerticalAlign: =VerticalAlign.Top
                                                                   Visible: =!IsBlank(Trim(ThisItem.'Status Message'))
                                                             - txtStatSvcUpdated:
                                                                 Control: ModernText
                                                                 Properties:
-                                                                  Text: ="Updated " & Text(ThisItem.'Modified On', "mmm d, yyyy h:mm AM/PM")
-                                                                  Size: =12
+                                                                  AccessibleLabel: =Self.Text
+                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Color: =nfColorMuted
-                                                                  Wrap: =false
                                                                   Height: =18
-                                                                  PaddingTop: =0
                                                                   PaddingBottom: =0
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
-                                                                  FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
-                                                                  AccessibleLabel: =Self.Text
+                                                                  PaddingTop: =0
+                                                                  Size: =12
+                                                                  Text: ="Updated " & Text(ThisItem.'Modified On', "mmm d, yyyy h:mm AM/PM")
+                                                                  Wrap: =false
                                                 - conStatSvcDivider:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      Height: =1
                                                       Fill: =nfColorBorder
+                                                      FillPortions: =0
+                                                      Height: =1
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                     - conStatSvcEmpty:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutJustifyContent: =LayoutJustifyContent.Center
-                                          LayoutGap: =8
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
                                           FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
                                           Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
-                                          PaddingTop: =16
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =8
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                           PaddingBottom: =16
                                           PaddingLeft: =16
                                           PaddingRight: =16
+                                          PaddingTop: =16
                                           Visible: =IsEmpty('IT Services')
                                         Children:
                                           - conStatSvcEmptyIcon:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                Width: =48
-                                                Height: =48
                                                 Fill: =nfColorNeutralBg
-                                                RadiusTopLeft: =24
-                                                RadiusTopRight: =24
+                                                FillPortions: =0
+                                                Height: =48
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 RadiusBottomLeft: =24
                                                 RadiusBottomRight: =24
+                                                RadiusTopLeft: =24
+                                                RadiusTopRight: =24
+                                                Width: =48
                                               Children:
                                                 - icoStatSvcEmpty:
                                                     Control: ModernIcon
                                                     Properties:
+                                                      AccessibleLabel: ="No services"
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Height: =24
                                                       Icon: ="Pulse"
                                                       IconColor: =nfColorMuted
                                                       Width: =24
-                                                      Height: =24
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: ="No services"
                                           - txtStatSvcEmptyTitle:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="No services listed yet."
-                                                Size: =16
-                                                FontWeight: =FontWeight.Semibold
-                                                Color: =nfColorText
+                                                AccessibleLabel: ="No services listed yet."
                                                 Align: =Align.Center
-                                                Wrap: =false
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorText
+                                                FontWeight: =FontWeight.Semibold
                                                 Height: =24
-                                                PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="No services listed yet."
+                                                PaddingTop: =0
+                                                Size: =16
+                                                Text: ="No services listed yet."
+                                                Wrap: =false
                                           - txtStatSvcEmptyBody:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="Service health appears here as soon as the IT team adds services to the catalog."
-                                                Size: =14
-                                                Color: =nfColorMuted
+                                                AccessibleLabel: ="Service health appears here as soon as the IT team adds services to the catalog."
                                                 Align: =Align.Center
-                                                Wrap: =true
-                                                VerticalAlign: =VerticalAlign.Top
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorMuted
                                                 Height: =64
-                                                PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="Service health appears here as soon as the IT team adds services to the catalog."
+                                                PaddingTop: =0
+                                                Size: =14
+                                                Text: ="Service health appears here as soon as the IT team adds services to the catalog."
+                                                VerticalAlign: =VerticalAlign.Top
                               - conStatAnnCard:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutGap: =12
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =If(ServiceStatusScreen.Width >= 960, 2, 0)
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    Height: =Max(540, ServiceStatusScreen.Height - 228)
-                                    Fill: =nfColorSurface
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
-                                    RadiusTopLeft: =12
-                                    RadiusTopRight: =12
-                                    RadiusBottomLeft: =12
-                                    RadiusBottomRight: =12
                                     DropShadow: =DropShadow.Semilight
-                                    PaddingTop: =If(ServiceStatusScreen.Width >= 760, 20, 16)
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(ServiceStatusScreen.Width >= 960, 2, 0)
+                                    Height: =Max(540, ServiceStatusScreen.Height - 228)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
                                     PaddingBottom: =If(ServiceStatusScreen.Width >= 760, 20, 16)
                                     PaddingLeft: =If(ServiceStatusScreen.Width >= 760, 20, 16)
                                     PaddingRight: =If(ServiceStatusScreen.Width >= 760, 20, 16)
+                                    PaddingTop: =If(ServiceStatusScreen.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
                                   Children:
                                     - conStatAnnHead:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Horizontal
-                                          LayoutAlignItems: =LayoutAlignItems.Center
-                                          LayoutGap: =12
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
                                           FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
                                           Height: =50
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                         Children:
                                           - conStatAnnHeadIcon:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                Width: =40
-                                                Height: =40
                                                 Fill: =nfColorInfoBg
-                                                RadiusTopLeft: =10
-                                                RadiusTopRight: =10
+                                                FillPortions: =0
+                                                Height: =40
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 RadiusBottomLeft: =10
                                                 RadiusBottomRight: =10
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                Width: =40
                                               Children:
                                                 - icoStatAnnHead:
                                                     Control: ModernIcon
                                                     Properties:
+                                                      AccessibleLabel: ="Announcements"
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Height: =22
                                                       Icon: ="Megaphone"
                                                       IconColor: =nfColorSky
                                                       Width: =22
-                                                      Height: =22
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: ="Announcements"
                                           - conStatAnnHeadText:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutGap: =2
-                                                LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
-                                                FillPortions: =1
-                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
                                               Children:
                                                 - txtStatAnnTitle:
                                                     Control: ModernText
                                                     Properties:
-                                                      Text: ="Announcements"
-                                                      Size: =20
-                                                      FontWeight: =FontWeight.Semibold
+                                                      AccessibleLabel: ="Announcements"
+                                                      AlignInContainer: =AlignInContainer.Stretch
                                                       Color: =nfColorText
-                                                      Wrap: =false
+                                                      FontWeight: =FontWeight.Semibold
                                                       Height: =30
-                                                      PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      AccessibleLabel: ="Announcements"
+                                                      PaddingTop: =0
+                                                      Size: =20
+                                                      Text: ="Announcements"
+                                                      Wrap: =false
                                                 - txtStatAnnCaption:
                                                     Control: ModernText
                                                     Properties:
-                                                      Text: ="Maintenance, alerts and news"
-                                                      Size: =12
+                                                      AccessibleLabel: ="Maintenance, alerts and news"
+                                                      AlignInContainer: =AlignInContainer.Stretch
                                                       Color: =nfColorMuted
-                                                      Wrap: =false
                                                       Height: =18
-                                                      PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      AccessibleLabel: ="Maintenance, alerts and news"
+                                                      PaddingTop: =0
+                                                      Size: =12
+                                                      Text: ="Maintenance, alerts and news"
+                                                      Wrap: =false
                                     - galStatAnnouncements:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
-                                          TabIndex: =0
-                                          Items: =colAnnouncements
-                                          TemplateSize: =257
-                                          TemplatePadding: =0
-                                          Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
-                                          ShowScrollbar: =true
                                           AccessibleLabel: ="Active IT announcements, pinned first then newest"
                                           FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
+                                          Items: =colAnnouncements
+                                          TabIndex: =0
+                                          TemplatePadding: =0
+                                          TemplateSize: =257
                                           Visible: =!IsEmpty(colAnnouncements)
                                         Children:
                                           - conStatAnnRow:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                Width: =Parent.TemplateWidth
-                                                Height: =Parent.TemplateHeight
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                LayoutDirection: =LayoutDirection.Vertical
-                                                LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                LayoutGap: =0
                                                 Fill: =nfColorSurface
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                Width: =Parent.TemplateWidth
                                               Children:
                                                 - conStatAnnRowBody:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =12
-                                                      LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
-                                                      FillPortions: =1
-                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
                                                     Children:
                                                       - conStatAnnAccent:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
-                                                            LayoutMinWidth: =0
-                                                            LayoutMinHeight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Stretch
-                                                            Width: =4
                                                             Fill: |-
                                                               =Switch(ThisItem.Severity.Value,
                                                                 "Critical", nfColorDangerFg,
                                                                 "Advisory", nfColorWarningFg,
                                                                 "Info", nfColorInfoFg,
                                                                 nfColorNeutralFg)
+                                                            FillPortions: =0
+                                                            LayoutDirection: =LayoutDirection.Horizontal
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            Width: =4
                                                       - conStatAnnInfo:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
-                                                            LayoutDirection: =LayoutDirection.Vertical
                                                             LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                            LayoutDirection: =LayoutDirection.Vertical
                                                             LayoutGap: =6
-                                                            LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
-                                                            FillPortions: =1
-                                                            AlignInContainer: =AlignInContainer.Stretch
-                                                            PaddingTop: =12
+                                                            LayoutMinWidth: =0
                                                             PaddingBottom: =12
                                                             PaddingRight: =16
+                                                            PaddingTop: =12
                                                           Children:
                                                             - conStatAnnMeta:
                                                                 Control: GroupContainer
                                                                 Variant: AutoLayout
                                                                 Properties:
-                                                                  LayoutDirection: =LayoutDirection.Horizontal
-                                                                  LayoutAlignItems: =LayoutAlignItems.Center
-                                                                  LayoutGap: =8
-                                                                  LayoutMinWidth: =0
-                                                                  LayoutMinHeight: =0
                                                                   FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Height: =24
+                                                                  LayoutAlignItems: =LayoutAlignItems.Center
+                                                                  LayoutDirection: =LayoutDirection.Horizontal
+                                                                  LayoutGap: =8
+                                                                  LayoutMinHeight: =0
+                                                                  LayoutMinWidth: =0
                                                                 Children:
-                                                                  - txtStatAnnSeverity:
-                                                                      Control: ModernText
+                                                                  - bdgStatAnnSeverity:
+                                                                      Control: ModernBadge
                                                                       Properties:
-                                                                        Text: =Coalesce(ThisItem.Severity.Value, "Notice")
-                                                                        Size: =12
-                                                                        FontWeight: =FontWeight.Semibold
+                                                                        AccessibleLabel: ="Severity " & Coalesce(ThisItem.Severity.Value, "Notice")
+                                                                        Align: =Align.Center
+                                                                        AlignInContainer: =AlignInContainer.Center
+                                                                        Appearance: =BadgeAppearance.Filled
                                                                         Color: |-
                                                                           =Switch(ThisItem.Severity.Value,
                                                                             "Critical", nfColorDangerFg,
@@ -1207,242 +1006,226 @@ Screens:
                                                                             "Advisory", nfColorWarningBg,
                                                                             "Info", nfColorInfoBg,
                                                                             nfColorNeutralBg)
-                                                                        Align: =Align.Center
-                                                                        VerticalAlign: =VerticalAlign.Middle
-                                                                        Wrap: =false
-                                                                        Width: =Switch(ThisItem.Severity.Value, "Critical", 84, "Advisory", 88, "Info", 60, 76)
+                                                                        Content: =Coalesce(ThisItem.Severity.Value, "Notice")
+                                                                        FontWeight: =FontWeight.Semibold
                                                                         Height: =24
-                                                                        PaddingTop: =0
+                                                                        LayoutMinHeight: =0
+                                                                        LayoutMinWidth: =0
                                                                         PaddingBottom: =0
                                                                         PaddingLeft: =10
                                                                         PaddingRight: =10
-                                                                        RadiusTopLeft: =12
-                                                                        RadiusTopRight: =12
+                                                                        PaddingTop: =0
                                                                         RadiusBottomLeft: =12
                                                                         RadiusBottomRight: =12
-                                                                        FillPortions: =0
-                                                                        AlignInContainer: =AlignInContainer.Center
-                                                                        AccessibleLabel: ="Severity " & Self.Text
+                                                                        RadiusTopLeft: =12
+                                                                        RadiusTopRight: =12
+                                                                        Size: =12
+                                                                        Width: =Switch(ThisItem.Severity.Value, "Critical", 84, "Advisory", 88, "Info", 60, 76)
                                                                   - txtStatAnnPinned:
                                                                       Control: ModernText
                                                                       Properties:
-                                                                        Text: ="Pinned"
-                                                                        Size: =12
-                                                                        FontWeight: =FontWeight.Semibold
-                                                                        Color: =nfColorText
-                                                                        Fill: =nfColorSurface
+                                                                        AccessibleLabel: ="Pinned announcement"
+                                                                        Align: =Align.Center
+                                                                        AlignInContainer: =AlignInContainer.Center
                                                                         BorderColor: =nfColorBorder
                                                                         BorderThickness: =1
-                                                                        Align: =Align.Center
-                                                                        VerticalAlign: =VerticalAlign.Middle
-                                                                        Wrap: =false
-                                                                        Width: =72
+                                                                        Color: =nfColorText
+                                                                        Fill: =nfColorSurface
+                                                                        FontWeight: =FontWeight.Semibold
                                                                         Height: =24
-                                                                        PaddingTop: =0
                                                                         PaddingBottom: =0
                                                                         PaddingLeft: =10
                                                                         PaddingRight: =10
-                                                                        RadiusTopLeft: =12
-                                                                        RadiusTopRight: =12
+                                                                        PaddingTop: =0
                                                                         RadiusBottomLeft: =12
                                                                         RadiusBottomRight: =12
-                                                                        FillPortions: =0
-                                                                        AlignInContainer: =AlignInContainer.Center
-                                                                        AccessibleLabel: ="Pinned announcement"
+                                                                        RadiusTopLeft: =12
+                                                                        RadiusTopRight: =12
+                                                                        Size: =12
+                                                                        Text: ="Pinned"
                                                                         Visible: =Coalesce(ThisItem.IsPinned, false)
+                                                                        Width: =72
+                                                                        Wrap: =false
                                                             - txtStatAnnItemTitle:
                                                                 Control: ModernText
                                                                 Properties:
-                                                                  Text: =ThisItem.Title
-                                                                  Size: =16
-                                                                  FontWeight: =FontWeight.Semibold
+                                                                  AccessibleLabel: =ThisItem.Title
+                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Color: =nfColorText
-                                                                  Wrap: =true
-                                                                  VerticalAlign: =VerticalAlign.Top
+                                                                  FontWeight: =FontWeight.Semibold
                                                                   Height: =48
-                                                                  PaddingTop: =0
                                                                   PaddingBottom: =0
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
-                                                                  FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
-                                                                  AccessibleLabel: =ThisItem.Title
+                                                                  PaddingTop: =0
+                                                                  Size: =16
+                                                                  Text: =ThisItem.Title
+                                                                  VerticalAlign: =VerticalAlign.Top
                                                             - txtStatAnnBody:
                                                                 Control: ModernText
                                                                 Properties:
-                                                                  Text: =ThisItem.Body
-                                                                  Size: =14
+                                                                  AccessibleLabel: =ThisItem.Body
+                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Color: =nfColorText
-                                                                  Wrap: =true
-                                                                  VerticalAlign: =VerticalAlign.Top
                                                                   Height: =106
-                                                                  PaddingTop: =0
                                                                   PaddingBottom: =0
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
-                                                                  FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
-                                                                  AccessibleLabel: =ThisItem.Body
+                                                                  PaddingTop: =0
+                                                                  Size: =14
+                                                                  Text: =ThisItem.Body
+                                                                  VerticalAlign: =VerticalAlign.Top
                                                             - txtStatAnnDates:
                                                                 Control: ModernText
                                                                 Properties:
-                                                                  Text: |-
-                                                                    ="Published " & Text(ThisItem.PublishOn, "mmm d, yyyy") &
-                                                                      If(IsBlank(ThisItem.ExpiresOn), "", " · until " & Text(ThisItem.ExpiresOn, "mmm d, yyyy"))
-                                                                  Size: =12
+                                                                  AccessibleLabel: =Self.Text
+                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Color: =nfColorMuted
-                                                                  Wrap: =true
-                                                                  VerticalAlign: =VerticalAlign.Top
                                                                   Height: =36
-                                                                  PaddingTop: =0
                                                                   PaddingBottom: =0
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
-                                                                  FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
-                                                                  AccessibleLabel: =Self.Text
+                                                                  PaddingTop: =0
+                                                                  Size: =12
+                                                                  Text: |-
+                                                                    ="Published " & Text(ThisItem.PublishOn, "mmm d, yyyy") &
+                                                                      If(IsBlank(ThisItem.ExpiresOn), "", " · until " & Text(ThisItem.ExpiresOn, "mmm d, yyyy"))
+                                                                  VerticalAlign: =VerticalAlign.Top
                                                 - conStatAnnDivider:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      Height: =1
                                                       Fill: =nfColorBorder
+                                                      FillPortions: =0
+                                                      Height: =1
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                     - conStatAnnEmpty:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutJustifyContent: =LayoutJustifyContent.Center
-                                          LayoutGap: =8
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
                                           FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
                                           Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
-                                          PaddingTop: =16
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =8
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                           PaddingBottom: =16
                                           PaddingLeft: =16
                                           PaddingRight: =16
+                                          PaddingTop: =16
                                           Visible: =IsEmpty(colAnnouncements)
                                         Children:
                                           - conStatAnnEmptyIcon:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                Width: =48
-                                                Height: =48
                                                 Fill: =nfColorNeutralBg
-                                                RadiusTopLeft: =24
-                                                RadiusTopRight: =24
+                                                FillPortions: =0
+                                                Height: =48
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 RadiusBottomLeft: =24
                                                 RadiusBottomRight: =24
+                                                RadiusTopLeft: =24
+                                                RadiusTopRight: =24
+                                                Width: =48
                                               Children:
                                                 - icoStatAnnEmpty:
                                                     Control: ModernIcon
                                                     Properties:
+                                                      AccessibleLabel: ="No announcements"
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Height: =24
                                                       Icon: ="Megaphone"
                                                       IconColor: =nfColorMuted
                                                       Width: =24
-                                                      Height: =24
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: ="No announcements"
                                           - txtStatAnnEmptyTitle:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="No active announcements."
-                                                Size: =16
-                                                FontWeight: =FontWeight.Semibold
-                                                Color: =nfColorText
+                                                AccessibleLabel: ="No active announcements."
                                                 Align: =Align.Center
-                                                Wrap: =false
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorText
+                                                FontWeight: =FontWeight.Semibold
                                                 Height: =24
-                                                PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="No active announcements."
+                                                PaddingTop: =0
+                                                Size: =16
+                                                Text: ="No active announcements."
+                                                Wrap: =false
                                           - txtStatAnnEmptyBody:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="When the IT team posts maintenance windows or alerts, they will show up here."
-                                                Size: =14
-                                                Color: =nfColorMuted
+                                                AccessibleLabel: ="When the IT team posts maintenance windows or alerts, they will show up here."
                                                 Align: =Align.Center
-                                                Wrap: =true
-                                                VerticalAlign: =VerticalAlign.Top
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorMuted
                                                 Height: =64
-                                                PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="When the IT team posts maintenance windows or alerts, they will show up here."
+                                                PaddingTop: =0
+                                                Size: =14
+                                                Text: ="When the IT team posts maintenance windows or alerts, they will show up here."
+                                                VerticalAlign: =VerticalAlign.Top
             - conStatFooter:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Horizontal
-                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                  LayoutAlignItems: =LayoutAlignItems.Center
-                  LayoutGap: =16
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
-                  FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  Height: =56
                   Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
                   PaddingLeft: =If(ServiceStatusScreen.Width >= 960, 40, 16)
                   PaddingRight: =If(ServiceStatusScreen.Width >= 960, 40, 16)
                 Children:
                   - txtStatCopyright:
                       Control: ModernText
                       Properties:
-                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
-                        Size: =12
+                        AccessibleLabel: =Self.Text
+                        AlignInContainer: =AlignInContainer.Center
                         Color: =nfColorFooterText
-                        Wrap: =false
+                        FillPortions: =1
                         Height: =20
                         LayoutMinWidth: =0
-                        PaddingTop: =0
                         PaddingBottom: =0
                         PaddingLeft: =0
                         PaddingRight: =0
-                        FillPortions: =1
-                        AlignInContainer: =AlignInContainer.Center
-                        AccessibleLabel: =Self.Text
+                        PaddingTop: =0
+                        Size: =12
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Wrap: =false
                   - txtStatFooterContact:
                       Control: ModernText
                       Properties:
-                        Text: |-
-                          =If(IsBlank(nfPrimaryContact), "",
-                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
-                        Size: =12
-                        Color: =nfColorFooterText
+                        AccessibleLabel: =Self.Text
                         Align: =Align.Right
-                        Wrap: =false
-                        Width: =380
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
                         Height: =20
-                        PaddingTop: =0
                         PaddingBottom: =0
                         PaddingLeft: =0
                         PaddingRight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Center
-                        AccessibleLabel: =Self.Text
+                        PaddingTop: =0
+                        Size: =12
+                        Text: |-
+                          =If(IsBlank(nfPrimaryContact), "",
+                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
                         Visible: =ServiceStatusScreen.Width >= 760 && !IsBlank(nfPrimaryContact)
+                        Width: =380
+                        Wrap: =false
