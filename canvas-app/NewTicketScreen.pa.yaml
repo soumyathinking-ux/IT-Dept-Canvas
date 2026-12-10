@@ -1410,7 +1410,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      Width: =Parent.TemplateWidth
+                                                      Width: =galNewTCategory.TemplateWidth
                                                       Height: =Parent.TemplateHeight
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
@@ -1520,7 +1520,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      Width: =Parent.TemplateWidth
+                                                      Width: =galNewTPriority.TemplateWidth
                                                       Height: =Parent.TemplateHeight
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
@@ -1719,7 +1719,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      Width: =Parent.TemplateWidth
+                                                      Width: =galNewTDevices.TemplateWidth
                                                       Height: =Parent.TemplateHeight
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
@@ -2204,7 +2204,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      Width: =Parent.TemplateWidth
+                                                      Width: =galNewTSuggest.TemplateWidth
                                                       Height: =Parent.TemplateHeight
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
