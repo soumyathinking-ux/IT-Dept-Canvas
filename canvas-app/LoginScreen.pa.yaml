@@ -4,7 +4,7 @@ Screens:
       Fill: =nfColorPage
       LoadingSpinnerColor: =nfColorSky
     Children:
-      - ScreenContainer1:
+      - conS1Root:
           Control: GroupContainer
           Variant: AutoLayout
           Properties:
@@ -20,7 +20,7 @@ Screens:
             RadiusTopRight: =0
             Width: =Parent.Width
           Children:
-            - HeaderContainer1:
+            - conS1Header:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
@@ -145,7 +145,7 @@ Screens:
                               Size: =14
                               Text: ="Contact IT"
                               Width: =128
-            - MainContainer1:
+            - conS1Main:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
@@ -662,7 +662,7 @@ Screens:
                                                 Size: =14
                                                 Text: ="Email"
                                                 Visible: =!IsBlank(nfPrimaryContact.Email)
-            - FooterContainer1:
+            - conS1Footer:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
