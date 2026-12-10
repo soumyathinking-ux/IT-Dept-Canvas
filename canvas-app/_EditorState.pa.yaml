@@ -1,0 +1,10 @@
+EditorState:
+  ScreensOrder:
+    - LoginScreen
+    - HomeScreen
+    - AccessDeniedScreen
+    - NewTicketScreen
+    - MyTicketsScreen
+    - KnowledgeBaseScreen
+    - ServiceStatusScreen
+    - MyDevicesScreen

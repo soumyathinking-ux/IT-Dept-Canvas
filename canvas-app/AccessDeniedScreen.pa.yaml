@@ -1,0 +1,1993 @@
+Screens:
+  AccessDeniedScreen:
+    Properties:
+      Fill: =nfColorPage
+      OnVisible: |-
+        =UpdateContext({locRetryBusy: false, locRequestBusy: false, locRetryError: "", locRequestError: "", locCheckedNote: false})
+    Children:
+      - conDenyRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutGap: =0
+            Fill: =nfColorPage
+          Children:
+            - conDenyHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =116
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =0
+                  Fill: =nfColorNavy
+                Children:
+                  - conDenyTopBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =64
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =12
+                        PaddingLeft: =If(AccessDeniedScreen.Width >= 960, 40, 16)
+                        PaddingRight: =If(AccessDeniedScreen.Width >= 960, 40, 16)
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        Fill: =nfColorNavy
+                      Children:
+                        - conDenyBrand:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              Width: =If(AccessDeniedScreen.Width >= 480, 224, 40)
+                              Height: =40
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =12
+                            Children:
+                              - icoDenyLogo:
+                                  Control: ModernIcon
+                                  Properties:
+                                    AccessibleLabel: ="IT Service Desk logo"
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Width: =40
+                                    Height: =40
+                                    Icon: ="Shield"
+                                    IconColor: =RGBA(255, 255, 255, 1)
+                                    Fill: =nfColorSky
+                                    PaddingTop: =8
+                                    PaddingBottom: =8
+                                    PaddingLeft: =8
+                                    PaddingRight: =8
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                              - txtDenyBrand:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =AccessDeniedScreen.Width >= 480
+                                    Width: =172
+                                    Height: =28
+                                    Text: ="IT Service Desk"
+                                    Size: =19
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    Wrap: =false
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                        - btnDenySignIn:
+                            Control: ModernButton
+                            Properties:
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Visible: =IsBlank(gblPortalUser)
+                              Width: =96
+                              Height: =44
+                              Text: ="Sign in"
+                              BasePaletteColor: =nfColorSky
+                              FontWeight: =FontWeight.Semibold
+                              AccessibleLabel: ="Go to the sign-in page"
+                              OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                  - conDenyNavBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =52
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =4
+                        PaddingLeft: =If(AccessDeniedScreen.Width >= 960, 40, 16)
+                        PaddingRight: =If(AccessDeniedScreen.Width >= 960, 40, 16)
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        Fill: =nfColorNavy2
+                      Children:
+                        - btnDenyNavKb:
+                            Control: ModernButton
+                            Properties:
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Width: =136
+                              Height: =44
+                              Text: ="Knowledge Base"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =nfColorNavText
+                              AccessibleLabel: ="Knowledge Base"
+                              OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                        - btnDenyNavStatus:
+                            Control: ModernButton
+                            Properties:
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Width: =132
+                              Height: =44
+                              Text: ="Service Status"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =nfColorNavText
+                              AccessibleLabel: ="Service Status"
+                              OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+            - conDenyContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  Height: |-
+                    =Max(
+                        AccessDeniedScreen.Height - 172,
+                        If(AccessDeniedScreen.Width >= 760, 72, 48) + conDenyBody.Height
+                    )
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =0
+                  PaddingTop: =If(AccessDeniedScreen.Width >= 760, 32, 24)
+                  PaddingBottom: =If(AccessDeniedScreen.Width >= 760, 40, 24)
+                  PaddingLeft: =If(AccessDeniedScreen.Width >= 960, 40, 16)
+                  PaddingRight: =If(AccessDeniedScreen.Width >= 960, 40, 16)
+                Children:
+                  - conDenyBody:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Width: =Min(1000, AccessDeniedScreen.Width - 2 * If(AccessDeniedScreen.Width >= 960, 40, 16))
+                        Height: |-
+                          =If(
+                              AccessDeniedScreen.Width >= 960,
+                              Max(conDenyMainCard.Height, conDenySupportCard.Height),
+                              conDenyMainCard.Height + 24 + conDenySupportCard.Height
+                          )
+                        LayoutDirection: =If(AccessDeniedScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                        LayoutAlignItems: =LayoutAlignItems.Start
+                        LayoutGap: =24
+                      Children:
+                        - conDenyMainCard:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Start
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Width: =If(AccessDeniedScreen.Width >= 960, (Parent.Width - 24) * 2 / 3, Parent.Width)
+                              Height: |-
+                                =2 * If(AccessDeniedScreen.Width >= 760, 20, 16) + 4
+                                    + conDenyReasonRow.Height
+                                    + 16 + txtDenyTitle.Height
+                                    + 16 + txtDenyExplain.Height
+                                    + If(conDenyLocked.Visible, 16 + conDenyLocked.Height, 0)
+                                    + If(conDenyAttempt.Visible, 16 + conDenyAttempt.Height, 0)
+                                    + If(txtDenyCheckedNote.Visible, 16 + txtDenyCheckedNote.Height, 0)
+                                    + 16 + conDenyActions.Height
+                                    + If(txtDenyRetryError.Visible, 16 + txtDenyRetryError.Height, 0)
+                                    + If(txtDenyRequestError.Visible, 16 + txtDenyRequestError.Height, 0)
+                                    + If(conDenyReceipt.Visible, 16 + conDenyReceipt.Height, 0)
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =16
+                              PaddingTop: =If(AccessDeniedScreen.Width >= 760, 20, 16)
+                              PaddingBottom: =If(AccessDeniedScreen.Width >= 760, 20, 16)
+                              PaddingLeft: =If(AccessDeniedScreen.Width >= 760, 20, 16)
+                              PaddingRight: =If(AccessDeniedScreen.Width >= 760, 20, 16)
+                              Fill: =nfColorSurface
+                              BorderColor: =nfColorBorder
+                              BorderThickness: =1
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
+                              DropShadow: =DropShadow.Regular
+                            Children:
+                              - conDenyReasonRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Height: =64
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutGap: =16
+                                  Children:
+                                    - icoDenyReason:
+                                        Control: ModernIcon
+                                        Properties:
+                                          AccessibleLabel: ="Access status"
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Width: =64
+                                          Height: =64
+                                          Icon: |-
+                                            =Switch(
+                                                gblDenyReason,
+                                                "NotRegistered", "PersonProhibited",
+                                                "Disabled", "ShieldError",
+                                                "Locked", "LockClosed",
+                                                "Info"
+                                            )
+                                          IconColor: =If(IsBlank(gblDenyReason), nfColorNeutralFg, nfColorDangerFg)
+                                          Fill: =If(IsBlank(gblDenyReason), nfColorNeutralBg, nfColorDangerBg)
+                                          PaddingTop: =16
+                                          PaddingBottom: =16
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                          RadiusTopLeft: =16
+                                          RadiusTopRight: =16
+                                          RadiusBottomLeft: =16
+                                          RadiusBottomRight: =16
+                                    - conDenyReasonMeta:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =1
+                                          AlignInContainer: =AlignInContainer.Center
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =50
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =8
+                                        Children:
+                                          - txtDenyStatusPill:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =116
+                                                Height: =24
+                                                Text: =If(IsBlank(gblDenyReason), "No attempt", "Access denied")
+                                                Size: =12
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =If(IsBlank(gblDenyReason), nfColorNeutralFg, nfColorDangerFg)
+                                                Fill: =If(IsBlank(gblDenyReason), nfColorNeutralBg, nfColorDangerBg)
+                                                Align: =Align.Center
+                                                Wrap: =false
+                                                PaddingTop: =4
+                                                PaddingBottom: =4
+                                                PaddingLeft: =10
+                                                PaddingRight: =10
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                          - txtDenyEyebrow:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =18
+                                                Text: |-
+                                                  =Switch(
+                                                      gblDenyReason,
+                                                      "NotRegistered", "Account not registered",
+                                                      "Disabled", "Portal access disabled",
+                                                      "Locked", "Account locked",
+                                                      "IT portal access check"
+                                                  )
+                                                Size: =13
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorMuted
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                              - txtDenyTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Height: =Max(1, RoundUp(Len(Self.Text) * 0.6 * Self.Size / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16), 1), 0)) * If(AccessDeniedScreen.Width >= 760, 36, 32)
+                                    Text: |-
+                                      =Switch(
+                                          gblDenyReason,
+                                          "NotRegistered", "You're not registered for the IT portal",
+                                          "Disabled", "Your portal access is disabled",
+                                          "Locked", "Your account is locked",
+                                          "No recent sign-in attempt"
+                                      )
+                                    Size: =If(AccessDeniedScreen.Width >= 760, 28, 24)
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =nfColorText
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                              - txtDenyExplain:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Height: =Max(1, RoundUp(Len(Self.Text) * 8.25 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16), 1), 0)) * 22
+                                    Text: |-
+                                      =Switch(
+                                          gblDenyReason,
+                                          "NotRegistered", "Your Microsoft account (" & User().Email & ") isn't on the IT portal access list. Request access and the service desk will review it.",
+                                          "Disabled", "Your access to the IT portal has been disabled. Request access to have it reviewed by the service desk.",
+                                          "Locked", "Your portal account is locked for security reasons. Contact the IT Service Desk to unlock it.",
+                                          "Return to the sign-in page to verify your access."
+                                      )
+                                    Size: =15
+                                    Color: =nfColorMuted
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                              - conDenyLocked:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =gblDenyReason = "Locked"
+                                    Height: =Max(24, txtDenyLockedText.Height) + 24
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Start
+                                    LayoutGap: =12
+                                    PaddingTop: =12
+                                    PaddingBottom: =12
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    Fill: =nfColorWarningBg
+                                    BorderColor: =nfColorWarningFg
+                                    BorderThickness: =1
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                  Children:
+                                    - icoDenyLocked:
+                                        Control: ModernIcon
+                                        Properties:
+                                          AccessibleLabel: ="Warning"
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Start
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Width: =24
+                                          Height: =24
+                                          Icon: ="Warning"
+                                          IconColor: =nfColorWarningFg
+                                    - txtDenyLockedText:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          FillPortions: =1
+                                          AlignInContainer: =AlignInContainer.Start
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =Max(1, RoundUp(Len(Self.Text) * 7.7 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 60, 1), 0)) * 20
+                                          Text: ="Your account stays locked until the IT Service Desk unlocks it. Contact them using the details on this page and quote the reference from your latest sign-in attempt."
+                                          Size: =14
+                                          Color: =nfColorText
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                              - conDenyAttempt:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =!IsBlank(gblLastSignIn)
+                                    Height: |-
+                                      =32 + conDenyAttemptHead.Height
+                                          + 12 + conDenyAttemptRow.Height
+                                          + 12 + conDenyAttemptReason.Height
+                                          + 12 + conDenyAttemptAccount.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =12
+                                    PaddingTop: =16
+                                    PaddingBottom: =16
+                                    PaddingLeft: =16
+                                    PaddingRight: =16
+                                    Fill: =nfColorNeutralBg
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                  Children:
+                                    - conDenyAttemptHead:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =24
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutGap: =8
+                                        Children:
+                                          - txtDenyAttemptHeading:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =20
+                                                Text: ="Sign-in attempt"
+                                                Size: =14
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                          - txtDenyOutcomePill:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =84
+                                                Height: =24
+                                                Text: =Text(gblLastSignIn.Outcome)
+                                                Size: =12
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =If(gblLastSignIn.Outcome = 'Outcome (Sign-in Logs)'.Granted, nfColorSuccessFg, nfColorDangerFg)
+                                                Fill: =If(gblLastSignIn.Outcome = 'Outcome (Sign-in Logs)'.Granted, nfColorSuccessBg, nfColorDangerBg)
+                                                Align: =Align.Center
+                                                Wrap: =false
+                                                PaddingTop: =4
+                                                PaddingBottom: =4
+                                                PaddingLeft: =10
+                                                PaddingRight: =10
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                    - conDenyAttemptRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =If(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32 >= 400, 38, 88)
+                                          LayoutDirection: =If(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32 >= 400, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =12
+                                        Children:
+                                          - conDenyAttemptTime:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =If(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32 >= 400, 1, 0)
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =38
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =2
+                                              Children:
+                                                - txtDenyAttemptTimeLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =16
+                                                      Text: ="Attempted"
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                - txtDenyAttemptTimeValue:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =20
+                                                      Text: =Text(gblLastSignIn.'Attempted On', "mmm d, yyyy h:mm AM/PM")
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                          - conDenyAttemptRef:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =If(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32 >= 400, 1, 0)
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =38
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =2
+                                              Children:
+                                                - txtDenyAttemptRefLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =16
+                                                      Text: ="Reference"
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                - txtDenyAttemptRefValue:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =20
+                                                      Text: =Upper(Right(Text(gblLastSignIn.'Sign-in Log'), 8))
+                                                      Size: =14
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorText
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                    - conDenyAttemptReason:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =18 + txtDenyAttemptReasonValue.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =2
+                                        Children:
+                                          - txtDenyAttemptReasonLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =16
+                                                Text: ="Reason"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                          - txtDenyAttemptReasonValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =Max(1, RoundUp(Len(Self.Text) * 7.7 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32, 1), 0)) * 20
+                                                Text: =gblLastSignIn.Reason
+                                                Size: =14
+                                                Color: =nfColorText
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                    - conDenyAttemptAccount:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =18 + txtDenyAttemptAccountValue.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =2
+                                        Children:
+                                          - txtDenyAttemptAccountLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =16
+                                                Text: ="Account"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                          - txtDenyAttemptAccountValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =Max(1, RoundUp(Len(Self.Text) * 7.7 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32, 1), 0)) * 20
+                                                Text: =gblLastSignIn.Email
+                                                Size: =14
+                                                Color: =nfColorText
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                              - txtDenyCheckedNote:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =locCheckedNote && !IsBlank(gblLastSignIn)
+                                    Height: =Max(1, RoundUp(Len(Self.Text) * 7.15 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 24, 1), 0)) * 18 + 16
+                                    Text: |-
+                                      ="Checked again at " & Text(gblLastSignIn.'Attempted On', "h:mm AM/PM") & ". Access is still not available, so the attempt details above are from this latest check."
+                                    Size: =13
+                                    Color: =nfColorInfoFg
+                                    Fill: =nfColorInfoBg
+                                    PaddingTop: =8
+                                    PaddingBottom: =8
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                              - conDenyActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Height: |-
+                                      =With(
+                                          {n: 1 + If(btnDenyRetry.Visible, 1, 0) + If(btnDenyRequest.Visible, 1, 0)},
+                                          If(AccessDeniedScreen.Width >= 760, 44, n * 44 + (n - 1) * 12)
+                                      )
+                                    LayoutDirection: =If(AccessDeniedScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                    LayoutAlignItems: =LayoutAlignItems.Start
+                                    LayoutGap: =12
+                                  Children:
+                                    - btnDenyRetry:
+                                        Control: ModernButton
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Start
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Visible: =!IsBlank(gblDenyReason)
+                                          Width: =If(AccessDeniedScreen.Width >= 760, 140, conDenyMainCard.Width - 32)
+                                          Height: =44
+                                          Text: =If(locRetryBusy, "Checking…", "Try again")
+                                          BasePaletteColor: =nfColorSky
+                                          FontWeight: =FontWeight.Semibold
+                                          DisplayMode: =If(locRetryBusy || locRequestBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          AccessibleLabel: ="Try again to verify your IT portal access"
+                                          OnSelect: |-
+                                            =UpdateContext({locRetryBusy: true, locRetryError: "", locRequestError: "", locCheckedNote: false});
+                                            If(
+                                                IsError(Refresh('IT Portal Users')),
+                                                UpdateContext({locRetryError: "We couldn't check your access right now. Nothing has changed. Please try again in a moment."}),
+                                                With(
+                                                    {portalUser: LookUp('IT Portal Users', Email = User().Email)},
+                                                    If(
+                                                        IsError(portalUser),
+                                                        UpdateContext({locRetryError: "We couldn't check your access right now. Nothing has changed. Please try again in a moment."}),
+                                                        With(
+                                                            {
+                                                                decision: If(
+                                                                    IsBlank(portalUser), "NotRegistered",
+                                                                    portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Active, "Granted",
+                                                                    portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Locked, "Locked",
+                                                                    "Disabled"
+                                                                ),
+                                                                reasonText: If(
+                                                                    IsBlank(portalUser), "No IT Portal Users record",
+                                                                    portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Active, "Active access",
+                                                                    portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Locked, "Access status Locked",
+                                                                    portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Disabled, "Access status Disabled",
+                                                                    "Access status not active"
+                                                                )
+                                                            },
+                                                            With(
+                                                                {
+                                                                    logRecord: Patch(
+                                                                        'Sign-in Logs',
+                                                                        Defaults('Sign-in Logs'),
+                                                                        {
+                                                                            Summary: If(decision = "Granted", "Granted sign-in · ", "Denied sign-in · ") & User().Email,
+                                                                            Email: User().Email,
+                                                                            Outcome: If(decision = "Granted", 'Outcome (Sign-in Logs)'.Granted, 'Outcome (Sign-in Logs)'.Denied),
+                                                                            Reason: reasonText,
+                                                                            'Attempted On': Now()
+                                                                        }
+                                                                    )
+                                                                },
+                                                                If(
+                                                                    IsError(logRecord),
+                                                                    UpdateContext({locRetryError: "We couldn't record this sign-in attempt, so your access wasn't re-checked. Please try again."}),
+                                                                    Set(gblLastSignIn, logRecord);
+                                                                    If(
+                                                                        decision = "Granted",
+                                                                        Set(gblPortalUser, portalUser);
+                                                                        Set(gblDenyReason, Blank());
+                                                                        UpdateContext({locRetryBusy: false});
+                                                                        Navigate(HomeScreen, ScreenTransition.Fade),
+                                                                        Set(gblPortalUser, Blank());
+                                                                        Set(gblDenyReason, decision);
+                                                                        UpdateContext({locCheckedNote: true})
+                                                                    )
+                                                                )
+                                                            )
+                                                        )
+                                                    )
+                                                )
+                                            );
+                                            UpdateContext({locRetryBusy: false})
+                                    - btnDenyRequest:
+                                        Control: ModernButton
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Start
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Visible: =gblDenyReason = "NotRegistered" || gblDenyReason = "Disabled"
+                                          Width: =If(AccessDeniedScreen.Width >= 760, 176, conDenyMainCard.Width - 32)
+                                          Height: =44
+                                          Text: =If(!IsBlank(gblAccessRequestTicket), "Access requested", locRequestBusy, "Sending request…", "Request access")
+                                          Appearance: =ButtonAppearance.Outline
+                                          BasePaletteColor: =nfColorSky
+                                          Color: =nfColorSky
+                                          FontWeight: =FontWeight.Semibold
+                                          DisplayMode: =If(IsBlank(gblAccessRequestTicket) && !locRequestBusy && !locRetryBusy, DisplayMode.Edit, DisplayMode.Disabled)
+                                          AccessibleLabel: =If(IsBlank(gblAccessRequestTicket), "Request access to the IT portal", "Access already requested as ticket " & gblAccessRequestTicket.'Ticket Number')
+                                          OnSelect: |-
+                                            =If(
+                                                IsBlank(gblAccessRequestTicket) && (gblDenyReason = "NotRegistered" || gblDenyReason = "Disabled"),
+                                                UpdateContext({locRequestBusy: true, locRequestError: ""});
+                                                With(
+                                                    {
+                                                        newTicket: Patch(
+                                                            'IT Tickets',
+                                                            Defaults('IT Tickets'),
+                                                            {
+                                                                Title: "Portal access request for " & User().Email,
+                                                                Category: 'IT Category'.'Accounts & Access',
+                                                                Priority: 'Priority (IT Tickets)'.Medium,
+                                                                'Ticket Status': 'Ticket Status (IT Tickets)'.New,
+                                                                'Requester Email': User().Email,
+                                                                'Requester Name': User().FullName,
+                                                                Description: "Reason: " & If(gblDenyReason = "NotRegistered", "Not registered for the IT portal", "IT portal access disabled") & Char(10) &
+                                                                    "Sign-in attempt: " & If(IsBlank(gblLastSignIn), "not recorded", Text(gblLastSignIn.'Attempted On', "mmm d, yyyy h:mm AM/PM")) & Char(10) &
+                                                                    "Submitted from the IT portal access page."
+                                                            }
+                                                        )
+                                                    },
+                                                    If(
+                                                        IsError(newTicket),
+                                                        UpdateContext({locRequestError: "We couldn't send your access request, so nothing was submitted. Please try again."}),
+                                                        Set(gblAccessRequestTicket, newTicket)
+                                                    )
+                                                );
+                                                UpdateContext({locRequestBusy: false})
+                                            )
+                                    - btnDenyBack:
+                                        Control: ModernButton
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Start
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Width: =If(AccessDeniedScreen.Width >= 760, 140, conDenyMainCard.Width - 32)
+                                          Height: =44
+                                          Text: ="Back to login"
+                                          Appearance: =ButtonAppearance.Subtle
+                                          Color: =nfColorSky
+                                          FontWeight: =FontWeight.Semibold
+                                          DisplayMode: =If(locRetryBusy || locRequestBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          AccessibleLabel: ="Back to the sign-in page"
+                                          OnSelect: |-
+                                            =Set(gblPortalUser, Blank());
+                                            Set(gblDenyReason, Blank());
+                                            Set(gblLastSignIn, Blank());
+                                            Set(gblTicketPrefill, Blank());
+                                            Set(gblFocusTicketNumber, Blank());
+                                            Set(gblKbFocusArticle, Blank());
+                                            Navigate(LoginScreen, ScreenTransition.Fade)
+                              - txtDenyRetryError:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =!IsBlank(locRetryError)
+                                    Height: =Max(1, RoundUp(Len(Self.Text) * 7.15 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 24, 1), 0)) * 18 + 16
+                                    Text: =locRetryError
+                                    Size: =13
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =nfColorDangerFg
+                                    Fill: =nfColorDangerBg
+                                    PaddingTop: =8
+                                    PaddingBottom: =8
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                              - txtDenyRequestError:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =!IsBlank(locRequestError)
+                                    Height: =Max(1, RoundUp(Len(Self.Text) * 7.15 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 24, 1), 0)) * 18 + 16
+                                    Text: =locRequestError
+                                    Size: =13
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =nfColorDangerFg
+                                    Fill: =nfColorDangerBg
+                                    PaddingTop: =8
+                                    PaddingBottom: =8
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                              - conDenyReceipt:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =!IsBlank(gblAccessRequestTicket)
+                                    Height: |-
+                                      =32 + conDenyReceiptHead.Height
+                                          + 12 + txtDenyReceiptNumber.Height
+                                          + 12 + conDenyReceiptTitleGrp.Height
+                                          + 12 + conDenyReceiptPills.Height
+                                          + 12 + conDenyReceiptCategory.Height
+                                          + 12 + conDenyReceiptRequester.Height
+                                          + 12 + conDenyReceiptDesc.Height
+                                          + 12 + txtDenyReceiptNext.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =12
+                                    PaddingTop: =16
+                                    PaddingBottom: =16
+                                    PaddingLeft: =16
+                                    PaddingRight: =16
+                                    Fill: =nfColorSuccessBg
+                                    BorderColor: =nfColorSuccessFg
+                                    BorderThickness: =1
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                  Children:
+                                    - conDenyReceiptHead:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =Max(40, txtDenyReceiptHeading.Height)
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutGap: =12
+                                        Children:
+                                          - icoDenyReceipt:
+                                              Control: ModernIcon
+                                              Properties:
+                                                AccessibleLabel: ="Request submitted"
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =40
+                                                Height: =40
+                                                Icon: ="CheckmarkCircle"
+                                                IconColor: =nfColorSuccessFg
+                                                Fill: =RGBA(255, 255, 255, 1)
+                                                PaddingTop: =8
+                                                PaddingBottom: =8
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                RadiusTopLeft: =20
+                                                RadiusTopRight: =20
+                                                RadiusBottomLeft: =20
+                                                RadiusBottomRight: =20
+                                          - txtDenyReceiptHeading:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =Max(1, RoundUp(Len(Self.Text) * 9.6 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 84, 1), 0)) * 22
+                                                Text: ="Access request submitted"
+                                                Size: =16
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                    - txtDenyReceiptNumber:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =30
+                                          Text: ="Ticket " & gblAccessRequestTicket.'Ticket Number'
+                                          Size: =20
+                                          FontWeight: =FontWeight.Bold
+                                          Color: =nfColorText
+                                          Wrap: =false
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                    - conDenyReceiptTitleGrp:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =18 + txtDenyReceiptTitleValue.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =2
+                                        Children:
+                                          - txtDenyReceiptTitleLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =16
+                                                Text: ="Title"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                          - txtDenyReceiptTitleValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =Max(1, RoundUp(Len(Self.Text) * 8.4 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32, 1), 0)) * 20
+                                                Text: =gblAccessRequestTicket.Title
+                                                Size: =14
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                    - conDenyReceiptPills:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =42
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Start
+                                          LayoutGap: =12
+                                        Children:
+                                          - conDenyReceiptStatus:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =104
+                                                Height: =42
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =2
+                                              Children:
+                                                - txtDenyReceiptStatusLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =16
+                                                      Text: ="Status"
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                - txtDenyReceiptStatusPill:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Start
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Width: =104
+                                                      Height: =24
+                                                      Text: =Text(gblAccessRequestTicket.'Ticket Status')
+                                                      Size: =12
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: |-
+                                                        =Switch(
+                                                            gblAccessRequestTicket.'Ticket Status',
+                                                            'Ticket Status (IT Tickets)'.New, nfColorInfoFg,
+                                                            'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg,
+                                                            'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg,
+                                                            'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg,
+                                                            nfColorNeutralFg
+                                                        )
+                                                      Fill: |-
+                                                        =Switch(
+                                                            gblAccessRequestTicket.'Ticket Status',
+                                                            'Ticket Status (IT Tickets)'.New, nfColorInfoBg,
+                                                            'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg,
+                                                            'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg,
+                                                            'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg,
+                                                            nfColorNeutralBg
+                                                        )
+                                                      Align: =Align.Center
+                                                      Wrap: =false
+                                                      PaddingTop: =4
+                                                      PaddingBottom: =4
+                                                      PaddingLeft: =10
+                                                      PaddingRight: =10
+                                                      RadiusTopLeft: =12
+                                                      RadiusTopRight: =12
+                                                      RadiusBottomLeft: =12
+                                                      RadiusBottomRight: =12
+                                          - conDenyReceiptPriority:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =104
+                                                Height: =42
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =2
+                                              Children:
+                                                - txtDenyReceiptPriorityLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =16
+                                                      Text: ="Priority"
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                - txtDenyReceiptPriorityPill:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Start
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Width: =104
+                                                      Height: =24
+                                                      Text: =Text(gblAccessRequestTicket.Priority)
+                                                      Size: =12
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: |-
+                                                        =Switch(
+                                                            gblAccessRequestTicket.Priority,
+                                                            'Priority (IT Tickets)'.Low, nfColorNeutralFg,
+                                                            'Priority (IT Tickets)'.Medium, nfColorInfoFg,
+                                                            'Priority (IT Tickets)'.High, nfColorWarningFg,
+                                                            'Priority (IT Tickets)'.Critical, nfColorDangerFg,
+                                                            nfColorNeutralFg
+                                                        )
+                                                      Fill: |-
+                                                        =Switch(
+                                                            gblAccessRequestTicket.Priority,
+                                                            'Priority (IT Tickets)'.Low, nfColorNeutralBg,
+                                                            'Priority (IT Tickets)'.Medium, nfColorInfoBg,
+                                                            'Priority (IT Tickets)'.High, nfColorWarningBg,
+                                                            'Priority (IT Tickets)'.Critical, nfColorDangerBg,
+                                                            nfColorNeutralBg
+                                                        )
+                                                      Align: =Align.Center
+                                                      Wrap: =false
+                                                      PaddingTop: =4
+                                                      PaddingBottom: =4
+                                                      PaddingLeft: =10
+                                                      PaddingRight: =10
+                                                      RadiusTopLeft: =12
+                                                      RadiusTopRight: =12
+                                                      RadiusBottomLeft: =12
+                                                      RadiusBottomRight: =12
+                                    - conDenyReceiptCategory:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =18 + txtDenyReceiptCategoryValue.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =2
+                                        Children:
+                                          - txtDenyReceiptCategoryLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =16
+                                                Text: ="Category"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                          - txtDenyReceiptCategoryValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =Max(1, RoundUp(Len(Self.Text) * 7.7 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32, 1), 0)) * 20
+                                                Text: =Text(gblAccessRequestTicket.Category)
+                                                Size: =14
+                                                Color: =nfColorText
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                    - conDenyReceiptRequester:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =18 + txtDenyReceiptRequesterValue.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =2
+                                        Children:
+                                          - txtDenyReceiptRequesterLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =16
+                                                Text: ="Requested by"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                          - txtDenyReceiptRequesterValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =Max(1, RoundUp(Len(Self.Text) * 7.7 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32, 1), 0)) * 20
+                                                Text: =gblAccessRequestTicket.'Requester Name' & " · " & gblAccessRequestTicket.'Requester Email'
+                                                Size: =14
+                                                Color: =nfColorText
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                    - conDenyReceiptDesc:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =18 + txtDenyReceiptDescValue.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =2
+                                        Children:
+                                          - txtDenyReceiptDescLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =16
+                                                Text: ="Description"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                          - txtDenyReceiptDescValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =(RoundUp(Len(Self.Text) * 7.7 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32, 1), 0) + CountRows(Split(Self.Text, Char(10)))) * 20
+                                                Text: =gblAccessRequestTicket.Description
+                                                Size: =14
+                                                Color: =nfColorText
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                    - txtDenyReceiptNext:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =Max(1, RoundUp(Len(Self.Text) * 7.15 / Max(conDenyMainCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 32, 1), 0)) * 18
+                                          Text: ="The service desk will review your request and reply to " & gblAccessRequestTicket.'Requester Email' & "."
+                                          Size: =13
+                                          Color: =nfColorMuted
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                        - conDenySupportCard:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Start
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Width: =If(AccessDeniedScreen.Width >= 960, (Parent.Width - 24) / 3, Parent.Width)
+                              Height: |-
+                                =With(
+                                    {
+                                        contentHeight: 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) + 4
+                                            + conDenySupportHead.Height
+                                            + 12 + txtDenySupportIntro.Height
+                                            + If(conDenyContactNone.Visible, 12 + conDenyContactNone.Height, 0)
+                                            + If(conDenyContactList.Visible, 12 + conDenyContactList.Height, 0)
+                                    },
+                                    If(AccessDeniedScreen.Width >= 960, Max(conDenyMainCard.Height, contentHeight), contentHeight)
+                                )
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =12
+                              PaddingTop: =If(AccessDeniedScreen.Width >= 760, 20, 16)
+                              PaddingBottom: =If(AccessDeniedScreen.Width >= 760, 20, 16)
+                              PaddingLeft: =If(AccessDeniedScreen.Width >= 760, 20, 16)
+                              PaddingRight: =If(AccessDeniedScreen.Width >= 760, 20, 16)
+                              Fill: =nfColorSurface
+                              BorderColor: =nfColorBorder
+                              BorderThickness: =1
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              DropShadow: =DropShadow.Semilight
+                            Children:
+                              - conDenySupportHead:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Height: =44
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutGap: =12
+                                  Children:
+                                    - icoDenySupport:
+                                        Control: ModernIcon
+                                        Properties:
+                                          AccessibleLabel: ="IT support"
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Width: =44
+                                          Height: =44
+                                          Icon: ="Headset"
+                                          IconColor: =nfColorInfoFg
+                                          Fill: =nfColorInfoBg
+                                          PaddingTop: =10
+                                          PaddingBottom: =10
+                                          PaddingLeft: =10
+                                          PaddingRight: =10
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                    - conDenySupportTitles:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =1
+                                          AlignInContainer: =AlignInContainer.Center
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =40
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =2
+                                        Children:
+                                          - txtDenySupportTitle:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =22
+                                                Text: ="Need help?"
+                                                Size: =16
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                          - txtDenySupportCaption:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =16
+                                                Text: ="IT Service Desk"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =false
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                              - txtDenySupportIntro:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Height: =Max(1, RoundUp(Len(Self.Text) * 7.7 / Max(conDenySupportCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16), 1), 0)) * 20
+                                    Text: |-
+                                      =If(
+                                          gblDenyReason = "Locked",
+                                          "Only the service desk can unlock your account. Have your sign-in reference ready when you get in touch.",
+                                          "The service desk can review your portal access and answer questions while you wait."
+                                      )
+                                    Size: =14
+                                    Color: =nfColorMuted
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                              - conDenyContactNone:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =IsBlank(nfPrimaryContact)
+                                    Height: =txtDenyContactNone.Height + 24
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =0
+                                    PaddingTop: =12
+                                    PaddingBottom: =12
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    Fill: =nfColorWarningBg
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                  Children:
+                                    - txtDenyContactNone:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =Max(1, RoundUp(Len(Self.Text) * 7.7 / Max(conDenySupportCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 24, 1), 0)) * 20
+                                          Text: ="Support contact details aren't available right now. Ask your manager or local IT representative for help."
+                                          Size: =14
+                                          Color: =nfColorText
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                              - conDenyContactList:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =!IsBlank(nfPrimaryContact)
+                                    Height: |-
+                                      =conDenyCtChannel.Height
+                                          + 12 + conDenyCtHours.Height
+                                          + If(conDenyCtPhone.Visible, 12 + conDenyCtPhone.Height, 0)
+                                          + If(conDenyCtEmail.Visible, 12 + conDenyCtEmail.Height, 0)
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =12
+                                  Children:
+                                    - conDenyCtChannel:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =Max(36, conDenyCtChannelStack.Height)
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Start
+                                          LayoutGap: =12
+                                        Children:
+                                          - icoDenyCtChannel:
+                                              Control: ModernIcon
+                                              Properties:
+                                                AccessibleLabel: ="Support channel"
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =36
+                                                Height: =36
+                                                Icon: ="Chat"
+                                                IconColor: =nfColorSky
+                                                Fill: =nfColorNeutralBg
+                                                PaddingTop: =8
+                                                PaddingBottom: =8
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                          - conDenyCtChannelStack:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =18 + txtDenyCtChannelValue.Height
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =2
+                                              Children:
+                                                - txtDenyCtChannelLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =16
+                                                      Text: ="Channel"
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                - txtDenyCtChannelValue:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =Max(1, RoundUp(Len(Self.Text) * 8.4 / Max(conDenySupportCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 48, 1), 0)) * 20
+                                                      Text: =nfPrimaryContact.'Channel Name'
+                                                      Size: =14
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorText
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                    - conDenyCtHours:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Height: =Max(36, conDenyCtHoursStack.Height)
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Start
+                                          LayoutGap: =12
+                                        Children:
+                                          - icoDenyCtHours:
+                                              Control: ModernIcon
+                                              Properties:
+                                                AccessibleLabel: ="Support hours"
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =36
+                                                Height: =36
+                                                Icon: ="Clock"
+                                                IconColor: =nfColorSky
+                                                Fill: =nfColorNeutralBg
+                                                PaddingTop: =8
+                                                PaddingBottom: =8
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                          - conDenyCtHoursStack:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =18 + txtDenyCtHoursValue.Height
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =2
+                                              Children:
+                                                - txtDenyCtHoursLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =16
+                                                      Text: ="Support hours"
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                - txtDenyCtHoursValue:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =Max(1, RoundUp(Len(Self.Text) * 7.7 / Max(conDenySupportCard.Width - 2 * If(AccessDeniedScreen.Width >= 760, 20, 16) - 48, 1), 0)) * 20
+                                                      Text: =nfPrimaryContact.'Support Hours'
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                    - conDenyCtPhone:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Visible: =!IsBlank(nfPrimaryContact.Phone)
+                                          Height: =62
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Start
+                                          LayoutGap: =12
+                                        Children:
+                                          - icoDenyCtPhone:
+                                              Control: ModernIcon
+                                              Properties:
+                                                AccessibleLabel: ="Phone"
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =36
+                                                Height: =36
+                                                Icon: ="Call"
+                                                IconColor: =nfColorSky
+                                                Fill: =nfColorNeutralBg
+                                                PaddingTop: =8
+                                                PaddingBottom: =8
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                          - conDenyCtPhoneStack:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =62
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =2
+                                              Children:
+                                                - txtDenyCtPhoneLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =16
+                                                      Text: ="Phone"
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                - lnkDenyPhone:
+                                                    Control: ModernLink
+                                                    Properties:
+                                                      AccessibleLabel: ="Call the service desk at " & nfPrimaryContact.Phone
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =44
+                                                      Text: =nfPrimaryContact.Phone
+                                                      URL: ="tel:" & nfPrimaryContact.Phone
+                                    - conDenyCtEmail:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Visible: =!IsBlank(nfPrimaryContact.Email)
+                                          Height: =62
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Start
+                                          LayoutGap: =12
+                                        Children:
+                                          - icoDenyCtEmail:
+                                              Control: ModernIcon
+                                              Properties:
+                                                AccessibleLabel: ="Email"
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Width: =36
+                                                Height: =36
+                                                Icon: ="Mail"
+                                                IconColor: =nfColorSky
+                                                Fill: =nfColorNeutralBg
+                                                PaddingTop: =8
+                                                PaddingBottom: =8
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                          - conDenyCtEmailStack:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Start
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Height: =62
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =2
+                                              Children:
+                                                - txtDenyCtEmailLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =16
+                                                      Text: ="Email"
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                - lnkDenyEmail:
+                                                    Control: ModernLink
+                                                    Properties:
+                                                      AccessibleLabel: ="Email the service desk at " & nfPrimaryContact.Email
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Height: =44
+                                                      Text: =nfPrimaryContact.Email
+                                                      URL: ="mailto:" & nfPrimaryContact.Email
+            - conDenyFooter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  Height: =56
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =16
+                  PaddingLeft: =If(AccessDeniedScreen.Width >= 960, 40, 16)
+                  PaddingRight: =If(AccessDeniedScreen.Width >= 960, 40, 16)
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  Fill: =nfColorNavy
+                Children:
+                  - txtDenyCopyright:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Center
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Height: =20
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Size: =12
+                        Color: =nfColorFooterText
+                        Wrap: =false
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                  - txtDenyFooterContact:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Visible: =AccessDeniedScreen.Width >= 760 && !IsBlank(nfPrimaryContact)
+                        Width: =Min(Len(Self.Text) * 6.6 + 8, AccessDeniedScreen.Width - 2 * If(AccessDeniedScreen.Width >= 960, 40, 16) - 16 - 300)
+                        Height: =20
+                        Text: |-
+                          ="Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours'
+                        Size: =12
+                        Color: =nfColorFooterText
+                        Wrap: =false
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0

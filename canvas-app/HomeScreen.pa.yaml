@@ -1,0 +1,2429 @@
+Screens:
+  HomeScreen:
+    Properties:
+      Fill: =nfColorPage
+      LoadingSpinner: =LoadingSpinner.Data
+      LoadingSpinnerColor: =nfColorSky
+      OnVisible: |-
+        =ClearCollect(colAnnouncements, nfActiveAnnouncements);
+        ClearCollect(colMyAssets, nfMyAssets)
+    Children:
+      - conHomeRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutGap: =0
+            Fill: =nfColorPage
+          Children:
+            - conHomeHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =0
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =116
+                  Fill: =nfColorNavy
+                Children:
+                  - conHomeTopBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =12
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =64
+                        Fill: =nfColorNavy
+                        PaddingLeft: =If(HomeScreen.Width >= 960, 40, 16)
+                        PaddingRight: =If(HomeScreen.Width >= 960, 40, 16)
+                      Children:
+                        - conHomeBrand:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =12
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                            Children:
+                              - conHomeLogoTile:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Width: =40
+                                    Height: =40
+                                    Fill: =nfColorSky
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                  Children:
+                                    - icoHomeLogo:
+                                        Control: ModernIcon
+                                        Properties:
+                                          Icon: ="Shield"
+                                          IconColor: =RGBA(255, 255, 255, 1)
+                                          Width: =24
+                                          Height: =24
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          AccessibleLabel: ="IT Service Desk logo"
+                              - txtHomeBrand:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    Text: ="IT Service Desk"
+                                    Size: =19
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    Wrap: =false
+                                    Width: =180
+                                    Height: =30
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =HomeScreen.Width >= 480
+                        - conHomeUserArea:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =12
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(HomeScreen.Width >= 760, 220 + 12, 0) + If(HomeScreen.Width >= 480, 120, 44))
+                              Height: =44
+                            Children:
+                              - imgHomeAvatar:
+                                  Control: Image
+                                  Properties:
+                                    TabIndex: =0
+                                    Image: =User().Image
+                                    ImagePosition: =ImagePosition.Fill
+                                    AccessibleLabel: ="Profile photo of " & User().FullName
+                                    Width: =36
+                                    Height: =36
+                                    RadiusTopLeft: =18
+                                    RadiusTopRight: =18
+                                    RadiusBottomLeft: =18
+                                    RadiusBottomRight: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                              - txtHomeUserName:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Size: =14
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    Align: =Align.Right
+                                    Wrap: =false
+                                    Width: =220
+                                    Height: =22
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser) && HomeScreen.Width >= 760
+                              - btnHomeSignOut:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(HomeScreen.Width >= 480, "Sign out", "")
+                                    Icon: ="SignOut"
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =nfColorSkyLight
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    AccessibleLabel: ="Sign out of the IT portal"
+                                    Width: =If(HomeScreen.Width >= 480, 120, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    OnSelect: |-
+                                      =Set(gblPortalUser, Blank());
+                                      Set(gblDenyReason, Blank());
+                                      Set(gblLastSignIn, Blank());
+                                      Set(gblTicketPrefill, Blank());
+                                      Set(gblFocusTicketNumber, Blank());
+                                      Set(gblKbFocusArticle, Blank());
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
+                              - btnHomeSignIn:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="Sign in"
+                                    Appearance: =ButtonAppearance.Primary
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    AccessibleLabel: ="Go to the sign-in page"
+                                    Width: =112
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =IsBlank(gblPortalUser)
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                  - conHomeNavBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =4
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =52
+                        Fill: =nfColorNavy2
+                        PaddingLeft: =If(HomeScreen.Width >= 960, 40, 16)
+                        PaddingRight: =If(HomeScreen.Width >= 960, 40, 16)
+                      Children:
+                        - conHomeNavLinks:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =4
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                            Children:
+                              - btnHomeNavHome:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(HomeScreen.Width >= 960, "Home", "")
+                                    Icon: =If(HomeScreen.Width >= 960, "", "Home")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Primary
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    AccessibleLabel: ="Home (current page)"
+                                    Width: =If(HomeScreen.Width >= 960, 88, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+                              - btnHomeNavMyTickets:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(HomeScreen.Width >= 960, "My Tickets", "")
+                                    Icon: =If(HomeScreen.Width >= 960, "", "TicketDiagonal")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    AccessibleLabel: ="My Tickets"
+                                    Width: =If(HomeScreen.Width >= 960, 112, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                              - btnHomeNavKb:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(HomeScreen.Width >= 960, "Knowledge Base", "")
+                                    Icon: =If(HomeScreen.Width >= 960, "", "BookOpen")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    AccessibleLabel: ="Knowledge Base"
+                                    Width: =If(HomeScreen.Width >= 960, 136, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                              - btnHomeNavStatus:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(HomeScreen.Width >= 960, "Service Status", "")
+                                    Icon: =If(HomeScreen.Width >= 960, "", "Pulse")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    AccessibleLabel: ="Service Status"
+                                    Width: =If(HomeScreen.Width >= 960, 132, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+                              - btnHomeNavDevices:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(HomeScreen.Width >= 960, "My Devices", "")
+                                    Icon: =If(HomeScreen.Width >= 960, "", "Laptop")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    AccessibleLabel: ="My Devices"
+                                    Width: =If(HomeScreen.Width >= 960, 116, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
+                        - btnHomeNavNewTicket:
+                            Control: ModernButton
+                            Properties:
+                              Text: =If(HomeScreen.Width >= 960, "New ticket", "")
+                              Icon: ="Add"
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =nfColorSkyLight
+                              Color: =RGBA(255, 255, 255, 1)
+                              FontWeight: =FontWeight.Semibold
+                              AccessibleLabel: ="New ticket"
+                              Width: =If(HomeScreen.Width >= 960, 132, 44)
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              Visible: =!IsBlank(gblPortalUser)
+                              OnSelect: |-
+                                =Set(gblTicketPrefill, Blank());
+                                Navigate(NewTicketScreen, ScreenTransition.None)
+            - conHomeBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =0
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  PaddingTop: =24
+                  PaddingBottom: =32
+                  Height: =Max(conHomeContent.Height + 56, HomeScreen.Height - 172)
+                  Visible: =!IsBlank(gblPortalUser)
+                Children:
+                  - conHomeContent:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =24
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        Width: =Min(1200, HomeScreen.Width - 2 * If(HomeScreen.Width >= 960, 40, 16))
+                        Height: =conHomeBanner.Height + conHomeAnnCard.Height + conHomeMetrics.Height + conHomeQuick.Height + conHomeCols.Height + 4 * 24
+                      Children:
+                        - conHomeBanner:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: =If(HomeScreen.Width >= 960, 250, HomeScreen.Width >= 760, 270, HomeScreen.Width >= 480, 340, 420)
+                              Fill: =nfColorNavy
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
+                              DropShadow: =DropShadow.Regular
+                            Children:
+                              - imgHomeBanner:
+                                  Control: Image
+                                  Properties:
+                                    TabIndex: =0
+                                    Image: ="https://cdn.hubblecontent.osi.office.net/m365content/publish/25474d7b-2fd0-4f14-b751-5d4e3c787e97/thumbnails/xlarge.jpg"
+                                    ImagePosition: =ImagePosition.Fill
+                                    AccessibleLabel: ="IT service desk banner"
+                                    X: =0
+                                    Y: =0
+                                    Width: =Parent.Width
+                                    Height: =Parent.Height
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
+                              - conHomeBannerShade:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    X: =0
+                                    Y: =0
+                                    Width: =Parent.Width
+                                    Height: =Parent.Height
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutGap: =8
+                                    Fill: =RGBA(15, 23, 42, 0.78)
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
+                                    PaddingTop: =If(HomeScreen.Width >= 480, 24, 20)
+                                    PaddingBottom: =If(HomeScreen.Width >= 480, 24, 20)
+                                    PaddingLeft: =If(HomeScreen.Width >= 760, 32, 20)
+                                    PaddingRight: =If(HomeScreen.Width >= 760, 32, 20)
+                                  Children:
+                                    - txtHomeEyebrow:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Text: ="IT SERVICE DESK · ACCESS VERIFIED"
+                                          Size: =12
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =nfColorSkyLight
+                                          Wrap: =false
+                                          Height: =18
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                    - txtHomeWelcome:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Text: ="Welcome back, " & gblPortalUser.'Full Name'
+                                          Size: =If(HomeScreen.Width >= 760, 28, 24)
+                                          FontWeight: =FontWeight.Bold
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          Wrap: =true
+                                          AutoHeight: =true
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                    - conHomeRoleRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =If(HomeScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =If(HomeScreen.Width >= 760, 12, 8)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =If(HomeScreen.Width >= 760, 24, 76)
+                                        Children:
+                                          - txtHomeRolePill:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: =Text(gblPortalUser.'Portal Role')
+                                                Size: =12
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: |-
+                                                  =Switch(gblPortalUser.'Portal Role',
+                                                    'Portal Role (IT Portal Users)'.Employee, nfColorNeutralFg,
+                                                    'Portal Role (IT Portal Users)'.'Service Desk Agent', nfColorInfoFg,
+                                                    'Portal Role (IT Portal Users)'.'IT Administrator', nfColorPurpleFg,
+                                                    nfColorNeutralFg)
+                                                Fill: |-
+                                                  =Switch(gblPortalUser.'Portal Role',
+                                                    'Portal Role (IT Portal Users)'.Employee, nfColorNeutralBg,
+                                                    'Portal Role (IT Portal Users)'.'Service Desk Agent', nfColorInfoBg,
+                                                    'Portal Role (IT Portal Users)'.'IT Administrator', nfColorPurpleBg,
+                                                    nfColorNeutralBg)
+                                                Align: =Align.Center
+                                                Wrap: =false
+                                                Width: =156
+                                                Height: =24
+                                                PaddingTop: =4
+                                                PaddingBottom: =0
+                                                PaddingLeft: =10
+                                                PaddingRight: =10
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Start
+                                          - txtHomeJobDept:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: |-
+                                                  =With({jobTitle: gblPortalUser.'Job Title', dept: gblPortalUser.Department},
+                                                    If(!IsBlank(jobTitle) && !IsBlank(dept), jobTitle & " · " & dept, Coalesce(jobTitle, dept, "")))
+                                                Size: =14
+                                                Color: =nfColorNavText
+                                                Wrap: =HomeScreen.Width < 760
+                                                Height: =If(HomeScreen.Width >= 760, 24, 44)
+                                                PaddingTop: =2
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =If(HomeScreen.Width >= 760, 1, 0)
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                    - txtHomeAccess:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Text: |-
+                                            =If(IsBlank(gblLastSignIn), "Sign-in receipt unavailable",
+                                              If(gblLastSignIn.Outcome = 'Outcome (Sign-in Logs)'.Granted, "Access granted", "Access denied") &
+                                              " · " & Text(gblLastSignIn.'Attempted On', "mmm d, yyyy h:mm AM/PM") &
+                                              " · " & gblLastSignIn.Email)
+                                          Size: =13
+                                          Color: =nfColorSkyLight
+                                          Wrap: =true
+                                          AutoHeight: =true
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                    - txtHomePrevSignIn:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Text: |-
+                                            =With({prevLog: First(Sort(Filter('Sign-in Logs',
+                                                Email = nfMyEmail &&
+                                                Outcome = 'Outcome (Sign-in Logs)'.Granted &&
+                                                'Sign-in Log' <> gblLastSignIn.'Sign-in Log'),
+                                                'Attempted On', SortOrder.Descending))},
+                                              If(IsBlank(prevLog), "This is your first sign-in",
+                                                "Previous sign-in: " & Text(prevLog.'Attempted On', "mmm d, yyyy h:mm AM/PM")))
+                                          Size: =13
+                                          Color: =nfColorNavText
+                                          Wrap: =true
+                                          AutoHeight: =true
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                        - conHomeAnnCard:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =12
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: |-
+                                =With({annCount: CountRows(colAnnouncements), cardPad: If(HomeScreen.Width >= 760, 20, 16), rowSize: If(HomeScreen.Width >= 760, 168, 192)},
+                                  2 * cardPad + 32 + 12 + If(annCount = 0, 104,Min(2, annCount) * (rowSize + 6) + 6))
+                              Fill: =nfColorSurface
+                              BorderColor: =nfColorBorder
+                              BorderThickness: =1
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              DropShadow: =DropShadow.Semilight
+                              PaddingTop: =If(HomeScreen.Width >= 760, 20, 16)
+                              PaddingBottom: =If(HomeScreen.Width >= 760, 20, 16)
+                              PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
+                              PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                            Children:
+                              - conHomeAnnHead:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutGap: =12
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Height: =32
+                                  Children:
+                                    - conHomeAnnIconTile:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Width: =32
+                                          Height: =32
+                                          Fill: =nfColorInfoBg
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                        Children:
+                                          - icoHomeAnn:
+                                              Control: ModernIcon
+                                              Properties:
+                                                Icon: ="Megaphone"
+                                                IconColor: =nfColorInfoFg
+                                                Width: =18
+                                                Height: =18
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                AccessibleLabel: ="Announcements"
+                                    - txtHomeAnnHeading:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Text: ="Announcements"
+                                          Size: =20
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =nfColorText
+                                          Wrap: =false
+                                          Height: =30
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          FillPortions: =1
+                                          AlignInContainer: =AlignInContainer.Center
+                                    - txtHomeAnnCount:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Text: =CountRows(colAnnouncements) & " active"
+                                          Size: =12
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =nfColorInfoFg
+                                          Fill: =nfColorInfoBg
+                                          Align: =Align.Center
+                                          Wrap: =false
+                                          Width: =96
+                                          Height: =24
+                                          PaddingTop: =4
+                                          PaddingBottom: =0
+                                          PaddingLeft: =10
+                                          PaddingRight: =10
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Visible: =CountRows(colAnnouncements) > 0 && HomeScreen.Width >= 480
+                              - galHomeAnn:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    TabIndex: =0
+                                    Items: =colAnnouncements
+                                    TemplateSize: =If(HomeScreen.Width >= 760, 168, 192)
+                                    TemplatePadding: =6
+                                    Height: =Min(2, CountRows(colAnnouncements)) * (If(HomeScreen.Width >= 760, 168, 192) + 6) + 6
+                                    ShowScrollbar: =true
+                                    AccessibleLabel: ="Active IT announcements, pinned first then newest"
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Visible: =CountRows(colAnnouncements) > 0
+                                  Children:
+                                    - conHomeAnnRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Width: =Parent.TemplateWidth
+                                          Height: =Parent.TemplateHeight
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =0
+                                          Fill: =nfColorPage
+                                          BorderColor: =nfColorBorder
+                                          BorderThickness: =1
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                        Children:
+                                          - conHomeAnnAccent:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Width: =4
+                                                Fill: |-
+                                                  =Switch(ThisItem.Severity.Value,
+                                                    "Info", nfColorInfoFg,
+                                                    "Advisory", nfColorWarningFg,
+                                                    "Critical", nfColorDangerFg,
+                                                    nfColorNeutralFg)
+                                          - conHomeAnnContent:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =6
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                PaddingTop: =12
+                                                PaddingBottom: =12
+                                                PaddingLeft: =If(HomeScreen.Width >= 760, 16, 12)
+                                                PaddingRight: =If(HomeScreen.Width >= 760, 16, 12)
+                                              Children:
+                                                - conHomeAnnMeta:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutGap: =8
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Height: =24
+                                                    Children:
+                                                      - txtHomeAnnSeverity:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            Text: =ThisItem.Severity.Value
+                                                            Size: =12
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: |-
+                                                              =Switch(ThisItem.Severity.Value,
+                                                                "Info", nfColorInfoFg,
+                                                                "Advisory", nfColorWarningFg,
+                                                                "Critical", nfColorDangerFg,
+                                                                nfColorNeutralFg)
+                                                            Fill: |-
+                                                              =Switch(ThisItem.Severity.Value,
+                                                                "Info", nfColorInfoBg,
+                                                                "Advisory", nfColorWarningBg,
+                                                                "Critical", nfColorDangerBg,
+                                                                nfColorNeutralBg)
+                                                            Align: =Align.Center
+                                                            Wrap: =false
+                                                            Width: =88
+                                                            Height: =24
+                                                            PaddingTop: =4
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =10
+                                                            PaddingRight: =10
+                                                            RadiusTopLeft: =12
+                                                            RadiusTopRight: =12
+                                                            RadiusBottomLeft: =12
+                                                            RadiusBottomRight: =12
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                      - icoHomeAnnPin:
+                                                          Control: ModernIcon
+                                                          Properties:
+                                                            Icon: ="Pin"
+                                                            IconColor: =nfColorSky
+                                                            Width: =16
+                                                            Height: =16
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            AccessibleLabel: ="Pinned announcement"
+                                                            Visible: =ThisItem.IsPinned
+                                                      - txtHomeAnnDate:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            Text: =If(ThisItem.IsPinned && HomeScreen.Width >= 480, "Pinned · ", "") & If(HomeScreen.Width >= 480, "Published ", "") & Text(ThisItem.PublishOn, "mmm d, yyyy")
+                                                            Size: =12
+                                                            Color: =nfColorMuted
+                                                            Wrap: =false
+                                                            Height: =18
+                                                            LayoutMinWidth: =0
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =1
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                - txtHomeAnnTitle:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =ThisItem.Title
+                                                      Size: =16
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorText
+                                                      Wrap: =HomeScreen.Width < 760
+                                                      Height: =If(HomeScreen.Width >= 760, 24, 48)
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtHomeAnnBody:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =PlainText(ThisItem.Body)
+                                                      Size: =14
+                                                      Color: =nfColorMuted
+                                                      Wrap: =true
+                                                      Height: =84
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                              - conHomeAnnEmpty:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutGap: =12
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Height: =104
+                                    Fill: =nfColorPage
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    PaddingTop: =12
+                                    PaddingBottom: =12
+                                    PaddingLeft: =16
+                                    PaddingRight: =16
+                                    Visible: =CountRows(colAnnouncements) = 0
+                                  Children:
+                                    - conHomeAnnEmptyIcon:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Width: =40
+                                          Height: =40
+                                          Fill: =nfColorSuccessBg
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                        Children:
+                                          - icoHomeAnnEmpty:
+                                              Control: ModernIcon
+                                              Properties:
+                                                Icon: ="CheckmarkCircle"
+                                                IconColor: =nfColorSuccessFg
+                                                Width: =22
+                                                Height: =22
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                AccessibleLabel: ="No active announcements"
+                                    - conHomeAnnEmptyText:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutGap: =2
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =1
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                        Children:
+                                          - txtHomeAnnEmptyTitle:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="No active announcements"
+                                                Size: =14
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Wrap: =true
+                                                AutoHeight: =true
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - txtHomeAnnEmptyCaption:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="You're all caught up. New IT notices will appear here."
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                AutoHeight: =true
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                        - conHomeMetrics:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =If(HomeScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =16
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: =If(HomeScreen.Width >= 960, 168, HomeScreen.Width >= 480, 352, 720)
+                            Children:
+                              - conHomeMetricPairA:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =If(HomeScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =16
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =If(HomeScreen.Width >= 960, 1, 0)
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Height: =If(HomeScreen.Width >= 480, 168, 352)
+                                  Children:
+                                    - conHomeTileOpen:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =6
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =If(HomeScreen.Width >= 480, 1, 0)
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =168
+                                          Fill: =nfColorSurface
+                                          BorderColor: =nfColorBorder
+                                          BorderThickness: =1
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          DropShadow: =DropShadow.Semilight
+                                          PaddingTop: =16
+                                          PaddingBottom: =16
+                                          PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
+                                          PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                        Children:
+                                          - conHomeTileOpenTop:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutGap: =12
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =48
+                                              Children:
+                                                - conHomeTileOpenIcon:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Width: =44
+                                                      Height: =44
+                                                      Fill: =nfColorInfoBg
+                                                      RadiusTopLeft: =12
+                                                      RadiusTopRight: =12
+                                                      RadiusBottomLeft: =12
+                                                      RadiusBottomRight: =12
+                                                    Children:
+                                                      - icoHomeTileOpen:
+                                                          Control: ModernIcon
+                                                          Properties:
+                                                            Icon: ="TicketDiagonal"
+                                                            IconColor: =nfColorInfoFg
+                                                            Width: =24
+                                                            Height: =24
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            AccessibleLabel: ="Open tickets"
+                                                - txtHomeTileOpenValue:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: |-
+                                                        =Text(CountRows(Filter('IT Tickets',
+                                                          'Requester Email' = nfMyEmail &&
+                                                          ('Ticket Status' = 'Ticket Status (IT Tickets)'.New ||
+                                                           'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' ||
+                                                           'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold'))))
+                                                      Size: =32
+                                                      FontWeight: =FontWeight.Bold
+                                                      Color: =nfColorText
+                                                      Wrap: =false
+                                                      Height: =48
+                                                      LayoutMinWidth: =0
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =1
+                                                      AlignInContainer: =AlignInContainer.Center
+                                          - txtHomeTileOpenLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="My open tickets"
+                                                Size: =13
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =40
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - txtHomeTileOpenCaption:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="New, In Progress or On Hold"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =36
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                    - conHomeTileResolved:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =6
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =If(HomeScreen.Width >= 480, 1, 0)
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =168
+                                          Fill: =nfColorSurface
+                                          BorderColor: =nfColorBorder
+                                          BorderThickness: =1
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          DropShadow: =DropShadow.Semilight
+                                          PaddingTop: =16
+                                          PaddingBottom: =16
+                                          PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
+                                          PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                        Children:
+                                          - conHomeTileResolvedTop:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutGap: =12
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =48
+                                              Children:
+                                                - conHomeTileResolvedIcon:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Width: =44
+                                                      Height: =44
+                                                      Fill: =nfColorSuccessBg
+                                                      RadiusTopLeft: =12
+                                                      RadiusTopRight: =12
+                                                      RadiusBottomLeft: =12
+                                                      RadiusBottomRight: =12
+                                                    Children:
+                                                      - icoHomeTileResolved:
+                                                          Control: ModernIcon
+                                                          Properties:
+                                                            Icon: ="CheckmarkCircle"
+                                                            IconColor: =nfColorSuccessFg
+                                                            Width: =24
+                                                            Height: =24
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            AccessibleLabel: ="Resolved tickets"
+                                                - txtHomeTileResolvedValue:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: |-
+                                                        =Text(CountRows(Filter('IT Tickets',
+                                                          'Requester Email' = nfMyEmail &&
+                                                          ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved ||
+                                                           'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) &&
+                                                          'Modified On' >= DateAdd(Today(), -30, TimeUnit.Days))))
+                                                      Size: =32
+                                                      FontWeight: =FontWeight.Bold
+                                                      Color: =nfColorText
+                                                      Wrap: =false
+                                                      Height: =48
+                                                      LayoutMinWidth: =0
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =1
+                                                      AlignInContainer: =AlignInContainer.Center
+                                          - txtHomeTileResolvedLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="Resolved (last 30 days)"
+                                                Size: =13
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =40
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - txtHomeTileResolvedCaption:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="Resolved or closed in the last 30 days"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =36
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                              - conHomeMetricPairB:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =If(HomeScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =16
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =If(HomeScreen.Width >= 960, 1, 0)
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Height: =If(HomeScreen.Width >= 480, 168, 352)
+                                  Children:
+                                    - conHomeTileSvc:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =6
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =If(HomeScreen.Width >= 480, 1, 0)
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =168
+                                          Fill: =nfColorSurface
+                                          BorderColor: =nfColorBorder
+                                          BorderThickness: =1
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          DropShadow: =DropShadow.Semilight
+                                          PaddingTop: =16
+                                          PaddingBottom: =16
+                                          PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
+                                          PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                        Children:
+                                          - conHomeTileSvcTop:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutGap: =12
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =48
+                                              Children:
+                                                - conHomeTileSvcIcon:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Width: =44
+                                                      Height: =44
+                                                      Fill: =If(CountIf(nfServicesWithIssues, true) > 0, nfColorWarningBg, nfColorSuccessBg)
+                                                      RadiusTopLeft: =12
+                                                      RadiusTopRight: =12
+                                                      RadiusBottomLeft: =12
+                                                      RadiusBottomRight: =12
+                                                    Children:
+                                                      - icoHomeTileSvc:
+                                                          Control: ModernIcon
+                                                          Properties:
+                                                            Icon: ="Pulse"
+                                                            IconColor: =If(CountIf(nfServicesWithIssues, true) > 0, nfColorWarningFg, nfColorSuccessFg)
+                                                            Width: =24
+                                                            Height: =24
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            AccessibleLabel: ="Services"
+                                                - txtHomeTileSvcValue:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =Text(CountIf(nfServicesWithIssues, true))
+                                                      Size: =32
+                                                      FontWeight: =FontWeight.Bold
+                                                      Color: =nfColorText
+                                                      Wrap: =false
+                                                      Height: =48
+                                                      LayoutMinWidth: =0
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =1
+                                                      AlignInContainer: =AlignInContainer.Center
+                                          - txtHomeTileSvcLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="Services with issues"
+                                                Size: =13
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =40
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - txtHomeTileSvcCaption:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: =If(CountIf(nfServicesWithIssues, true) = 0, "All services operational", "Not fully operational right now")
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =36
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                    - conHomeTileDev:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =6
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =If(HomeScreen.Width >= 480, 1, 0)
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =168
+                                          Fill: =nfColorSurface
+                                          BorderColor: =nfColorBorder
+                                          BorderThickness: =1
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          DropShadow: =DropShadow.Semilight
+                                          PaddingTop: =16
+                                          PaddingBottom: =16
+                                          PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
+                                          PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                        Children:
+                                          - conHomeTileDevTop:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutGap: =12
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =48
+                                              Children:
+                                                - conHomeTileDevIcon:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Width: =44
+                                                      Height: =44
+                                                      Fill: =nfColorPurpleBg
+                                                      RadiusTopLeft: =12
+                                                      RadiusTopRight: =12
+                                                      RadiusBottomLeft: =12
+                                                      RadiusBottomRight: =12
+                                                    Children:
+                                                      - icoHomeTileDev:
+                                                          Control: ModernIcon
+                                                          Properties:
+                                                            Icon: ="Laptop"
+                                                            IconColor: =nfColorPurpleFg
+                                                            Width: =24
+                                                            Height: =24
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            AccessibleLabel: ="My devices"
+                                                - txtHomeTileDevValue:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =Text(CountRows(colMyAssets))
+                                                      Size: =32
+                                                      FontWeight: =FontWeight.Bold
+                                                      Color: =nfColorText
+                                                      Wrap: =false
+                                                      Height: =48
+                                                      LayoutMinWidth: =0
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =1
+                                                      AlignInContainer: =AlignInContainer.Center
+                                          - txtHomeTileDevLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="My devices"
+                                                Size: =13
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =40
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - txtHomeTileDevCaption:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="Hardware assigned to you"
+                                                Size: =12
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =36
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                        - conHomeQuick:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =12
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: =30 + 12 + If(HomeScreen.Width >= 1200, 1, HomeScreen.Width >= 760, 2, HomeScreen.Width >= 480, 3, 5) * (190 + 8) + 8
+                            Children:
+                              - txtHomeQuickHeading:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    Text: ="Quick actions"
+                                    Size: =20
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =nfColorText
+                                    Wrap: =false
+                                    Height: =30
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - galHomeQuick:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    TabIndex: =0
+                                    Items: |-
+                                      =Table(
+                                        {Key: "new", Title: "New ticket", Description: "Report an issue or request help", IconName: "Add", ActionText: "Create ticket"},
+                                        {Key: "tickets", Title: "My tickets", Description: "Track progress on your requests", IconName: "TicketDiagonal", ActionText: "View tickets"},
+                                        {Key: "kb", Title: "Knowledge base", Description: "Find answers and how-to guides", IconName: "BookOpen", ActionText: "Browse articles"},
+                                        {Key: "status", Title: "Service status", Description: "Check outages and maintenance", IconName: "Pulse", ActionText: "Check status"},
+                                        {Key: "devices", Title: "My devices", Description: "See hardware assigned to you", IconName: "Laptop", ActionText: "View devices"}
+                                      )
+                                    WrapCount: =If(HomeScreen.Width >= 1200, 5, HomeScreen.Width >= 760, 3, HomeScreen.Width >= 480, 2, 1)
+                                    TemplateSize: =190
+                                    TemplatePadding: =8
+                                    Height: =If(HomeScreen.Width >= 1200, 1, HomeScreen.Width >= 760, 2, HomeScreen.Width >= 480, 3, 5) * (190 + 8) + 8
+                                    ShowScrollbar: =false
+                                    AccessibleLabel: ="Quick actions"
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                  Children:
+                                    - conHomeQuickCard:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Width: =Parent.TemplateWidth
+                                          Height: =Parent.TemplateHeight
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =12
+                                          Fill: =nfColorSurface
+                                          BorderColor: =nfColorBorder
+                                          BorderThickness: =1
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          DropShadow: =DropShadow.Semilight
+                                          PaddingTop: =16
+                                          PaddingBottom: =16
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                        Children:
+                                          - conHomeQuickTop:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutGap: =12
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =48
+                                              Children:
+                                                - conHomeQuickIcon:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Width: =44
+                                                      Height: =44
+                                                      Fill: |-
+                                                        =Switch(ThisItem.Key,
+                                                          "new", nfColorSky,
+                                                          "tickets", nfColorInfoBg,
+                                                          "kb", nfColorSuccessBg,
+                                                          "status", nfColorWarningBg,
+                                                          "devices", nfColorPurpleBg,
+                                                          nfColorNeutralBg)
+                                                      RadiusTopLeft: =12
+                                                      RadiusTopRight: =12
+                                                      RadiusBottomLeft: =12
+                                                      RadiusBottomRight: =12
+                                                    Children:
+                                                      - icoHomeQuick:
+                                                          Control: ModernIcon
+                                                          Properties:
+                                                            Icon: =ThisItem.IconName
+                                                            IconColor: |-
+                                                              =Switch(ThisItem.Key,
+                                                                "new", RGBA(255, 255, 255, 1),
+                                                                "tickets", nfColorInfoFg,
+                                                                "kb", nfColorSuccessFg,
+                                                                "status", nfColorWarningFg,
+                                                                "devices", nfColorPurpleFg,
+                                                                nfColorNeutralFg)
+                                                            Width: =24
+                                                            Height: =24
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            AccessibleLabel: =ThisItem.Title
+                                                - txtHomeQuickTitle:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =ThisItem.Title
+                                                      Size: =16
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      Height: =48
+                                                      LayoutMinWidth: =0
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =1
+                                                      AlignInContainer: =AlignInContainer.Center
+                                          - txtHomeQuickDesc:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: =ThisItem.Description
+                                                Size: =14
+                                                Color: =nfColorMuted
+                                                Wrap: =true
+                                                Height: =42
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - btnHomeQuickAction:
+                                              Control: ModernButton
+                                              Properties:
+                                                Text: =ThisItem.ActionText
+                                                Appearance: =If(ThisItem.Key = "new", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =If(ThisItem.Key = "new", RGBA(255, 255, 255, 1), nfColorSky)
+                                                FontWeight: =FontWeight.Semibold
+                                                AccessibleLabel: =ThisItem.ActionText & " - " & ThisItem.Title
+                                                Width: =Parent.Width
+                                                Height: =44
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                OnSelect: |-
+                                                  =Switch(ThisItem.Key,
+                                                    "new", Set(gblTicketPrefill, Blank()); Navigate(NewTicketScreen, ScreenTransition.None),
+                                                    "tickets", Navigate(MyTicketsScreen, ScreenTransition.None),
+                                                    "kb", Navigate(KnowledgeBaseScreen, ScreenTransition.None),
+                                                    "status", Navigate(ServiceStatusScreen, ScreenTransition.None),
+                                                    "devices", Navigate(MyDevicesScreen, ScreenTransition.None))
+                        - conHomeCols:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =If(HomeScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =24
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: =If(HomeScreen.Width >= 960, Max(conHomeTicketsPanel.Height, conHomeHealthPanel.Height), conHomeTicketsPanel.Height + 24 + conHomeHealthPanel.Height)
+                            Children:
+                              - conHomeTicketsPanel:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =12
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =If(HomeScreen.Width >= 960, 3, 0)
+                                    AlignInContainer: =If(HomeScreen.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
+                                    Height: |-
+                                      =With({ticketCount: CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail)), cardPad: If(HomeScreen.Width >= 760, 20, 16)},
+                                        2 * cardPad + If(HomeScreen.Width >= 480, 44, 60) + 12 + If(ticketCount = 0, 240, Min(5, ticketCount) * 124))
+                                    Fill: =nfColorSurface
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    DropShadow: =DropShadow.Semilight
+                                    PaddingTop: =If(HomeScreen.Width >= 760, 20, 16)
+                                    PaddingBottom: =If(HomeScreen.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
+                                    PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                  Children:
+                                    - conHomeTicketsHead:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutGap: =12
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =If(HomeScreen.Width >= 480, 44, 60)
+                                        Children:
+                                          - conHomeTicketsIcon:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Width: =32
+                                                Height: =32
+                                                Fill: =nfColorPurpleBg
+                                                RadiusTopLeft: =8
+                                                RadiusTopRight: =8
+                                                RadiusBottomLeft: =8
+                                                RadiusBottomRight: =8
+                                                Visible: =HomeScreen.Width >= 480
+                                              Children:
+                                                - icoHomeTickets:
+                                                    Control: ModernIcon
+                                                    Properties:
+                                                      Icon: ="TicketDiagonal"
+                                                      IconColor: =nfColorPurpleFg
+                                                      Width: =18
+                                                      Height: =18
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      AccessibleLabel: ="Recent tickets"
+                                          - txtHomeTicketsHeading:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="My latest tickets"
+                                                Size: =20
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Wrap: =HomeScreen.Width < 480
+                                                Height: =If(HomeScreen.Width >= 480, 30, 60)
+                                                LayoutMinWidth: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Center
+                                          - btnHomeViewAllTickets:
+                                              Control: ModernButton
+                                              Properties:
+                                                Text: ="View all"
+                                                Appearance: =ButtonAppearance.Subtle
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
+                                                AccessibleLabel: ="View all my tickets"
+                                                Width: =96
+                                                Height: =44
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                                    - galHomeTickets:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          TabIndex: =0
+                                          Items: =FirstN(Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail), 'Created On', SortOrder.Descending), 5)
+                                          TemplateSize: =124
+                                          TemplatePadding: =0
+                                          Height: =Min(5, CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail))) * 124
+                                          ShowScrollbar: =false
+                                          AccessibleLabel: ="My five most recent tickets, newest first"
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Visible: =CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail)) > 0
+                                        Children:
+                                          - conHomeTicketRow:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Width: =Parent.TemplateWidth
+                                                Height: =Parent.TemplateHeight
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =0
+                                              Children:
+                                                - conHomeTicketRowBody:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutGap: =12
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =1
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      PaddingTop: =12
+                                                      PaddingBottom: =12
+                                                      PaddingLeft: =4
+                                                      PaddingRight: =4
+                                                    Children:
+                                                      - conHomeTicketInfo:
+                                                          Control: GroupContainer
+                                                          Variant: AutoLayout
+                                                          Properties:
+                                                            LayoutDirection: =LayoutDirection.Vertical
+                                                            LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                            LayoutGap: =4
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
+                                                            FillPortions: =1
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                          Children:
+                                                            - txtHomeTicketMeta:
+                                                                Control: ModernText
+                                                                Properties:
+                                                                  AccessibleLabel: =Self.Text
+                                                                  Text: =ThisItem.'Ticket Number' & " · " & Text(ThisItem.'Created On', "mmm d, yyyy")
+                                                                  Size: =12
+                                                                  Color: =nfColorMuted
+                                                                  Wrap: =false
+                                                                  Height: =18
+                                                                  PaddingTop: =0
+                                                                  PaddingBottom: =0
+                                                                  PaddingLeft: =0
+                                                                  PaddingRight: =0
+                                                                  FillPortions: =0
+                                                                  AlignInContainer: =AlignInContainer.Stretch
+                                                            - txtHomeTicketTitle:
+                                                                Control: ModernText
+                                                                Properties:
+                                                                  AccessibleLabel: =Self.Text
+                                                                  Text: =ThisItem.Title
+                                                                  Size: =16
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  Color: =nfColorText
+                                                                  Wrap: =true
+                                                                  Height: =48
+                                                                  PaddingTop: =0
+                                                                  PaddingBottom: =0
+                                                                  PaddingLeft: =0
+                                                                  PaddingRight: =0
+                                                                  FillPortions: =0
+                                                                  AlignInContainer: =AlignInContainer.Stretch
+                                                            - txtHomeTicketStatus:
+                                                                Control: ModernText
+                                                                Properties:
+                                                                  AccessibleLabel: =Self.Text
+                                                                  Text: =Text(ThisItem.'Ticket Status')
+                                                                  Size: =12
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  Color: |-
+                                                                    =Switch(ThisItem.'Ticket Status',
+                                                                      'Ticket Status (IT Tickets)'.New, nfColorInfoFg,
+                                                                      'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg,
+                                                                      'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg,
+                                                                      'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg,
+                                                                      'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg,
+                                                                      nfColorNeutralFg)
+                                                                  Fill: |-
+                                                                    =Switch(ThisItem.'Ticket Status',
+                                                                      'Ticket Status (IT Tickets)'.New, nfColorInfoBg,
+                                                                      'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg,
+                                                                      'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg,
+                                                                      'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg,
+                                                                      'Ticket Status (IT Tickets)'.Closed, nfColorNeutralBg,
+                                                                      nfColorNeutralBg)
+                                                                  Align: =Align.Center
+                                                                  Wrap: =false
+                                                                  Width: =104
+                                                                  Height: =24
+                                                                  PaddingTop: =4
+                                                                  PaddingBottom: =0
+                                                                  PaddingLeft: =10
+                                                                  PaddingRight: =10
+                                                                  RadiusTopLeft: =12
+                                                                  RadiusTopRight: =12
+                                                                  RadiusBottomLeft: =12
+                                                                  RadiusBottomRight: =12
+                                                                  FillPortions: =0
+                                                                  AlignInContainer: =AlignInContainer.Start
+                                                      - btnHomeTicketView:
+                                                          Control: ModernButton
+                                                          Properties:
+                                                            Text: ="View"
+                                                            Appearance: =ButtonAppearance.Outline
+                                                            BasePaletteColor: =nfColorSky
+                                                            Color: =nfColorSky
+                                                            FontWeight: =FontWeight.Semibold
+                                                            AccessibleLabel: ="View ticket " & ThisItem.'Ticket Number'
+                                                            Width: =80
+                                                            Height: =44
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            OnSelect: |-
+                                                              =Set(gblFocusTicketNumber, ThisItem.'Ticket Number');
+                                                              Navigate(MyTicketsScreen, ScreenTransition.None)
+                                                - conHomeTicketDivider:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Height: =1
+                                                      Fill: =nfColorBorder
+                                    - conHomeTicketsEmpty:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutGap: =8
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =240
+                                          Fill: =nfColorPage
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          PaddingTop: =16
+                                          PaddingBottom: =16
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                          Visible: =CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail)) = 0
+                                        Children:
+                                          - conHomeTicketsEmptyIcon:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Width: =48
+                                                Height: =48
+                                                Fill: =nfColorInfoBg
+                                                RadiusTopLeft: =24
+                                                RadiusTopRight: =24
+                                                RadiusBottomLeft: =24
+                                                RadiusBottomRight: =24
+                                              Children:
+                                                - icoHomeTicketsEmpty:
+                                                    Control: ModernIcon
+                                                    Properties:
+                                                      Icon: ="TicketDiagonal"
+                                                      IconColor: =nfColorInfoFg
+                                                      Width: =24
+                                                      Height: =24
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      AccessibleLabel: ="No tickets"
+                                          - txtHomeTicketsEmptyTitle:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="You haven't raised any tickets yet"
+                                                Size: =16
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Align: =Align.Center
+                                                Wrap: =true
+                                                Height: =48
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - txtHomeTicketsEmptyCaption:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="When you report a problem or make a request, it will show up here."
+                                                Size: =14
+                                                Color: =nfColorMuted
+                                                Align: =Align.Center
+                                                Wrap: =true
+                                                Height: =42
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - btnHomeTicketsEmptyNew:
+                                              Control: ModernButton
+                                              Properties:
+                                                Text: ="New ticket"
+                                                Icon: ="Add"
+                                                Appearance: =ButtonAppearance.Primary
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =RGBA(255, 255, 255, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                AccessibleLabel: ="Create a new ticket"
+                                                Width: =160
+                                                Height: =44
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                OnSelect: |-
+                                                  =Set(gblTicketPrefill, Blank());
+                                                  Navigate(NewTicketScreen, ScreenTransition.None)
+                              - conHomeHealthPanel:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =12
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =If(HomeScreen.Width >= 960, 2, 0)
+                                    AlignInContainer: =If(HomeScreen.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
+                                    Height: |-
+                                      =With({svcCount: CountIf('IT Services', true), cardPad: If(HomeScreen.Width >= 760, 20, 16), chipCols: If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1)},
+                                        2 * cardPad + 32 + 12 + If(HomeScreen.Width >= 480, 60, 80) + 12 +
+                                        If(svcCount = 0, 0, Min(4, RoundUp(svcCount / chipCols, 0)) * 76 + 4 + 12) + 44)
+                                    Fill: =nfColorSurface
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    DropShadow: =DropShadow.Semilight
+                                    PaddingTop: =If(HomeScreen.Width >= 760, 20, 16)
+                                    PaddingBottom: =If(HomeScreen.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
+                                    PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                  Children:
+                                    - conHomeHealthHead:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutGap: =12
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =32
+                                        Children:
+                                          - conHomeHealthIcon:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Width: =32
+                                                Height: =32
+                                                Fill: =nfColorInfoBg
+                                                RadiusTopLeft: =8
+                                                RadiusTopRight: =8
+                                                RadiusBottomLeft: =8
+                                                RadiusBottomRight: =8
+                                              Children:
+                                                - icoHomeHealth:
+                                                    Control: ModernIcon
+                                                    Properties:
+                                                      Icon: ="Pulse"
+                                                      IconColor: =nfColorInfoFg
+                                                      Width: =18
+                                                      Height: =18
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      AccessibleLabel: ="Service health"
+                                          - txtHomeHealthHeading:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Text: ="Service health"
+                                                Size: =20
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Wrap: =false
+                                                Height: =30
+                                                LayoutMinWidth: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Center
+                                    - conHomeHealthSummary:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutGap: =12
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =If(HomeScreen.Width >= 480, 60, 80)
+                                          Fill: |-
+                                            =With({issueCount: CountIf(nfServicesWithIssues, true), majorCount: CountIf(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')},
+                                              If(issueCount = 0, nfColorSuccessBg, majorCount > 0, nfColorDangerBg, nfColorWarningBg))
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                          PaddingTop: =8
+                                          PaddingBottom: =8
+                                          PaddingLeft: =12
+                                          PaddingRight: =12
+                                        Children:
+                                          - icoHomeHealthSummary:
+                                              Control: ModernIcon
+                                              Properties:
+                                                Icon: =If(CountIf(nfServicesWithIssues, true) = 0, "CheckmarkCircle", "Warning")
+                                                IconColor: |-
+                                                  =With({issueCount: CountIf(nfServicesWithIssues, true), majorCount: CountIf(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')},
+                                                    If(issueCount = 0, nfColorSuccessFg, majorCount > 0, nfColorDangerFg, nfColorWarningFg))
+                                                Width: =28
+                                                Height: =28
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                AccessibleLabel: =If(CountIf(nfServicesWithIssues, true) = 0, "All services operational", "Some services have issues")
+                                          - conHomeHealthSummaryText:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutGap: =2
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                              Children:
+                                                - txtHomeHealthSummaryTitle:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: |-
+                                                        =With({issueCount: CountIf(nfServicesWithIssues, true)},
+                                                          If(issueCount = 0, "All systems operational",
+                                                            issueCount & If(issueCount = 1, " service needs attention", " services need attention")))
+                                                      Size: =14
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: |-
+                                                        =With({issueCount: CountIf(nfServicesWithIssues, true), majorCount: CountIf(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')},
+                                                          If(issueCount = 0, nfColorSuccessFg, majorCount > 0, nfColorDangerFg, nfColorWarningFg))
+                                                      Wrap: =HomeScreen.Width < 480
+                                                      Height: =If(HomeScreen.Width >= 480, 21, 42)
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtHomeHealthSummaryCaption:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: |-
+                                                        =With({svcCount: CountIf('IT Services', true)},
+                                                          svcCount & If(svcCount = 1, " service monitored", " services monitored"))
+                                                      Size: =12
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      Height: =18
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                    - galHomeHealth:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          TabIndex: =0
+                                          Items: =Sort('IT Services', 'Sort Order', SortOrder.Ascending)
+                                          WrapCount: =If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1)
+                                          TemplateSize: =72
+                                          TemplatePadding: =4
+                                          Height: =Min(4, RoundUp(CountIf('IT Services', true) / If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1), 0)) * 76 + 4
+                                          ShowScrollbar: =true
+                                          AccessibleLabel: ="IT service health, in service order"
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Visible: =CountIf('IT Services', true) > 0
+                                        Children:
+                                          - conHomeHealthChip:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Width: =Parent.TemplateWidth
+                                                Height: =Parent.TemplateHeight
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =6
+                                                Fill: =nfColorPage
+                                                BorderColor: =nfColorBorder
+                                                BorderThickness: =1
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                                PaddingTop: =10
+                                                PaddingBottom: =10
+                                                PaddingLeft: =12
+                                                PaddingRight: =12
+                                              Children:
+                                                - txtHomeHealthChipName:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =ThisItem.'Service Name'
+                                                      Size: =14
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorText
+                                                      Wrap: =false
+                                                      Height: =21
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtHomeHealthChipState:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =If(IsBlank(ThisItem.'Service State'), "Unknown", Text(ThisItem.'Service State'))
+                                                      Size: =12
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: |-
+                                                        =Switch(ThisItem.'Service State',
+                                                          'Service State (IT Services)'.Operational, nfColorSuccessFg,
+                                                          'Service State (IT Services)'.'Degraded Performance', nfColorWarningFg,
+                                                          'Service State (IT Services)'.'Partial Outage', nfColorWarningFg,
+                                                          'Service State (IT Services)'.'Major Outage', nfColorDangerFg,
+                                                          'Service State (IT Services)'.'Under Maintenance', nfColorPurpleFg,
+                                                          nfColorNeutralFg)
+                                                      Fill: |-
+                                                        =Switch(ThisItem.'Service State',
+                                                          'Service State (IT Services)'.Operational, nfColorSuccessBg,
+                                                          'Service State (IT Services)'.'Degraded Performance', nfColorWarningBg,
+                                                          'Service State (IT Services)'.'Partial Outage', nfColorWarningBg,
+                                                          'Service State (IT Services)'.'Major Outage', nfColorDangerBg,
+                                                          'Service State (IT Services)'.'Under Maintenance', nfColorPurpleBg,
+                                                          nfColorNeutralBg)
+                                                      Align: =Align.Center
+                                                      Wrap: =false
+                                                      Width: =160
+                                                      Height: =24
+                                                      PaddingTop: =4
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =10
+                                                      PaddingRight: =10
+                                                      RadiusTopLeft: =12
+                                                      RadiusTopRight: =12
+                                                      RadiusBottomLeft: =12
+                                                      RadiusBottomRight: =12
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Start
+                                    - btnHomeViewStatus:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: ="View status"
+                                          Appearance: =ButtonAppearance.Outline
+                                          BasePaletteColor: =nfColorSky
+                                          Color: =nfColorSky
+                                          FontWeight: =FontWeight.Semibold
+                                          AccessibleLabel: ="View full service status"
+                                          Width: =Parent.Width
+                                          Height: =44
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+            - conHomeGate:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutGap: =0
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =Max(320, HomeScreen.Height - 172)
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Visible: =IsBlank(gblPortalUser)
+                Children:
+                  - conHomeGateCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =12
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        Width: =Min(440, HomeScreen.Width - 32)
+                        Height: =260
+                        Fill: =nfColorSurface
+                        BorderColor: =nfColorBorder
+                        BorderThickness: =1
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        DropShadow: =DropShadow.Regular
+                        PaddingTop: =28
+                        PaddingBottom: =28
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                      Children:
+                        - conHomeGateIcon:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              Width: =48
+                              Height: =48
+                              Fill: =nfColorInfoBg
+                              RadiusTopLeft: =24
+                              RadiusTopRight: =24
+                              RadiusBottomLeft: =24
+                              RadiusBottomRight: =24
+                            Children:
+                              - icoHomeGate:
+                                  Control: ModernIcon
+                                  Properties:
+                                    Icon: ="Shield"
+                                    IconColor: =nfColorInfoFg
+                                    Width: =24
+                                    Height: =24
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    AccessibleLabel: ="Sign-in required"
+                        - txtHomeGateTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              Text: ="Sign in required"
+                              Size: =20
+                              FontWeight: =FontWeight.Semibold
+                              Color: =nfColorText
+                              Align: =Align.Center
+                              Wrap: =false
+                              Height: =30
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - txtHomeGateMessage:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              Text: ="Verify your access on the sign-in page to use this page."
+                              Size: =14
+                              Color: =nfColorMuted
+                              Align: =Align.Center
+                              Wrap: =true
+                              Height: =42
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - btnHomeGateSignIn:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Go to sign-in"
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =nfColorSky
+                              Color: =RGBA(255, 255, 255, 1)
+                              FontWeight: =FontWeight.Semibold
+                              AccessibleLabel: ="Go to the sign-in page"
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+            - conHomeFooter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =16
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =56
+                  Fill: =nfColorNavy
+                  PaddingLeft: =If(HomeScreen.Width >= 960, 40, 16)
+                  PaddingRight: =If(HomeScreen.Width >= 960, 40, 16)
+                Children:
+                  - txtHomeCopyright:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Size: =12
+                        Color: =nfColorFooterText
+                        Wrap: =false
+                        Height: =20
+                        LayoutMinWidth: =0
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Center
+                  - txtHomeFooterContact:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Text: |-
+                          =If(IsBlank(nfPrimaryContact), "",
+                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
+                        Size: =12
+                        Color: =nfColorFooterText
+                        Align: =Align.Right
+                        Wrap: =false
+                        Width: =380
+                        Height: =20
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        Visible: =HomeScreen.Width >= 760 && !IsBlank(nfPrimaryContact)

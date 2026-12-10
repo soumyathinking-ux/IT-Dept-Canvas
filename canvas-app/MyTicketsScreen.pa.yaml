@@ -1,0 +1,2194 @@
+Screens:
+  MyTicketsScreen:
+    Properties:
+      Fill: =nfColorPage
+      LoadingSpinner: =LoadingSpinner.Data
+      LoadingSpinnerColor: =nfColorSky
+      OnVisible: |-
+        =ClearCollect(colMyTickets, Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail), 'Created On', SortOrder.Descending));
+        If(IsBlank(locMyTTab), UpdateContext({locMyTTab: "Open"}));
+        UpdateContext({locMyTBusy: false, locMyTError: Blank()});
+        If(!IsBlank(gblFocusTicketNumber),
+          Reset(inpMyTSearch);
+          UpdateContext({locMyTSelected: gblFocusTicketNumber, locMyTTab: "All", locMyTShowDetail: true, locMyTReceipt: Blank()});
+          Set(gblFocusTicketNumber, Blank()),
+          If(!IsBlank(locMyTSelected) && IsBlank(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail)),
+            UpdateContext({locMyTSelected: Blank(), locMyTShowDetail: false, locMyTReceipt: Blank()})))
+    Children:
+      - conMyTRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutGap: =0
+            Fill: =nfColorPage
+          Children:
+            - conMyTHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =0
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =116
+                  Fill: =nfColorNavy
+                Children:
+                  - conMyTTopBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =12
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =64
+                        Fill: =nfColorNavy
+                        PaddingLeft: =If(MyTicketsScreen.Width >= 960, 40, 16)
+                        PaddingRight: =If(MyTicketsScreen.Width >= 960, 40, 16)
+                      Children:
+                        - conMyTBrand:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =12
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                            Children:
+                              - conMyTLogoTile:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Width: =40
+                                    Height: =40
+                                    Fill: =nfColorSky
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                  Children:
+                                    - icoMyTLogo:
+                                        Control: ModernIcon
+                                        Properties:
+                                          Icon: ="Shield"
+                                          IconStyle: =IconStyle.Filled
+                                          IconColor: =RGBA(255, 255, 255, 1)
+                                          Width: =24
+                                          Height: =24
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          AccessibleLabel: ="IT Service Desk logo"
+                              - txtMyTBrand:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="IT Service Desk"
+                                    AccessibleLabel: ="IT Service Desk"
+                                    Size: =19
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    Wrap: =false
+                                    Width: =180
+                                    Height: =30
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =MyTicketsScreen.Width >= 480
+                        - conMyTUserArea:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =12
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(MyTicketsScreen.Width >= 760, 220 + 12, 0) + If(MyTicketsScreen.Width >= 480, 120, 44))
+                              Height: =44
+                            Children:
+                              - imgMyTAvatar:
+                                  Control: Image
+                                  Properties:
+                                    TabIndex: =0
+                                    Image: =User().Image
+                                    ImagePosition: =ImagePosition.Fill
+                                    AccessibleLabel: ="Profile photo of " & User().FullName
+                                    Width: =36
+                                    Height: =36
+                                    RadiusTopLeft: =18
+                                    RadiusTopRight: =18
+                                    RadiusBottomLeft: =18
+                                    RadiusBottomRight: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                              - txtMyTUserName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Size: =14
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    Align: =Align.Right
+                                    Wrap: =false
+                                    Width: =220
+                                    Height: =22
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser) && MyTicketsScreen.Width >= 760
+                              - btnMyTSignOut:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(MyTicketsScreen.Width >= 480, "Sign out", "")
+                                    Icon: ="SignOut"
+                                    Layout: =If(MyTicketsScreen.Width >= 480, ButtonLayout.IconBefore, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =nfColorSkyLight
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    AccessibleLabel: ="Sign out of the IT portal"
+                                    Width: =If(MyTicketsScreen.Width >= 480, 120, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    OnSelect: |-
+                                      =Set(gblPortalUser, Blank());
+                                      Set(gblDenyReason, Blank());
+                                      Set(gblLastSignIn, Blank());
+                                      Set(gblTicketPrefill, Blank());
+                                      Set(gblFocusTicketNumber, Blank());
+                                      Set(gblKbFocusArticle, Blank());
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
+                              - btnMyTSignIn:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="Sign in"
+                                    Appearance: =ButtonAppearance.Primary
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    AccessibleLabel: ="Go to the sign-in page"
+                                    Width: =112
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =IsBlank(gblPortalUser)
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                  - conMyTNavBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =4
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =52
+                        Fill: =nfColorNavy2
+                        PaddingLeft: =If(MyTicketsScreen.Width >= 960, 40, 16)
+                        PaddingRight: =If(MyTicketsScreen.Width >= 960, 40, 16)
+                      Children:
+                        - conMyTNavLinks:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =4
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                            Children:
+                              - btnMyTNavHome:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(MyTicketsScreen.Width >= 960, "Home", "")
+                                    Icon: =If(MyTicketsScreen.Width >= 960, "", "Home")
+                                    Layout: =If(MyTicketsScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    AccessibleLabel: ="Home"
+                                    Width: =If(MyTicketsScreen.Width >= 960, 88, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+                              - btnMyTNavMyTickets:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(MyTicketsScreen.Width >= 960, "My Tickets", "")
+                                    Icon: =If(MyTicketsScreen.Width >= 960, "", "TicketDiagonal")
+                                    Layout: =If(MyTicketsScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Primary
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    AccessibleLabel: ="My Tickets (current page)"
+                                    Width: =If(MyTicketsScreen.Width >= 960, 112, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                              - btnMyTNavKb:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(MyTicketsScreen.Width >= 960, "Knowledge Base", "")
+                                    Icon: =If(MyTicketsScreen.Width >= 960, "", "BookOpen")
+                                    Layout: =If(MyTicketsScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    AccessibleLabel: ="Knowledge Base"
+                                    Width: =If(MyTicketsScreen.Width >= 960, 136, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                              - btnMyTNavStatus:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(MyTicketsScreen.Width >= 960, "Service Status", "")
+                                    Icon: =If(MyTicketsScreen.Width >= 960, "", "Pulse")
+                                    Layout: =If(MyTicketsScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    AccessibleLabel: ="Service Status"
+                                    Width: =If(MyTicketsScreen.Width >= 960, 132, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+                              - btnMyTNavDevices:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: =If(MyTicketsScreen.Width >= 960, "My Devices", "")
+                                    Icon: =If(MyTicketsScreen.Width >= 960, "", "Laptop")
+                                    Layout: =If(MyTicketsScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    AccessibleLabel: ="My Devices"
+                                    Width: =If(MyTicketsScreen.Width >= 960, 116, 44)
+                                    Height: =44
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
+                        - btnMyTNavNewTicket:
+                            Control: ModernButton
+                            Properties:
+                              Text: =If(MyTicketsScreen.Width >= 960, "New ticket", "")
+                              Icon: ="Add"
+                              Layout: =If(MyTicketsScreen.Width >= 960, ButtonLayout.IconBefore, ButtonLayout.IconOnly)
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =nfColorSkyLight
+                              Color: =RGBA(255, 255, 255, 1)
+                              FontWeight: =FontWeight.Semibold
+                              AccessibleLabel: ="New ticket"
+                              Width: =If(MyTicketsScreen.Width >= 960, 132, 44)
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              Visible: =!IsBlank(gblPortalUser)
+                              OnSelect: |-
+                                =Set(gblTicketPrefill, Blank());
+                                Navigate(NewTicketScreen, ScreenTransition.None)
+            - conMyTBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =0
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  PaddingTop: =24
+                  PaddingBottom: =32
+                  Height: =Max(conMyTContent.Height + 56, MyTicketsScreen.Height - 172)
+                  Visible: =!IsBlank(gblPortalUser)
+                Children:
+                  - conMyTContent:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =24
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        Width: =Min(1200, MyTicketsScreen.Width - 2 * If(MyTicketsScreen.Width >= 960, 40, 16))
+                        Height: =conMyTTitleBlock.Height + 24 + conMyTToolbar.Height + 24 + conMyTPanes.Height
+                      Children:
+                        - conMyTTitleBlock:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =4
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: =If(MyTicketsScreen.Width >= 760, 42 + 4 + 24, 36 + 4 + 46)
+                            Children:
+                              - txtMyTTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="My tickets"
+                                    AccessibleLabel: ="My tickets"
+                                    Size: =If(MyTicketsScreen.Width >= 760, 28, 24)
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =nfColorText
+                                    Wrap: =false
+                                    Height: =If(MyTicketsScreen.Width >= 760, 42, 36)
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - txtMyTSubtitle:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Track every request you've raised, and close or reopen tickets once they're resolved."
+                                    AccessibleLabel: =Self.Text
+                                    Size: =15
+                                    Color: =nfColorMuted
+                                    Wrap: =true
+                                    Height: =If(MyTicketsScreen.Width >= 760, 24, 46)
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                        - conMyTToolbar:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =12
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: =2 * If(MyTicketsScreen.Width >= 760, 20, 16) + conMyTTabs.Height + 12 + conMyTSearchRow.Height + 12 + txtMyTFilterCaption.Height
+                              Fill: =nfColorSurface
+                              BorderColor: =nfColorBorder
+                              BorderThickness: =1
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              DropShadow: =DropShadow.Semilight
+                              PaddingTop: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                              PaddingBottom: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                              PaddingLeft: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                              PaddingRight: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                            Children:
+                              - conMyTTabs:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =If(MyTicketsScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =8
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Height: =If(MyTicketsScreen.Width >= 760, 44, 3 * 44 + 2 * 8)
+                                  Children:
+                                    - btnMyTTabOpen:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: |-
+                                            =With({q: Trim(inpMyTSearch.Text)},
+                                              With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
+                                                "Open (" & CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') &&
+                                                  (q in Title || q in 'Ticket Number'))) & ")"))
+                                          Appearance: =If(Coalesce(locMyTTab, "Open") = "Open", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                          BasePaletteColor: =nfColorSky
+                                          Color: =If(Coalesce(locMyTTab, "Open") = "Open", RGBA(255, 255, 255, 1), nfColorSky)
+                                          FontWeight: =FontWeight.Semibold
+                                          AccessibleLabel: ="Show open tickets, " & Self.Text & If(Coalesce(locMyTTab, "Open") = "Open", ", selected", "")
+                                          Width: =If(MyTicketsScreen.Width >= 760, 120, Parent.Width)
+                                          Height: =44
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          OnSelect: |-
+                                            =UpdateContext({locMyTTab: "Open", locMyTShowDetail: false})
+                                    - btnMyTTabClosed:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: |-
+                                            =With({q: Trim(inpMyTSearch.Text)},
+                                              With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
+                                                "Resolved & Closed (" & CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) &&
+                                                  (q in Title || q in 'Ticket Number'))) & ")"))
+                                          Appearance: =If(locMyTTab = "Closed", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                          BasePaletteColor: =nfColorSky
+                                          Color: =If(locMyTTab = "Closed", RGBA(255, 255, 255, 1), nfColorSky)
+                                          FontWeight: =FontWeight.Semibold
+                                          AccessibleLabel: ="Show resolved and closed tickets, " & Self.Text & If(locMyTTab = "Closed", ", selected", "")
+                                          Width: =If(MyTicketsScreen.Width >= 760, 224, Parent.Width)
+                                          Height: =44
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          OnSelect: |-
+                                            =UpdateContext({locMyTTab: "Closed", locMyTShowDetail: false})
+                                    - btnMyTTabAll:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: |-
+                                            =With({q: Trim(inpMyTSearch.Text)},
+                                              With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
+                                                "All (" & CountRows(Filter(colMyTickets, (q in Title || q in 'Ticket Number'))) & ")"))
+                                          Appearance: =If(locMyTTab = "All", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                          BasePaletteColor: =nfColorSky
+                                          Color: =If(locMyTTab = "All", RGBA(255, 255, 255, 1), nfColorSky)
+                                          FontWeight: =FontWeight.Semibold
+                                          AccessibleLabel: ="Show all tickets, " & Self.Text & If(locMyTTab = "All", ", selected", "")
+                                          Width: =If(MyTicketsScreen.Width >= 760, 112, Parent.Width)
+                                          Height: =44
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          OnSelect: |-
+                                            =UpdateContext({locMyTTab: "All", locMyTShowDetail: false})
+                              - conMyTSearchRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =If(MyTicketsScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =If(MyTicketsScreen.Width >= 760, 12, 8)
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Height: =If(MyTicketsScreen.Width >= 760, 68, 68 + If(Len(inpMyTSearch.Text) > 0, 8 + 44, 0))
+                                  Children:
+                                    - conMyTSearchField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =4
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =If(MyTicketsScreen.Width >= 760, 1, 0)
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =20 + 4 + 44
+                                        Children:
+                                          - txtMyTSearchLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: ="Search tickets"
+                                                AccessibleLabel: ="Search tickets"
+                                                Size: =14
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Wrap: =false
+                                                Height: =20
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - inpMyTSearch:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                Type: =TextInputType.Search
+                                                Default: =""
+                                                Placeholder: ="Title or ticket number"
+                                                TriggerOutput: =TriggerOutput.Delayed
+                                                AccessibleLabel: ="Search tickets by title or ticket number"
+                                                Height: =44
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                    - btnMyTClearSearch:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: ="Clear search"
+                                          Appearance: =ButtonAppearance.Outline
+                                          BasePaletteColor: =nfColorSky
+                                          Color: =nfColorSky
+                                          FontWeight: =FontWeight.Semibold
+                                          AccessibleLabel: ="Clear the ticket search"
+                                          Width: =If(MyTicketsScreen.Width >= 760, 136, Parent.Width)
+                                          Height: =44
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.End
+                                          Visible: =Len(inpMyTSearch.Text) > 0
+                                          OnSelect: =Reset(inpMyTSearch)
+                              - txtMyTFilterCaption:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =With({q: Trim(inpMyTSearch.Text), tab: Coalesce(locMyTTab, "Open")},
+                                        With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
+                                          With({n: Switch(tab,
+                                              "Closed", CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (q in Title || q in 'Ticket Number'))),
+                                              "All", CountRows(Filter(colMyTickets, (q in Title || q in 'Ticket Number'))),
+                                              CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (q in Title || q in 'Ticket Number'))))},
+                                            "Showing " & n & Switch(tab, "Closed", " resolved or closed", "All", "", " open") &
+                                            If(n = 1, " ticket", " tickets") &
+                                            If(IsBlank(q), "", " matching '" & q & "'") &
+                                            " · newest first")))
+                                    AccessibleLabel: =Self.Text
+                                    Size: =12
+                                    Color: =nfColorMuted
+                                    Wrap: =true
+                                    AutoHeight: =true
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                        - conMyTPanes:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =If(MyTicketsScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =24
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: =If(MyTicketsScreen.Width >= 960, Max(conMyTListCard.Height, conMyTDetailCard.Height), If(locMyTShowDetail, conMyTDetailCard.Height, conMyTListCard.Height))
+                            Children:
+                              - conMyTListCard:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =12
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =If(MyTicketsScreen.Width >= 960, 1, 0)
+                                    AlignInContainer: =If(MyTicketsScreen.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
+                                    Height: =2 * If(MyTicketsScreen.Width >= 760, 20, 16) + 32 + 12 + If(galMyTList.Visible, galMyTList.Height, conMyTListEmpty.Height)
+                                    Fill: =nfColorSurface
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    DropShadow: =DropShadow.Semilight
+                                    PaddingTop: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                                    PaddingBottom: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                                    PaddingRight: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                                    Visible: =MyTicketsScreen.Width >= 960 || !locMyTShowDetail
+                                  Children:
+                                    - conMyTListHead:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutGap: =12
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =32
+                                        Children:
+                                          - conMyTListIcon:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Width: =32
+                                                Height: =32
+                                                Fill: =nfColorPurpleBg
+                                                RadiusTopLeft: =8
+                                                RadiusTopRight: =8
+                                                RadiusBottomLeft: =8
+                                                RadiusBottomRight: =8
+                                              Children:
+                                                - icoMyTList:
+                                                    Control: ModernIcon
+                                                    Properties:
+                                                      Icon: ="TicketDiagonal"
+                                                      IconColor: =nfColorPurpleFg
+                                                      Width: =18
+                                                      Height: =18
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      AccessibleLabel: ="My tickets"
+                                          - txtMyTListHeading:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: ="Your tickets"
+                                                AccessibleLabel: ="Your tickets"
+                                                Size: =20
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Wrap: =false
+                                                Height: =30
+                                                LayoutMinWidth: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =1
+                                                AlignInContainer: =AlignInContainer.Center
+                                    - galMyTList:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          TabIndex: =0
+                                          Items: |-
+                                            =With({q: Trim(inpMyTSearch.Text), tab: Coalesce(locMyTTab, "Open")},
+                                              With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
+                                                Switch(tab,
+                                                  "Closed", Sort(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (q in Title || q in 'Ticket Number')), 'Created On', SortOrder.Descending),
+                                                  "All", Sort(Filter(colMyTickets, (q in Title || q in 'Ticket Number')), 'Created On', SortOrder.Descending),
+                                                  Sort(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (q in Title || q in 'Ticket Number')), 'Created On', SortOrder.Descending))))
+                                          TemplateSize: =174
+                                          TemplatePadding: =6
+                                          Height: |-
+                                            =With({q: Trim(inpMyTSearch.Text), tab: Coalesce(locMyTTab, "Open")},
+                                              With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
+                                                Min(5, Switch(tab,
+                                                  "Closed", CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (q in Title || q in 'Ticket Number'))),
+                                                  "All", CountRows(Filter(colMyTickets, (q in Title || q in 'Ticket Number'))),
+                                                  CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (q in Title || q in 'Ticket Number'))))) * (174 + 6) + 6))
+                                          ShowScrollbar: =true
+                                          AccessibleLabel: ="My tickets in the selected view, newest first"
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Visible: |-
+                                            =With({q: Trim(inpMyTSearch.Text), tab: Coalesce(locMyTTab, "Open")},
+                                              With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
+                                                Switch(tab,
+                                                  "Closed", CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (q in Title || q in 'Ticket Number'))),
+                                                  "All", CountRows(Filter(colMyTickets, (q in Title || q in 'Ticket Number'))),
+                                                  CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (q in Title || q in 'Ticket Number')))) > 0))
+                                        Children:
+                                          - conMyTRow:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Width: =Parent.TemplateWidth
+                                                Height: =Parent.TemplateHeight
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =0
+                                                Fill: =If(ThisItem.'Ticket Number' = locMyTSelected, nfColorInfoBg, nfColorSurface)
+                                                BorderColor: =If(ThisItem.'Ticket Number' = locMyTSelected, nfColorSky, nfColorBorder)
+                                                BorderThickness: =If(ThisItem.'Ticket Number' = locMyTSelected, 2, 1)
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                              Children:
+                                                - conMyTRowAccent:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Width: =4
+                                                      Fill: |-
+                                                        =Switch(ThisItem.'Ticket Status',
+                                                          'Ticket Status (IT Tickets)'.New, nfColorInfoFg,
+                                                          'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg,
+                                                          'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg,
+                                                          'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg,
+                                                          'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg,
+                                                          nfColorNeutralFg)
+                                                - conMyTRowMain:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutGap: =6
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =1
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      PaddingTop: =12
+                                                      PaddingBottom: =12
+                                                      PaddingLeft: =16
+                                                      PaddingRight: =12
+                                                    Children:
+                                                      - txtMyTRowNumber:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =ThisItem.'Ticket Number'
+                                                            AccessibleLabel: ="Ticket " & ThisItem.'Ticket Number'
+                                                            Size: =12
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: =nfColorSky
+                                                            Wrap: =false
+                                                            Height: =18
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                      - txtMyTRowTitle:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =ThisItem.Title
+                                                            AccessibleLabel: =ThisItem.Title
+                                                            Size: =15
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: =nfColorText
+                                                            Wrap: =true
+                                                            Height: =46
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                      - conMyTRowPills:
+                                                          Control: GroupContainer
+                                                          Variant: AutoLayout
+                                                          Properties:
+                                                            LayoutDirection: =LayoutDirection.Horizontal
+                                                            LayoutAlignItems: =LayoutAlignItems.Center
+                                                            LayoutGap: =8
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            Height: =24
+                                                          Children:
+                                                            - txtMyTRowStatus:
+                                                                Control: ModernText
+                                                                Properties:
+                                                                  Text: =Text(ThisItem.'Ticket Status')
+                                                                  AccessibleLabel: ="Status " & Text(ThisItem.'Ticket Status')
+                                                                  Size: =12
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  Color: |-
+                                                                    =Switch(ThisItem.'Ticket Status',
+                                                                      'Ticket Status (IT Tickets)'.New, nfColorInfoFg,
+                                                                      'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg,
+                                                                      'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg,
+                                                                      'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg,
+                                                                      'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg,
+                                                                      nfColorNeutralFg)
+                                                                  Fill: |-
+                                                                    =Switch(ThisItem.'Ticket Status',
+                                                                      'Ticket Status (IT Tickets)'.New, nfColorInfoBg,
+                                                                      'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg,
+                                                                      'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg,
+                                                                      'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg,
+                                                                      'Ticket Status (IT Tickets)'.Closed, nfColorNeutralBg,
+                                                                      nfColorNeutralBg)
+                                                                  Align: =Align.Center
+                                                                  VerticalAlign: =VerticalAlign.Middle
+                                                                  Wrap: =false
+                                                                  Width: =104
+                                                                  Height: =24
+                                                                  PaddingTop: =0
+                                                                  PaddingBottom: =0
+                                                                  PaddingLeft: =10
+                                                                  PaddingRight: =10
+                                                                  RadiusTopLeft: =12
+                                                                  RadiusTopRight: =12
+                                                                  RadiusBottomLeft: =12
+                                                                  RadiusBottomRight: =12
+                                                                  FillPortions: =0
+                                                                  AlignInContainer: =AlignInContainer.Center
+                                                            - txtMyTRowPriority:
+                                                                Control: ModernText
+                                                                Properties:
+                                                                  Text: =Text(ThisItem.Priority)
+                                                                  AccessibleLabel: ="Priority " & Text(ThisItem.Priority)
+                                                                  Size: =12
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  Color: |-
+                                                                    =Switch(ThisItem.Priority,
+                                                                      'Priority (IT Tickets)'.Low, nfColorNeutralFg,
+                                                                      'Priority (IT Tickets)'.Medium, nfColorInfoFg,
+                                                                      'Priority (IT Tickets)'.High, nfColorWarningFg,
+                                                                      'Priority (IT Tickets)'.Critical, nfColorDangerFg,
+                                                                      nfColorNeutralFg)
+                                                                  Fill: |-
+                                                                    =Switch(ThisItem.Priority,
+                                                                      'Priority (IT Tickets)'.Low, nfColorNeutralBg,
+                                                                      'Priority (IT Tickets)'.Medium, nfColorInfoBg,
+                                                                      'Priority (IT Tickets)'.High, nfColorWarningBg,
+                                                                      'Priority (IT Tickets)'.Critical, nfColorDangerBg,
+                                                                      nfColorNeutralBg)
+                                                                  Align: =Align.Center
+                                                                  VerticalAlign: =VerticalAlign.Middle
+                                                                  Wrap: =false
+                                                                  Width: =84
+                                                                  Height: =24
+                                                                  PaddingTop: =0
+                                                                  PaddingBottom: =0
+                                                                  PaddingLeft: =10
+                                                                  PaddingRight: =10
+                                                                  RadiusTopLeft: =12
+                                                                  RadiusTopRight: =12
+                                                                  RadiusBottomLeft: =12
+                                                                  RadiusBottomRight: =12
+                                                                  FillPortions: =0
+                                                                  AlignInContainer: =AlignInContainer.Center
+                                                      - conMyTRowFoot:
+                                                          Control: GroupContainer
+                                                          Variant: AutoLayout
+                                                          Properties:
+                                                            LayoutDirection: =LayoutDirection.Horizontal
+                                                            LayoutAlignItems: =LayoutAlignItems.Center
+                                                            LayoutGap: =8
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            Height: =44
+                                                          Children:
+                                                            - txtMyTRowCaption:
+                                                                Control: ModernText
+                                                                Properties:
+                                                                  Text: =Text(ThisItem.Category) & " · Opened " & Text(ThisItem.'Created On', "mmm d, yyyy")
+                                                                  AccessibleLabel: ="Category " & Text(ThisItem.Category) & ", opened " & Text(ThisItem.'Created On', "mmm d, yyyy")
+                                                                  Size: =12
+                                                                  Color: =nfColorMuted
+                                                                  Wrap: =true
+                                                                  VerticalAlign: =VerticalAlign.Middle
+                                                                  Height: =44
+                                                                  LayoutMinWidth: =0
+                                                                  PaddingTop: =0
+                                                                  PaddingBottom: =0
+                                                                  PaddingLeft: =0
+                                                                  PaddingRight: =0
+                                                                  FillPortions: =1
+                                                                  AlignInContainer: =AlignInContainer.Center
+                                                            - btnMyTRowView:
+                                                                Control: ModernButton
+                                                                Properties:
+                                                                  Text: ="View"
+                                                                  Appearance: =If(ThisItem.'Ticket Number' = locMyTSelected, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                                  BasePaletteColor: =nfColorSky
+                                                                  Color: =If(ThisItem.'Ticket Number' = locMyTSelected, RGBA(255, 255, 255, 1), nfColorSky)
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  AccessibleLabel: ="View ticket " & ThisItem.'Ticket Number' & " " & ThisItem.Title
+                                                                  Width: =72
+                                                                  Height: =44
+                                                                  FillPortions: =0
+                                                                  AlignInContainer: =AlignInContainer.Center
+                                                                  OnSelect: |-
+                                                                    =UpdateContext({locMyTSelected: ThisItem.'Ticket Number', locMyTShowDetail: true, locMyTReceipt: Blank(), locMyTError: Blank()})
+                                    - conMyTListEmpty:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutGap: =8
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =24 + 48 + 8 + txtMyTEmptyTitle.Height + 8 + txtMyTEmptyMessage.Height + 8 + 44 + 24
+                                          Fill: =nfColorPage
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          PaddingTop: =24
+                                          PaddingBottom: =24
+                                          PaddingLeft: =24
+                                          PaddingRight: =24
+                                          Visible: =!galMyTList.Visible
+                                        Children:
+                                          - conMyTEmptyIcon:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Width: =48
+                                                Height: =48
+                                                Fill: =nfColorInfoBg
+                                                RadiusTopLeft: =24
+                                                RadiusTopRight: =24
+                                                RadiusBottomLeft: =24
+                                                RadiusBottomRight: =24
+                                              Children:
+                                                - icoMyTEmpty:
+                                                    Control: ModernIcon
+                                                    Properties:
+                                                      Icon: ="TicketDiagonal"
+                                                      IconColor: =nfColorInfoFg
+                                                      Width: =24
+                                                      Height: =24
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      AccessibleLabel: ="No tickets"
+                                          - txtMyTEmptyTitle:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =If(IsBlank(Trim(inpMyTSearch.Text)), "No tickets in this view", "No tickets match '" & Trim(inpMyTSearch.Text) & "'")
+                                                AccessibleLabel: =Self.Text
+                                                Size: =16
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Align: =Align.Center
+                                                Wrap: =true
+                                                AutoHeight: =true
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - txtMyTEmptyMessage:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: |-
+                                                  =If(!IsBlank(Trim(inpMyTSearch.Text)),
+                                                    "Check the spelling, try a ticket number such as INC-000123, or clear the search.",
+                                                    Switch(Coalesce(locMyTTab, "Open"),
+                                                      "Closed", "Tickets appear here once the service desk resolves them.",
+                                                      "All", "You haven't raised any tickets yet. Something not working? We're here to help.",
+                                                      "You have no open requests right now. Need help with something?"))
+                                                AccessibleLabel: =Self.Text
+                                                Size: =14
+                                                Color: =nfColorMuted
+                                                Align: =Align.Center
+                                                Wrap: =true
+                                                AutoHeight: =true
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - btnMyTEmptyNewTicket:
+                                              Control: ModernButton
+                                              Properties:
+                                                Text: ="New ticket"
+                                                Appearance: =ButtonAppearance.Primary
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =RGBA(255, 255, 255, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                AccessibleLabel: ="Raise a new ticket"
+                                                Width: =160
+                                                Height: =44
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Visible: =IsBlank(Trim(inpMyTSearch.Text))
+                                                OnSelect: |-
+                                                  =Set(gblTicketPrefill, Blank());
+                                                  Navigate(NewTicketScreen, ScreenTransition.None)
+                                          - btnMyTEmptyClear:
+                                              Control: ModernButton
+                                              Properties:
+                                                Text: ="Clear search"
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
+                                                AccessibleLabel: ="Clear the ticket search"
+                                                Width: =160
+                                                Height: =44
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Visible: =!IsBlank(Trim(inpMyTSearch.Text))
+                                                OnSelect: =Reset(inpMyTSearch)
+                              - conMyTDetailCard:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =16
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    FillPortions: =If(MyTicketsScreen.Width >= 960, 1, 0)
+                                    AlignInContainer: =If(MyTicketsScreen.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
+                                    Height: =2 * If(MyTicketsScreen.Width >= 760, 20, 16) + If(MyTicketsScreen.Width < 960, 44 + 16, 0) + If(conMyTDetailBody.Visible, conMyTDetailBody.Height, conMyTDetailEmpty.Height)
+                                    Fill: =nfColorSurface
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    DropShadow: =DropShadow.Semilight
+                                    PaddingTop: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                                    PaddingBottom: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                                    PaddingRight: =If(MyTicketsScreen.Width >= 760, 20, 16)
+                                    Visible: =MyTicketsScreen.Width >= 960 || locMyTShowDetail
+                                  Children:
+                                    - btnMyTBack:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: ="Back to list"
+                                          Icon: ="ArrowLeft"
+                                          Layout: =ButtonLayout.IconBefore
+                                          Appearance: =ButtonAppearance.Subtle
+                                          Color: =nfColorSky
+                                          FontWeight: =FontWeight.Semibold
+                                          AccessibleLabel: ="Back to the ticket list"
+                                          Width: =152
+                                          Height: =44
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Start
+                                          Visible: =MyTicketsScreen.Width < 960
+                                          OnSelect: |-
+                                            =UpdateContext({locMyTShowDetail: false})
+                                    - conMyTDetailEmpty:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutGap: =8
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =24 + 48 + 8 + txtMyTDetailEmptyTitle.Height + 8 + txtMyTDetailEmptyMessage.Height + 24
+                                          Fill: =nfColorPage
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          PaddingTop: =24
+                                          PaddingBottom: =24
+                                          PaddingLeft: =24
+                                          PaddingRight: =24
+                                          Visible: =!conMyTDetailBody.Visible
+                                        Children:
+                                          - conMyTDetailEmptyIcon:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Width: =48
+                                                Height: =48
+                                                Fill: =nfColorPurpleBg
+                                                RadiusTopLeft: =24
+                                                RadiusTopRight: =24
+                                                RadiusBottomLeft: =24
+                                                RadiusBottomRight: =24
+                                              Children:
+                                                - icoMyTDetailEmpty:
+                                                    Control: ModernIcon
+                                                    Properties:
+                                                      Icon: ="TicketDiagonal"
+                                                      IconColor: =nfColorPurpleFg
+                                                      Width: =24
+                                                      Height: =24
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      AccessibleLabel: ="No ticket selected"
+                                          - txtMyTDetailEmptyTitle:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =If(IsBlank(locMyTSelected), "Select a ticket to see its details.", "Ticket not available")
+                                                AccessibleLabel: =Self.Text
+                                                Size: =16
+                                                FontWeight: =FontWeight.Semibold
+                                                Color: =nfColorText
+                                                Align: =Align.Center
+                                                Wrap: =true
+                                                AutoHeight: =true
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                          - txtMyTDetailEmptyMessage:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: |-
+                                                  =If(IsBlank(locMyTSelected),
+                                                    "Choose View on any ticket to see its status, description and resolution.",
+                                                    "We couldn't find " & locMyTSelected & " in your tickets. It may have been removed.")
+                                                AccessibleLabel: =Self.Text
+                                                Size: =14
+                                                Color: =nfColorMuted
+                                                Align: =Align.Center
+                                                Wrap: =true
+                                                AutoHeight: =true
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                    - conMyTDetailBody:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutGap: =16
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          FillPortions: =0
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: |-
+                                            =conMyTDetailHead.Height +
+                                              If(conMyTReceipt.Visible, 16 + conMyTReceipt.Height, 0) +
+                                              If(conMyTError.Visible, 16 + conMyTError.Height, 0) +
+                                              16 + conMyTResolution.Height +
+                                              If(conMyTActions.Visible, 16 + conMyTActions.Height, 0) +
+                                              16 + 1 +
+                                              16 + conMyTFieldsA.Height +
+                                              16 + conMyTFieldsB.Height +
+                                              16 + conMyTDescGroup.Height
+                                          Visible: =!IsBlank(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail))
+                                        Children:
+                                          - conMyTDetailHead:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =8
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =18 + 8 + txtMyTDetailTitle.Height + 8 + 24
+                                              Children:
+                                                - txtMyTDetailNumber:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: =LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Ticket Number'
+                                                      AccessibleLabel: ="Ticket " & Self.Text
+                                                      Size: =12
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorSky
+                                                      Wrap: =false
+                                                      Height: =18
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtMyTDetailTitle:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: =LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Title
+                                                      AccessibleLabel: =Self.Text
+                                                      Size: =20
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - conMyTDetailPills:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutGap: =8
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Height: =24
+                                                    Children:
+                                                      - txtMyTDetailStatus:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =Text(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Ticket Status')
+                                                            AccessibleLabel: ="Status " & Self.Text
+                                                            Size: =12
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: |-
+                                                              =Switch(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Ticket Status',
+                                                                'Ticket Status (IT Tickets)'.New, nfColorInfoFg,
+                                                                'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg,
+                                                                'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg,
+                                                                'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg,
+                                                                'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg,
+                                                                nfColorNeutralFg)
+                                                            Fill: |-
+                                                              =Switch(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Ticket Status',
+                                                                'Ticket Status (IT Tickets)'.New, nfColorInfoBg,
+                                                                'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg,
+                                                                'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg,
+                                                                'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg,
+                                                                'Ticket Status (IT Tickets)'.Closed, nfColorNeutralBg,
+                                                                nfColorNeutralBg)
+                                                            Align: =Align.Center
+                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            Wrap: =false
+                                                            Width: =104
+                                                            Height: =24
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =10
+                                                            PaddingRight: =10
+                                                            RadiusTopLeft: =12
+                                                            RadiusTopRight: =12
+                                                            RadiusBottomLeft: =12
+                                                            RadiusBottomRight: =12
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                      - txtMyTDetailPriority:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =Text(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Priority)
+                                                            AccessibleLabel: ="Priority " & Self.Text
+                                                            Size: =12
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: |-
+                                                              =Switch(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Priority,
+                                                                'Priority (IT Tickets)'.Low, nfColorNeutralFg,
+                                                                'Priority (IT Tickets)'.Medium, nfColorInfoFg,
+                                                                'Priority (IT Tickets)'.High, nfColorWarningFg,
+                                                                'Priority (IT Tickets)'.Critical, nfColorDangerFg,
+                                                                nfColorNeutralFg)
+                                                            Fill: |-
+                                                              =Switch(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Priority,
+                                                                'Priority (IT Tickets)'.Low, nfColorNeutralBg,
+                                                                'Priority (IT Tickets)'.Medium, nfColorInfoBg,
+                                                                'Priority (IT Tickets)'.High, nfColorWarningBg,
+                                                                'Priority (IT Tickets)'.Critical, nfColorDangerBg,
+                                                                nfColorNeutralBg)
+                                                            Align: =Align.Center
+                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            Wrap: =false
+                                                            Width: =84
+                                                            Height: =24
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =10
+                                                            PaddingRight: =10
+                                                            RadiusTopLeft: =12
+                                                            RadiusTopRight: =12
+                                                            RadiusBottomLeft: =12
+                                                            RadiusBottomRight: =12
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                          - conMyTReceipt:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =6
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =16 + 44 + 6 + txtMyTReceiptOp.Height + 6 + txtMyTReceiptNumber.Height + 6 + txtMyTReceiptTitle.Height + 6 + txtMyTReceiptOld.Height + 6 + txtMyTReceiptRequested.Height + 6 + txtMyTReceiptSaved.Height + 16
+                                                Fill: =nfColorSuccessBg
+                                                BorderColor: =nfColorSuccessFg
+                                                BorderThickness: =1
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                                PaddingTop: =16
+                                                PaddingBottom: =16
+                                                PaddingLeft: =16
+                                                PaddingRight: =16
+                                                Visible: =!IsBlank(locMyTReceipt) && locMyTReceipt.Number = locMyTSelected
+                                              Children:
+                                                - conMyTReceiptHead:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutGap: =8
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Height: =44
+                                                    Children:
+                                                      - icoMyTReceipt:
+                                                          Control: ModernIcon
+                                                          Properties:
+                                                            Icon: ="CheckmarkCircle"
+                                                            IconStyle: =IconStyle.Filled
+                                                            IconColor: =nfColorSuccessFg
+                                                            Width: =20
+                                                            Height: =20
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            AccessibleLabel: ="Update saved"
+                                                            Visible: =MyTicketsScreen.Width >= 480
+                                                      - txtMyTReceiptHeading:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =If(locMyTReceipt.Operation = "Reopen ticket", "Ticket reopened", "Ticket closed")
+                                                            AccessibleLabel: =Self.Text
+                                                            Size: =16
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: =nfColorSuccessFg
+                                                            Wrap: =false
+                                                            Height: =24
+                                                            LayoutMinWidth: =0
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =1
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                      - btnMyTReceiptDismiss:
+                                                          Control: ModernButton
+                                                          Properties:
+                                                            Text: ="Dismiss"
+                                                            Appearance: =ButtonAppearance.Subtle
+                                                            Color: =nfColorSuccessFg
+                                                            FontWeight: =FontWeight.Semibold
+                                                            AccessibleLabel: ="Dismiss the ticket update confirmation"
+                                                            Width: =88
+                                                            Height: =44
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            OnSelect: |-
+                                                              =UpdateContext({locMyTReceipt: Blank()})
+                                                - txtMyTReceiptOp:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Operation: " & locMyTReceipt.Operation
+                                                      AccessibleLabel: =Self.Text
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtMyTReceiptNumber:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Ticket: " & locMyTReceipt.Number
+                                                      AccessibleLabel: =Self.Text
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtMyTReceiptTitle:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Title: " & locMyTReceipt.Title
+                                                      AccessibleLabel: =Self.Text
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtMyTReceiptOld:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Previous status: " & locMyTReceipt.OldStatus
+                                                      AccessibleLabel: =Self.Text
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtMyTReceiptRequested:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Requested status: " & locMyTReceipt.RequestedStatus
+                                                      AccessibleLabel: =Self.Text
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtMyTReceiptSaved:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Saved status: " & locMyTReceipt.NewStatus
+                                                      AccessibleLabel: =Self.Text
+                                                      Size: =14
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                          - conMyTError:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =12 + txtMyTError.Height + 12
+                                                Fill: =nfColorDangerBg
+                                                BorderColor: =nfColorDangerFg
+                                                BorderThickness: =1
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                                PaddingTop: =12
+                                                PaddingBottom: =12
+                                                PaddingLeft: =16
+                                                PaddingRight: =16
+                                                Visible: =!IsBlank(locMyTError)
+                                              Children:
+                                                - txtMyTError:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: =locMyTError
+                                                      AccessibleLabel: ="Error, " & locMyTError
+                                                      Size: =14
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorDangerFg
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                          - conMyTResolution:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =6
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =16 + 18 + 6 + txtMyTResolution.Height + 16
+                                                Fill: =If(IsBlank(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Resolution), nfColorPage, nfColorSuccessBg)
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                                PaddingTop: =16
+                                                PaddingBottom: =16
+                                                PaddingLeft: =16
+                                                PaddingRight: =16
+                                              Children:
+                                                - txtMyTResolutionLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: ="Resolution"
+                                                      AccessibleLabel: ="Resolution"
+                                                      Size: =12
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =If(IsBlank(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Resolution), nfColorMuted, nfColorSuccessFg)
+                                                      Wrap: =false
+                                                      Height: =18
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtMyTResolution:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: =Coalesce(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Resolution, "No resolution yet")
+                                                      AccessibleLabel: ="Resolution, " & Self.Text
+                                                      Size: =14
+                                                      Color: =If(IsBlank(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Resolution), nfColorMuted, nfColorText)
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                          - conMyTActions:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =12
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =16 + txtMyTActionsCaption.Height + 12 + If(MyTicketsScreen.Width >= 480, 44, 44 + 8 + 44) + 16
+                                                Fill: =nfColorPage
+                                                BorderColor: =nfColorBorder
+                                                BorderThickness: =1
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                                PaddingTop: =16
+                                                PaddingBottom: =16
+                                                PaddingLeft: =16
+                                                PaddingRight: =16
+                                                Visible: =LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved
+                                              Children:
+                                                - txtMyTActionsCaption:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: |-
+                                                        =If(locMyTBusy, "Updating this ticket. Please wait...",
+                                                          "This ticket was resolved. Close it if you're satisfied, or reopen it if the problem persists.")
+                                                      AccessibleLabel: =Self.Text
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - conMyTActionButtons:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =If(MyTicketsScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutGap: =If(MyTicketsScreen.Width >= 480, 12, 8)
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Height: =If(MyTicketsScreen.Width >= 480, 44, 44 + 8 + 44)
+                                                    Children:
+                                                      - btnMyTClose:
+                                                          Control: ModernButton
+                                                          Properties:
+                                                            Text: ="Close ticket"
+                                                            Appearance: =ButtonAppearance.Primary
+                                                            BasePaletteColor: =nfColorSky
+                                                            Color: =RGBA(255, 255, 255, 1)
+                                                            FontWeight: =FontWeight.Semibold
+                                                            AccessibleLabel: ="Close ticket " & locMyTSelected
+                                                            DisplayMode: =If(locMyTBusy || IsBlank(locMyTSelected), DisplayMode.Disabled, DisplayMode.Edit)
+                                                            Width: =If(MyTicketsScreen.Width >= 480, 148, Parent.Width)
+                                                            Height: =44
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            OnSelect: |-
+                                                              =With({selNumber: locMyTSelected},
+                                                                UpdateContext({locMyTBusy: true, locMyTError: Blank(), locMyTReceipt: Blank()});
+                                                                Refresh('IT Tickets');
+                                                                With({current: LookUp('IT Tickets', 'Ticket Number' = selNumber && 'Requester Email' = nfMyEmail)},
+                                                                  If(IsBlank(selNumber) || IsBlank(current),
+                                                                    UpdateContext({locMyTError: "This ticket is no longer available, so it can't be closed. No changes were made."}),
+                                                                    current.'Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved,
+                                                                    With({saved: IfError(Patch('IT Tickets', current, {'Ticket Status': 'Ticket Status (IT Tickets)'.Closed}), Blank())},
+                                                                      If(IsBlank(saved),
+                                                                        UpdateContext({locMyTError: "We couldn't close " & selNumber & ". Check your connection and try again. No changes were made."}),
+                                                                        UpdateContext({locMyTReceipt: {
+                                                                          Number: saved.'Ticket Number',
+                                                                          Title: saved.Title,
+                                                                          Operation: "Close ticket",
+                                                                          OldStatus: Text(current.'Ticket Status'),
+                                                                          RequestedStatus: Text('Ticket Status (IT Tickets)'.Closed),
+                                                                          NewStatus: Text(saved.'Ticket Status')}}))),
+                                                                    UpdateContext({locMyTError: "This ticket is no longer Resolved (it's now " & Text(current.'Ticket Status') & "), so it can't be closed. No changes were made."})));
+                                                                ClearCollect(colMyTickets, Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail), 'Created On', SortOrder.Descending));
+                                                                UpdateContext({locMyTBusy: false}))
+                                                      - btnMyTReopen:
+                                                          Control: ModernButton
+                                                          Properties:
+                                                            Text: ="Reopen ticket"
+                                                            Appearance: =ButtonAppearance.Outline
+                                                            BasePaletteColor: =nfColorSky
+                                                            Color: =nfColorSky
+                                                            FontWeight: =FontWeight.Semibold
+                                                            AccessibleLabel: ="Reopen ticket " & locMyTSelected
+                                                            DisplayMode: =If(locMyTBusy || IsBlank(locMyTSelected), DisplayMode.Disabled, DisplayMode.Edit)
+                                                            Width: =If(MyTicketsScreen.Width >= 480, 148, Parent.Width)
+                                                            Height: =44
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            OnSelect: |-
+                                                              =With({selNumber: locMyTSelected},
+                                                                UpdateContext({locMyTBusy: true, locMyTError: Blank(), locMyTReceipt: Blank()});
+                                                                Refresh('IT Tickets');
+                                                                With({current: LookUp('IT Tickets', 'Ticket Number' = selNumber && 'Requester Email' = nfMyEmail)},
+                                                                  If(IsBlank(selNumber) || IsBlank(current),
+                                                                    UpdateContext({locMyTError: "This ticket is no longer available, so it can't be reopened. No changes were made."}),
+                                                                    current.'Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved,
+                                                                    With({saved: IfError(Patch('IT Tickets', current, {'Ticket Status': 'Ticket Status (IT Tickets)'.New}), Blank())},
+                                                                      If(IsBlank(saved),
+                                                                        UpdateContext({locMyTError: "We couldn't reopen " & selNumber & ". Check your connection and try again. No changes were made."}),
+                                                                        UpdateContext({locMyTTab: "Open", locMyTReceipt: {
+                                                                          Number: saved.'Ticket Number',
+                                                                          Title: saved.Title,
+                                                                          Operation: "Reopen ticket",
+                                                                          OldStatus: Text(current.'Ticket Status'),
+                                                                          RequestedStatus: Text('Ticket Status (IT Tickets)'.New),
+                                                                          NewStatus: Text(saved.'Ticket Status')}}))),
+                                                                    UpdateContext({locMyTError: "This ticket is no longer Resolved (it's now " & Text(current.'Ticket Status') & "), so it can't be reopened. No changes were made."})));
+                                                                ClearCollect(colMyTickets, Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail), 'Created On', SortOrder.Descending));
+                                                                UpdateContext({locMyTBusy: false}))
+                                          - conMyTDivider:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =1
+                                                Fill: =nfColorBorder
+                                          - conMyTFieldsA:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =If(MyTicketsScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =If(MyTicketsScreen.Width >= 480, 16, 12)
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =If(MyTicketsScreen.Width >= 480, Max(conMyTFieldCategory.Height, conMyTFieldRequester.Height), conMyTFieldCategory.Height + 12 + conMyTFieldRequester.Height)
+                                              Children:
+                                                - conMyTFieldCategory:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutGap: =4
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =If(MyTicketsScreen.Width >= 480, 1, 0)
+                                                      AlignInContainer: =If(MyTicketsScreen.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                      Height: =18 + 4 + txtMyTCategory.Height
+                                                    Children:
+                                                      - txtMyTCategoryLabel:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: ="Category"
+                                                            AccessibleLabel: ="Category"
+                                                            Size: =12
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: =nfColorMuted
+                                                            Wrap: =false
+                                                            Height: =18
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                      - txtMyTCategory:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =Text(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Category)
+                                                            AccessibleLabel: ="Category " & Self.Text
+                                                            Size: =14
+                                                            Color: =nfColorText
+                                                            Wrap: =true
+                                                            AutoHeight: =true
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                - conMyTFieldRequester:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutGap: =4
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =If(MyTicketsScreen.Width >= 480, 1, 0)
+                                                      AlignInContainer: =If(MyTicketsScreen.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                      Height: =18 + 4 + txtMyTRequesterName.Height + 4 + txtMyTRequesterEmail.Height
+                                                    Children:
+                                                      - txtMyTRequesterLabel:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: ="Requester"
+                                                            AccessibleLabel: ="Requester"
+                                                            Size: =12
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: =nfColorMuted
+                                                            Wrap: =false
+                                                            Height: =18
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                      - txtMyTRequesterName:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Requester Name'
+                                                            AccessibleLabel: ="Requester " & Self.Text
+                                                            Size: =14
+                                                            Color: =nfColorText
+                                                            Wrap: =true
+                                                            AutoHeight: =true
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                      - txtMyTRequesterEmail:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Requester Email'
+                                                            AccessibleLabel: ="Requester email " & Self.Text
+                                                            Size: =12
+                                                            Color: =nfColorMuted
+                                                            Wrap: =true
+                                                            AutoHeight: =true
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                          - conMyTFieldsB:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =If(MyTicketsScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =If(MyTicketsScreen.Width >= 480, 16, 12)
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =If(MyTicketsScreen.Width >= 480, Max(conMyTFieldCreated.Height, conMyTFieldModified.Height), conMyTFieldCreated.Height + 12 + conMyTFieldModified.Height)
+                                              Children:
+                                                - conMyTFieldCreated:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutGap: =4
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =If(MyTicketsScreen.Width >= 480, 1, 0)
+                                                      AlignInContainer: =If(MyTicketsScreen.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                      Height: =18 + 4 + txtMyTCreated.Height
+                                                    Children:
+                                                      - txtMyTCreatedLabel:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: ="Created"
+                                                            AccessibleLabel: ="Created"
+                                                            Size: =12
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: =nfColorMuted
+                                                            Wrap: =false
+                                                            Height: =18
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                      - txtMyTCreated:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =Text(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Created On', "mmm d, yyyy h:mm AM/PM")
+                                                            AccessibleLabel: ="Created " & Self.Text
+                                                            Size: =14
+                                                            Color: =nfColorText
+                                                            Wrap: =true
+                                                            AutoHeight: =true
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                - conMyTFieldModified:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutGap: =4
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      FillPortions: =If(MyTicketsScreen.Width >= 480, 1, 0)
+                                                      AlignInContainer: =If(MyTicketsScreen.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                      Height: =18 + 4 + txtMyTModified.Height
+                                                    Children:
+                                                      - txtMyTModifiedLabel:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: ="Last updated"
+                                                            AccessibleLabel: ="Last updated"
+                                                            Size: =12
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Color: =nfColorMuted
+                                                            Wrap: =false
+                                                            Height: =18
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                      - txtMyTModified:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            Text: =Text(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).'Modified On', "mmm d, yyyy h:mm AM/PM")
+                                                            AccessibleLabel: ="Last updated " & Self.Text
+                                                            Size: =14
+                                                            Color: =nfColorText
+                                                            Wrap: =true
+                                                            AutoHeight: =true
+                                                            PaddingTop: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            FillPortions: =0
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                          - conMyTDescGroup:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutGap: =6
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                FillPortions: =0
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Height: =18 + 6 + txtMyTDescription.Height
+                                              Children:
+                                                - txtMyTDescriptionLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: ="Description"
+                                                      AccessibleLabel: ="Description"
+                                                      Size: =12
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =nfColorMuted
+                                                      Wrap: =false
+                                                      Height: =18
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                - txtMyTDescription:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: =Coalesce(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Description, "No description provided.")
+                                                      AccessibleLabel: ="Description " & Self.Text
+                                                      Size: =14
+                                                      Color: =nfColorText
+                                                      Wrap: =true
+                                                      AutoHeight: =true
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      FillPortions: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+            - conMyTGate:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutGap: =0
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =Max(320, MyTicketsScreen.Height - 172)
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Visible: =IsBlank(gblPortalUser)
+                Children:
+                  - conMyTGateCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =12
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        Width: =Min(440, MyTicketsScreen.Width - 32)
+                        Height: =260
+                        Fill: =nfColorSurface
+                        BorderColor: =nfColorBorder
+                        BorderThickness: =1
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        DropShadow: =DropShadow.Regular
+                        PaddingTop: =28
+                        PaddingBottom: =28
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                      Children:
+                        - conMyTGateIcon:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              Width: =48
+                              Height: =48
+                              Fill: =nfColorInfoBg
+                              RadiusTopLeft: =24
+                              RadiusTopRight: =24
+                              RadiusBottomLeft: =24
+                              RadiusBottomRight: =24
+                            Children:
+                              - icoMyTGate:
+                                  Control: ModernIcon
+                                  Properties:
+                                    Icon: ="Shield"
+                                    IconColor: =nfColorInfoFg
+                                    Width: =24
+                                    Height: =24
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Center
+                                    AccessibleLabel: ="Sign-in required"
+                        - txtMyTGateTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Sign in required"
+                              AccessibleLabel: ="Sign in required"
+                              Size: =20
+                              FontWeight: =FontWeight.Semibold
+                              Color: =nfColorText
+                              Align: =Align.Center
+                              Wrap: =false
+                              Height: =30
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - txtMyTGateMessage:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Verify your access on the sign-in page to use this page."
+                              AccessibleLabel: =Self.Text
+                              Size: =14
+                              Color: =nfColorMuted
+                              Align: =Align.Center
+                              Wrap: =true
+                              Height: =42
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - btnMyTGateSignIn:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Go to sign-in"
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =nfColorSky
+                              Color: =RGBA(255, 255, 255, 1)
+                              FontWeight: =FontWeight.Semibold
+                              AccessibleLabel: ="Go to the sign-in page"
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+            - conMyTFooter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =16
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =56
+                  Fill: =nfColorNavy
+                  PaddingLeft: =If(MyTicketsScreen.Width >= 960, 40, 16)
+                  PaddingRight: =If(MyTicketsScreen.Width >= 960, 40, 16)
+                Children:
+                  - txtMyTCopyright:
+                      Control: ModernText
+                      Properties:
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        AccessibleLabel: =Self.Text
+                        Size: =12
+                        Color: =nfColorFooterText
+                        Wrap: =false
+                        Height: =20
+                        LayoutMinWidth: =0
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Center
+                  - txtMyTFooterContact:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          =If(IsBlank(nfPrimaryContact), "",
+                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
+                        AccessibleLabel: =Self.Text
+                        Size: =12
+                        Color: =nfColorFooterText
+                        Align: =Align.Right
+                        Wrap: =false
+                        Width: =380
+                        Height: =20
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        Visible: =MyTicketsScreen.Width >= 760 && !IsBlank(nfPrimaryContact)
