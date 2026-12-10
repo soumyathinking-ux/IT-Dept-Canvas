@@ -14,44 +14,38 @@ Screens:
           Control: GroupContainer
           Variant: AutoLayout
           Properties:
-            Width: =Parent.Width
-            Height: =Parent.Height
-            LayoutMinWidth: =0
-            LayoutMinHeight: =0
-            LayoutDirection: =LayoutDirection.Vertical
-            LayoutAlignItems: =LayoutAlignItems.Stretch
-            LayoutOverflowY: =LayoutOverflow.Scroll
-            LayoutGap: =0
             Fill: =nfColorPage
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
           Children:
             - conKbHeader:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Vertical
-                  LayoutAlignItems: =LayoutAlignItems.Stretch
-                  LayoutGap: =0
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
-                  FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  Height: =116
                   Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =116
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
                 Children:
                   - conKbTopBar:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                        LayoutAlignItems: =LayoutAlignItems.Center
-                        LayoutGap: =12
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Stretch
-                        Height: =64
                         Fill: =nfColorNavy
+                        FillPortions: =0
+                        Height: =64
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
                         PaddingLeft: =If(KnowledgeBaseScreen.Width >= 960, 40, 16)
                         PaddingRight: =If(KnowledgeBaseScreen.Width >= 960, 40, 16)
                       Children:
@@ -59,126 +53,116 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =12
-                              LayoutMinWidth: =0
                               LayoutMinHeight: =0
-                              FillPortions: =1
-                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
                             Children:
                               - conKbLogoTile:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Horizontal
-                                    LayoutAlignItems: =LayoutAlignItems.Center
-                                    LayoutJustifyContent: =LayoutJustifyContent.Center
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
-                                    Width: =40
-                                    Height: =40
                                     Fill: =nfColorSky
-                                    RadiusTopLeft: =10
-                                    RadiusTopRight: =10
+                                    FillPortions: =0
+                                    Height: =40
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
                                     RadiusBottomLeft: =10
                                     RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    Width: =40
                                   Children:
                                     - icoKbLogo:
                                         Control: ModernIcon
                                         Properties:
+                                          AccessibleLabel: ="IT Service Desk logo"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =24
                                           Icon: ="Shield"
                                           IconColor: =RGBA(255, 255, 255, 1)
                                           Width: =24
-                                          Height: =24
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Center
-                                          AccessibleLabel: ="IT Service Desk logo"
                               - txtKbBrand:
                                   Control: ModernText
                                   Properties:
-                                    Text: ="IT Service Desk"
-                                    Size: =19
-                                    FontWeight: =FontWeight.Bold
+                                    AccessibleLabel: ="IT Service Desk"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Color: =RGBA(255, 255, 255, 1)
-                                    Wrap: =false
-                                    Width: =180
+                                    FontWeight: =FontWeight.Bold
                                     Height: =30
-                                    PaddingTop: =0
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: ="IT Service Desk"
+                                    PaddingTop: =0
+                                    Size: =19
+                                    Text: ="IT Service Desk"
                                     Visible: =KnowledgeBaseScreen.Width >= 480
+                                    Width: =180
+                                    Wrap: =false
                         - conKbUserArea:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutJustifyContent: =LayoutJustifyContent.End
-                              LayoutAlignItems: =LayoutAlignItems.Center
-                              LayoutGap: =12
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                              FillPortions: =0
                               AlignInContainer: =AlignInContainer.Center
-                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(KnowledgeBaseScreen.Width >= 760, 220 + 12, 0) + If(KnowledgeBaseScreen.Width >= 480, 120, 44))
+                              FillPortions: =0
                               Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(KnowledgeBaseScreen.Width >= 760, 220 + 12, 0) + If(KnowledgeBaseScreen.Width >= 480, 120, 44))
                             Children:
-                              - imgKbAvatar:
-                                  Control: Image
+                              - avtKbUser:
+                                  Control: ModernAvatar
                                   Properties:
-                                    TabIndex: =0
-                                    Image: =User().Image
-                                    ImagePosition: =ImagePosition.Fill
                                     AccessibleLabel: ="Profile photo of " & User().FullName
-                                    Width: =36
-                                    Height: =36
-                                    RadiusTopLeft: =18
-                                    RadiusTopRight: =18
-                                    RadiusBottomLeft: =18
-                                    RadiusBottomRight: =18
-                                    FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    Badge: =PresenceBadge.None
+                                    FillPortions: =0
+                                    Height: =36
+                                    Image: =User().Image
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =36
+                                    Name: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Shape: =AvatarShape.Circular
                                     Visible: =!IsBlank(gblPortalUser)
+                                    Width: =36
                               - txtKbUserName:
                                   Control: ModernText
                                   Properties:
-                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
-                                    Size: =14
-                                    FontWeight: =FontWeight.Semibold
-                                    Color: =RGBA(255, 255, 255, 1)
+                                    AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
                                     Align: =Align.Right
-                                    Wrap: =false
-                                    Width: =220
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
                                     Height: =22
-                                    PaddingTop: =0
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
                                     Visible: =!IsBlank(gblPortalUser) && KnowledgeBaseScreen.Width >= 760
+                                    Width: =220
+                                    Wrap: =false
                               - btnKbSignOut:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(KnowledgeBaseScreen.Width >= 480, "Sign out", "")
-                                    Icon: ="SignOut"
+                                    AccessibleLabel: ="Sign out of the IT portal"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Outline
                                     BasePaletteColor: =nfColorSkyLight
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Sign out of the IT portal"
-                                    Width: =If(KnowledgeBaseScreen.Width >= 480, 120, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: ="SignOut"
                                     OnSelect: |-
                                       =Set(gblPortalUser, Blank());
                                       Set(gblDenyReason, Blank());
@@ -187,34 +171,34 @@ Screens:
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
                                       Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: =If(KnowledgeBaseScreen.Width >= 480, "Sign out", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(KnowledgeBaseScreen.Width >= 480, 120, 44)
                               - btnKbSignIn:
                                   Control: ModernButton
                                   Properties:
-                                    Text: ="Sign in"
-                                    Appearance: =ButtonAppearance.Primary
+                                    AccessibleLabel: ="Go to the sign-in page"
+                                    AlignInContainer: =AlignInContainer.Center
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Go to the sign-in page"
-                                    Width: =112
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =IsBlank(gblPortalUser)
                                     OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: ="Sign in"
+                                    Visible: =IsBlank(gblPortalUser)
+                                    Width: =112
                   - conKbNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutAlignItems: =LayoutAlignItems.Center
-                        LayoutGap: =4
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Stretch
-                        Height: =52
                         Fill: =nfColorNavy2
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
                         PaddingLeft: =If(KnowledgeBaseScreen.Width >= 960, 40, 16)
                         PaddingRight: =If(KnowledgeBaseScreen.Width >= 960, 40, 16)
                       Children:
@@ -222,337 +206,328 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =4
-                              LayoutMinWidth: =0
                               LayoutMinHeight: =0
-                              FillPortions: =1
-                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
                             Children:
                               - btnKbNavHome:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "Home", "")
-                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "Home")
-                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="Home"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="Home"
-                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 88, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "Home")
+                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "Home", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 88, 44)
                               - btnKbNavMyTickets:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "My Tickets", "")
-                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "TicketDiagonal")
-                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="My Tickets"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="My Tickets"
-                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 112, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "TicketDiagonal")
+                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "My Tickets", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 112, 44)
                               - btnKbNavKb:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "Knowledge Base", "")
-                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "BookOpen")
-                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
-                                    Appearance: =ButtonAppearance.Primary
+                                    AccessibleLabel: ="Knowledge Base (current page)"
+                                    AlignInContainer: =AlignInContainer.Center
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Knowledge Base (current page)"
-                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 136, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "BookOpen")
+                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "Knowledge Base", "")
+                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 136, 44)
                               - btnKbNavStatus:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "Service Status", "")
-                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "Pulse")
-                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="Service Status"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="Service Status"
-                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 132, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "Pulse")
+                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "Service Status", "")
+                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 132, 44)
                               - btnKbNavDevices:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "My Devices", "")
-                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "Laptop")
-                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="My Devices"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="My Devices"
-                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 116, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(KnowledgeBaseScreen.Width >= 960, "", "Laptop")
+                                    Layout: =If(KnowledgeBaseScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
+                                    Text: =If(KnowledgeBaseScreen.Width >= 960, "My Devices", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(KnowledgeBaseScreen.Width >= 960, 116, 44)
                         - btnKbNavNewTicket:
                             Control: ModernButton
                             Properties:
-                              Text: =If(KnowledgeBaseScreen.Width >= 960, "New ticket", "")
-                              Icon: ="Add"
+                              AccessibleLabel: ="New ticket"
+                              AlignInContainer: =AlignInContainer.Center
                               Appearance: =ButtonAppearance.Outline
                               BasePaletteColor: =nfColorSkyLight
                               Color: =RGBA(255, 255, 255, 1)
                               FontWeight: =FontWeight.Semibold
-                              AccessibleLabel: ="New ticket"
-                              Width: =If(KnowledgeBaseScreen.Width >= 960, 132, 44)
                               Height: =44
-                              FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Center
-                              Visible: =!IsBlank(gblPortalUser)
+                              Icon: ="Add"
                               OnSelect: |-
                                 =Set(gblTicketPrefill, Blank());
                                 Navigate(NewTicketScreen, ScreenTransition.None)
+                              Text: =If(KnowledgeBaseScreen.Width >= 960, "New ticket", "")
+                              Visible: =!IsBlank(gblPortalUser)
+                              Width: =If(KnowledgeBaseScreen.Width >= 960, 132, 44)
             - conKbBody:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Vertical
-                  LayoutAlignItems: =LayoutAlignItems.Center
-                  LayoutGap: =0
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
                   FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  PaddingTop: =24
-                  PaddingBottom: =32
                   Height: =Max(conKbContent.Height + 56, KnowledgeBaseScreen.Height - 172)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =32
+                  PaddingTop: =24
                 Children:
                   - conKbContent:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Vertical
-                        LayoutAlignItems: =LayoutAlignItems.Stretch
-                        LayoutGap: =24
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
                         AlignInContainer: =AlignInContainer.Center
-                        Width: =Min(1200, KnowledgeBaseScreen.Width - 2 * If(KnowledgeBaseScreen.Width >= 960, 40, 16))
+                        FillPortions: =0
                         Height: |-
-                          =If(KnowledgeBaseScreen.Width >= 960 || !locKbReading, conKbHero.Height + 24 + conKbFilters.Height + 24, 0) +
+                          =If(KnowledgeBaseScreen.Width >= 960 || !locKbReading, conKbHeroBand.Height + 24 + conKbFilters.Height + 24, 0) +
                             conKbMain.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =24
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Width: =Min(1200, KnowledgeBaseScreen.Width - 2 * If(KnowledgeBaseScreen.Width >= 960, 40, 16))
                       Children:
-                        - conKbHero:
+                        - conKbHeroBand:
                             Control: GroupContainer
-                            Variant: AutoLayout
+                            Variant: ManualLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =24
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
                               FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
                               Height: =If(KnowledgeBaseScreen.Width >= 760, 272, 288)
-                              Fill: =nfColorNavy2
-                              RadiusTopLeft: =14
-                              RadiusTopRight: =14
-                              RadiusBottomLeft: =14
-                              RadiusBottomRight: =14
-                              DropShadow: =DropShadow.Regular
-                              PaddingTop: =If(KnowledgeBaseScreen.Width >= 760, 32, 20)
-                              PaddingBottom: =If(KnowledgeBaseScreen.Width >= 760, 32, 20)
-                              PaddingLeft: =If(KnowledgeBaseScreen.Width >= 760, 32, 20)
-                              PaddingRight: =If(KnowledgeBaseScreen.Width >= 760, 32, 20)
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
                               Visible: =KnowledgeBaseScreen.Width >= 960 || !locKbReading
                             Children:
-                              - conKbHeroText:
+                              - htmKbHero:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    Height: =Parent.Height
+                                    HtmlText: |-
+                                      ="<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
+                                        "box-sizing:border-box;margin:0;padding:0;width:100%;height:" & Self.Height & "px;min-height:" & Self.Height & "px;""></div>"
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =0
+                              - conKbHero:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Vertical
+                                    DropShadow: =DropShadow.None
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    Height: =Parent.Height
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutJustifyContent: =LayoutJustifyContent.Center
-                                    LayoutGap: =8
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =1
-                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =24
+                                    PaddingBottom: =If(KnowledgeBaseScreen.Width >= 760, 32, 20)
+                                    PaddingLeft: =If(KnowledgeBaseScreen.Width >= 760, 32, 20)
+                                    PaddingRight: =If(KnowledgeBaseScreen.Width >= 760, 32, 20)
+                                    PaddingTop: =If(KnowledgeBaseScreen.Width >= 760, 32, 20)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =0
                                   Children:
-                                    - txtKbHeroEyebrow:
-                                        Control: ModernText
-                                        Properties:
-                                          Text: ="SELF-SERVICE HELP"
-                                          Size: =12
-                                          FontWeight: =FontWeight.Semibold
-                                          Color: =nfColorSkyLight
-                                          Wrap: =false
-                                          Height: =18
-                                          PaddingTop: =0
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: ="Self-service help"
-                                    - txtKbHeroTitle:
-                                        Control: ModernText
-                                        Properties:
-                                          Text: ="Knowledge base"
-                                          Size: =If(KnowledgeBaseScreen.Width >= 760, 28, 24)
-                                          FontWeight: =FontWeight.Bold
-                                          Color: =RGBA(255, 255, 255, 1)
-                                          Wrap: =false
-                                          Height: =If(KnowledgeBaseScreen.Width >= 760, 42, 36)
-                                          PaddingTop: =0
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: ="Knowledge base"
-                                    - txtKbHeroSubtitle:
-                                        Control: ModernText
-                                        Properties:
-                                          Text: ="Step-by-step fixes for common IT issues. Search or browse by category to get unblocked fast."
-                                          Size: =15
-                                          Color: =nfColorNavText
-                                          Wrap: =true
-                                          Height: =If(KnowledgeBaseScreen.Width >= 760, 46, 92)
-                                          PaddingTop: =0
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: ="Step-by-step fixes for common IT issues. Search or browse by category to get unblocked fast."
-                                    - conKbSearchGroup:
+                                    - conKbHeroText:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutGap: =6
-                                          LayoutMinWidth: =0
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =8
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
                                           LayoutMinHeight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
-                                          Width: =Min(560, Parent.Width)
-                                          Height: =78
-                                          PaddingTop: =8
+                                          LayoutMinWidth: =0
                                         Children:
-                                          - txtKbSearchLabel:
+                                          - txtKbHeroEyebrow:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="Search articles"
-                                                Size: =13
+                                                AccessibleLabel: ="Self-service help"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorSkyLight
                                                 FontWeight: =FontWeight.Semibold
-                                                Color: =RGBA(255, 255, 255, 1)
-                                                Wrap: =false
-                                                Height: =20
-                                                PaddingTop: =0
+                                                Height: =18
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="Search articles"
-                                          - inpKbSearch:
-                                              Control: ModernTextInput
+                                                PaddingTop: =0
+                                                Size: =12
+                                                Text: ="SELF-SERVICE HELP"
+                                                Wrap: =false
+                                          - txtKbHeroTitle:
+                                              Control: ModernText
                                               Properties:
-                                                Type: =TextInputType.Search
-                                                Default: =""
-                                                Placeholder: ="Search titles and summaries"
-                                                TriggerOutput: =TriggerOutput.Delayed
-                                                AccessibleLabel: ="Search articles by title or summary"
-                                                Width: =Parent.Width
-                                                Height: =44
-                                                FillPortions: =0
+                                                AccessibleLabel: ="Knowledge base"
                                                 AlignInContainer: =AlignInContainer.Stretch
-                              - conKbHeroArt:
-                                  Control: GroupContainer
-                                  Variant: AutoLayout
-                                  Properties:
-                                    LayoutDirection: =LayoutDirection.Horizontal
-                                    LayoutAlignItems: =LayoutAlignItems.Center
-                                    LayoutJustifyContent: =LayoutJustifyContent.Center
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Width: =112
-                                    Height: =112
-                                    Fill: =nfColorSky
-                                    RadiusTopLeft: =24
-                                    RadiusTopRight: =24
-                                    RadiusBottomLeft: =24
-                                    RadiusBottomRight: =24
-                                    Visible: =KnowledgeBaseScreen.Width >= 760
-                                  Children:
-                                    - icoKbHeroArt:
-                                        Control: ModernIcon
+                                                Color: =RGBA(255, 255, 255, 1)
+                                                FontWeight: =FontWeight.Bold
+                                                Height: =If(KnowledgeBaseScreen.Width >= 760, 42, 36)
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =If(KnowledgeBaseScreen.Width >= 760, 28, 24)
+                                                Text: ="Knowledge base"
+                                                Wrap: =false
+                                          - txtKbHeroSubtitle:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Step-by-step fixes for common IT issues. Search or browse by category to get unblocked fast."
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorNavText
+                                                Height: =If(KnowledgeBaseScreen.Width >= 760, 46, 92)
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Text: ="Step-by-step fixes for common IT issues. Search or browse by category to get unblocked fast."
+                                          - conKbSearchGroup:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Start
+                                                FillPortions: =0
+                                                Height: =78
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =6
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingTop: =8
+                                                Width: =Min(560, Parent.Width)
+                                              Children:
+                                                - txtKbSearchLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: ="Search articles"
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =RGBA(255, 255, 255, 1)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =20
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =13
+                                                      Text: ="Search articles"
+                                                      Wrap: =false
+                                                - inpKbSearch:
+                                                    Control: ModernTextInput
+                                                    Properties:
+                                                      AccessibleLabel: ="Search articles by title or summary"
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Height: =44
+                                                      Placeholder: ="Search titles and summaries"
+                                                      TriggerOutput: =TriggerOutput.Delayed
+                                                      Type: =TextInputType.Search
+                                                      Width: =Parent.Width
+                                    - conKbHeroArt:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
                                         Properties:
-                                          Icon: ="BookOpen"
-                                          IconColor: =RGBA(255, 255, 255, 1)
-                                          Width: =56
-                                          Height: =56
-                                          FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Center
-                                          AccessibleLabel: ="Knowledge Base"
+                                          Fill: =nfColorSky
+                                          FillPortions: =0
+                                          Height: =112
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          RadiusBottomLeft: =24
+                                          RadiusBottomRight: =24
+                                          RadiusTopLeft: =24
+                                          RadiusTopRight: =24
+                                          Visible: =KnowledgeBaseScreen.Width >= 760
+                                          Width: =112
+                                        Children:
+                                          - icoKbHeroArt:
+                                              Control: ModernIcon
+                                              Properties:
+                                                AccessibleLabel: ="Knowledge Base"
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Height: =56
+                                                Icon: ="BookOpen"
+                                                IconColor: =RGBA(255, 255, 255, 1)
+                                                Width: =56
                         - conKbFilters:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Vertical
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =12
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
                               FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
                               Height: =20 + 12 + conKbChips.Height + 12 + conKbResultsBar.Height
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =12
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
                               Visible: =KnowledgeBaseScreen.Width >= 960 || !locKbReading
                             Children:
                               - txtKbChipsLabel:
                                   Control: ModernText
                                   Properties:
-                                    Text: ="Browse by category"
-                                    Size: =13
-                                    FontWeight: =FontWeight.Semibold
+                                    AccessibleLabel: ="Browse by category"
+                                    AlignInContainer: =AlignInContainer.Stretch
                                     Color: =nfColorMuted
-                                    Wrap: =false
+                                    FontWeight: =FontWeight.Semibold
                                     Height: =20
-                                    PaddingTop: =0
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    AccessibleLabel: ="Browse by category"
+                                    PaddingTop: =0
+                                    Size: =13
+                                    Text: ="Browse by category"
+                                    Wrap: =false
                               - conKbChips:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Horizontal
-                                    LayoutWrap: =true
-                                    LayoutAlignItems: =LayoutAlignItems.Start
-                                    LayoutGap: =8
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
                                     FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
                                     Height: |-
                                       =With({w: Min(1200, KnowledgeBaseScreen.Width - 2 * If(KnowledgeBaseScreen.Width >= 960, 40, 16))},
                                         With({s1: {r: 1, x: 72}},
@@ -565,169 +540,174 @@ Screens:
                                         With({s8: If(s7.x + 8 + 100 <= w, {r: s7.r, x: s7.x + 8 + 100}, {r: s7.r + 1, x: 100})},
                                         With({s9: If(s8.x + 8 + 84 <= w, {r: s8.r, x: s8.x + 8 + 84}, {r: s8.r + 1, x: 84})},
                                           s9.r * 44 + (s9.r - 1) * 8))))))))))
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    LayoutWrap: =true
                                   Children:
                                     - btnKbChipAll:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="All"
+                                          AccessibleLabel: =If(IsBlank(locKbCategory), "All categories, selected", "Show all categories")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(IsBlank(locKbCategory), ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(IsBlank(locKbCategory), RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(IsBlank(locKbCategory), "All categories, selected", "Show all categories")
-                                          Width: =72
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: Blank()})
+                                          Size: =14
+                                          Text: ="All"
+                                          Width: =72
                                     - btnKbChipHardware:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Hardware"
+                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Hardware, "Hardware category, selected", "Show Hardware articles")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(locKbCategory = 'IT Category'.Hardware, ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locKbCategory = 'IT Category'.Hardware, RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Hardware, "Hardware category, selected", "Show Hardware articles")
-                                          Width: =100
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: 'IT Category'.Hardware})
+                                          Size: =14
+                                          Text: ="Hardware"
+                                          Width: =100
                                     - btnKbChipSoftware:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Software"
+                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Software, "Software category, selected", "Show Software articles")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(locKbCategory = 'IT Category'.Software, ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locKbCategory = 'IT Category'.Software, RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Software, "Software category, selected", "Show Software articles")
-                                          Width: =100
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: 'IT Category'.Software})
+                                          Size: =14
+                                          Text: ="Software"
+                                          Width: =100
                                     - btnKbChipNetwork:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Network & Wi-Fi"
+                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.'Network & Wi-Fi', "Network and Wi-Fi category, selected", "Show Network and Wi-Fi articles")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(locKbCategory = 'IT Category'.'Network & Wi-Fi', ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locKbCategory = 'IT Category'.'Network & Wi-Fi', RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.'Network & Wi-Fi', "Network and Wi-Fi category, selected", "Show Network and Wi-Fi articles")
-                                          Width: =150
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: 'IT Category'.'Network & Wi-Fi'})
+                                          Size: =14
+                                          Text: ="Network & Wi-Fi"
+                                          Width: =150
                                     - btnKbChipAccounts:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Accounts & Access"
+                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.'Accounts & Access', "Accounts and Access category, selected", "Show Accounts and Access articles")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(locKbCategory = 'IT Category'.'Accounts & Access', ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locKbCategory = 'IT Category'.'Accounts & Access', RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.'Accounts & Access', "Accounts and Access category, selected", "Show Accounts and Access articles")
-                                          Width: =168
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: 'IT Category'.'Accounts & Access'})
+                                          Size: =14
+                                          Text: ="Accounts & Access"
+                                          Width: =168
                                     - btnKbChipEmail:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Email & Calendar"
+                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.'Email & Calendar', "Email and Calendar category, selected", "Show Email and Calendar articles")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(locKbCategory = 'IT Category'.'Email & Calendar', ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locKbCategory = 'IT Category'.'Email & Calendar', RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.'Email & Calendar', "Email and Calendar category, selected", "Show Email and Calendar articles")
-                                          Width: =160
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: 'IT Category'.'Email & Calendar'})
+                                          Size: =14
+                                          Text: ="Email & Calendar"
+                                          Width: =160
                                     - btnKbChipPrinting:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Printing"
+                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Printing, "Printing category, selected", "Show Printing articles")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(locKbCategory = 'IT Category'.Printing, ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locKbCategory = 'IT Category'.Printing, RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Printing, "Printing category, selected", "Show Printing articles")
-                                          Width: =96
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: 'IT Category'.Printing})
+                                          Size: =14
+                                          Text: ="Printing"
                                     - btnKbChipSecurity:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Security"
+                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Security, "Security category, selected", "Show Security articles")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(locKbCategory = 'IT Category'.Security, ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locKbCategory = 'IT Category'.Security, RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Security, "Security category, selected", "Show Security articles")
-                                          Width: =100
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: 'IT Category'.Security})
+                                          Size: =14
+                                          Text: ="Security"
+                                          Width: =100
                                     - btnKbChipOther:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Other"
+                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Other, "Other category, selected", "Show Other articles")
+                                          AlignInContainer: =AlignInContainer.Start
                                           Appearance: =If(locKbCategory = 'IT Category'.Other, ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locKbCategory = 'IT Category'.Other, RGBA(255, 255, 255, 1), nfColorSky)
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =14
-                                          AccessibleLabel: =If(locKbCategory = 'IT Category'.Other, "Other category, selected", "Show Other articles")
-                                          Width: =84
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: 'IT Category'.Other})
+                                          Size: =14
+                                          Text: ="Other"
+                                          Width: =84
                               - conKbResultsBar:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =If(KnowledgeBaseScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
-                                    LayoutAlignItems: =If(KnowledgeBaseScreen.Width >= 760, LayoutAlignItems.Center, LayoutAlignItems.Stretch)
-                                    LayoutGap: =If(KnowledgeBaseScreen.Width >= 760, 12, 8)
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
                                     FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
                                     Height: |-
                                       =If(KnowledgeBaseScreen.Width >= 760, 44,
                                         44 + If(!IsBlank(locKbCategory) || !IsBlank(Trim(inpKbSearch.Text)), 8 + 44, 0))
+                                    LayoutAlignItems: =If(KnowledgeBaseScreen.Width >= 760, LayoutAlignItems.Center, LayoutAlignItems.Stretch)
+                                    LayoutDirection: =If(KnowledgeBaseScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                    LayoutGap: =If(KnowledgeBaseScreen.Width >= 760, 12, 8)
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
                                   Children:
                                     - txtKbResultsCaption:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          FillPortions: =If(KnowledgeBaseScreen.Width >= 760, 1, 0)
+                                          Height: =44
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
                                           Text: |-
                                             =With({q: Trim(inpKbSearch.Text)},
                                               With({n: CountRows(Filter(
@@ -736,111 +716,90 @@ Screens:
                                                 "Showing " & n & If(n = 1, " article", " articles") &
                                                 If(IsBlank(locKbCategory), " · All categories", " · " & Text(locKbCategory)) &
                                                 If(IsBlank(q), "", " · “" & Left(q, 20) & If(Len(q) > 20, "…", "") & "”")))
-                                          Size: =14
-                                          Color: =nfColorMuted
-                                          Wrap: =true
-                                          VerticalAlign: =VerticalAlign.Middle
-                                          Height: =44
-                                          LayoutMinWidth: =0
-                                          PaddingTop: =0
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          FillPortions: =If(KnowledgeBaseScreen.Width >= 760, 1, 0)
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: =Self.Text
                                     - btnKbClearFilters:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Clear filters"
+                                          AccessibleLabel: ="Clear the search and category filters"
+                                          AlignInContainer: =If(KnowledgeBaseScreen.Width >= 760, AlignInContainer.Center, AlignInContainer.Start)
                                           Appearance: =ButtonAppearance.Subtle
                                           Color: =nfColorSky
                                           FontWeight: =FontWeight.Semibold
-                                          AccessibleLabel: ="Clear the search and category filters"
-                                          Width: =128
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =If(KnowledgeBaseScreen.Width >= 760, AlignInContainer.Center, AlignInContainer.Start)
-                                          Visible: =!IsBlank(locKbCategory) || !IsBlank(Trim(inpKbSearch.Text))
                                           OnSelect: |-
                                             =UpdateContext({locKbCategory: Blank()});
                                             Reset(inpKbSearch)
+                                          Text: ="Clear filters"
+                                          Visible: =!IsBlank(locKbCategory) || !IsBlank(Trim(inpKbSearch.Text))
+                                          Width: =128
                         - conKbMain:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =If(KnowledgeBaseScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =If(KnowledgeBaseScreen.Width >= 960, 24, 16)
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
                               FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
                               Height: |-
                                 =If(KnowledgeBaseScreen.Width >= 960, Max(560, KnowledgeBaseScreen.Height - 228),
                                   locKbReading, 44 + 16 + Max(440, KnowledgeBaseScreen.Height - 288),
                                   Max(436, KnowledgeBaseScreen.Height - 228))
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(KnowledgeBaseScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutGap: =If(KnowledgeBaseScreen.Width >= 960, 24, 16)
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
                             Children:
                               - btnKbBack:
                                   Control: ModernButton
                                   Properties:
-                                    Text: ="Back to articles"
-                                    Icon: ="ArrowLeft"
-                                    Layout: =ButtonLayout.IconBefore
+                                    AccessibleLabel: ="Back to the article list"
+                                    AlignInContainer: =AlignInContainer.Start
                                     Appearance: =ButtonAppearance.Subtle
                                     Color: =nfColorSky
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Back to the article list"
-                                    Width: =184
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Start
-                                    Visible: =KnowledgeBaseScreen.Width < 960 && locKbReading
+                                    Icon: ="ArrowLeft"
                                     OnSelect: |-
                                       =UpdateContext({locKbReading: false})
+                                    Text: ="Back to articles"
+                                    Visible: =KnowledgeBaseScreen.Width < 960 && locKbReading
+                                    Width: =184
                               - conKbListCard:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutGap: =0
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =If(KnowledgeBaseScreen.Width >= 960, 2, 0)
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    Height: =If(KnowledgeBaseScreen.Width >= 960, Max(560, KnowledgeBaseScreen.Height - 228), Max(436, KnowledgeBaseScreen.Height - 228))
-                                    Fill: =nfColorSurface
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
-                                    RadiusTopLeft: =12
-                                    RadiusTopRight: =12
-                                    RadiusBottomLeft: =12
-                                    RadiusBottomRight: =12
                                     DropShadow: =DropShadow.Semilight
-                                    PaddingTop: =6
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(KnowledgeBaseScreen.Width >= 960, 2, 0)
+                                    Height: =If(KnowledgeBaseScreen.Width >= 960, Max(560, KnowledgeBaseScreen.Height - 228), Max(436, KnowledgeBaseScreen.Height - 228))
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
                                     PaddingBottom: =6
                                     PaddingLeft: =6
                                     PaddingRight: =6
+                                    PaddingTop: =6
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
                                     Visible: =KnowledgeBaseScreen.Width >= 960 || !locKbReading
                                   Children:
                                     - galKbArticles:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
-                                          TabIndex: =0
+                                          AccessibleLabel: ="Knowledge base articles, sorted by title"
+                                          FillPortions: =0
+                                          Height: =If(KnowledgeBaseScreen.Width >= 960, Max(560, KnowledgeBaseScreen.Height - 228), Max(436, KnowledgeBaseScreen.Height - 228)) - 12
                                           Items: |-
                                             =With({q: Trim(inpKbSearch.Text)},
                                               Filter(
                                                 Sort(Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes && (IsBlank(locKbCategory) || Category = locKbCategory)), Title, SortOrder.Ascending),
                                                 IsBlank(q) || q in Title || q in Summary))
-                                          TemplateSize: =208
+                                          TabIndex: =0
                                           TemplatePadding: =0
-                                          Height: =If(KnowledgeBaseScreen.Width >= 960, Max(560, KnowledgeBaseScreen.Height - 228), Max(436, KnowledgeBaseScreen.Height - 228)) - 12
-                                          ShowScrollbar: =true
-                                          AccessibleLabel: ="Knowledge base articles, sorted by title"
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
+                                          TemplateSize: =208
                                           Visible: |-
                                             =With({q: Trim(inpKbSearch.Text)},
                                               CountRows(Filter(
@@ -851,178 +810,165 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                Width: =galKbArticles.TemplateWidth
-                                                Height: =Parent.TemplateHeight
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                LayoutDirection: =LayoutDirection.Vertical
-                                                LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                LayoutGap: =0
                                                 Fill: =If(ThisItem.'Knowledge Article' = locKbArticle.'Knowledge Article', nfColorInfoBg, nfColorSurface)
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                Width: =galKbArticles.TemplateWidth
                                               Children:
                                                 - conKbArticleRowBody:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =12
-                                                      LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
-                                                      FillPortions: =1
-                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      LayoutMinWidth: =0
                                                       PaddingRight: =16
                                                     Children:
                                                       - conKbArticleAccent:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
-                                                            LayoutMinWidth: =0
-                                                            LayoutMinHeight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Stretch
-                                                            Width: =4
                                                             Fill: =If(ThisItem.'Knowledge Article' = locKbArticle.'Knowledge Article', nfColorSky, nfColorSurface)
+                                                            FillPortions: =0
+                                                            LayoutDirection: =LayoutDirection.Horizontal
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            Width: =4
                                                       - conKbArticleInfo:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
-                                                            LayoutDirection: =LayoutDirection.Vertical
                                                             LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                            LayoutDirection: =LayoutDirection.Vertical
                                                             LayoutGap: =6
-                                                            LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
-                                                            FillPortions: =1
-                                                            AlignInContainer: =AlignInContainer.Stretch
-                                                            PaddingTop: =16
+                                                            LayoutMinWidth: =0
                                                             PaddingBottom: =12
+                                                            PaddingTop: =16
                                                           Children:
-                                                            - txtKbArticleCategory:
-                                                                Control: ModernText
+                                                            - bdgKbArticleCategory:
+                                                                Control: ModernBadge
                                                                 Properties:
-                                                                  Text: =If(IsBlank(ThisItem.Category), "Uncategorized", Text(ThisItem.Category))
-                                                                  Size: =12
-                                                                  FontWeight: =FontWeight.Semibold
-                                                                  Color: =nfColorInfoFg
-                                                                  Fill: =nfColorInfoBg
+                                                                  AccessibleLabel: ="Category " & If(IsBlank(ThisItem.Category), "Uncategorized", Text(ThisItem.Category))
                                                                   Align: =Align.Center
-                                                                  VerticalAlign: =VerticalAlign.Middle
-                                                                  Wrap: =false
-                                                                  Width: =Len(If(IsBlank(ThisItem.Category), "Uncategorized", Text(ThisItem.Category))) * 7 + 28
+                                                                  AlignInContainer: =AlignInContainer.Start
+                                                                  Appearance: =BadgeAppearance.Filled
+                                                                  Color: =nfColorInfoFg
+                                                                  Content: =If(IsBlank(ThisItem.Category), "Uncategorized", Text(ThisItem.Category))
+                                                                  Fill: =nfColorInfoBg
+                                                                  FillPortions: =0
+                                                                  FontWeight: =FontWeight.Semibold
                                                                   Height: =24
-                                                                  PaddingTop: =0
+                                                                  LayoutMinHeight: =0
+                                                                  LayoutMinWidth: =0
                                                                   PaddingBottom: =0
                                                                   PaddingLeft: =10
                                                                   PaddingRight: =10
-                                                                  RadiusTopLeft: =12
-                                                                  RadiusTopRight: =12
+                                                                  PaddingTop: =0
                                                                   RadiusBottomLeft: =12
                                                                   RadiusBottomRight: =12
-                                                                  FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Start
-                                                                  AccessibleLabel: ="Category " & If(IsBlank(ThisItem.Category), "Uncategorized", Text(ThisItem.Category))
+                                                                  RadiusTopLeft: =12
+                                                                  RadiusTopRight: =12
+                                                                  Size: =12
+                                                                  Width: =Len(If(IsBlank(ThisItem.Category), "Uncategorized", Text(ThisItem.Category))) * 7 + 28
                                                             - txtKbArticleTitle:
                                                                 Control: ModernText
                                                                 Properties:
-                                                                  Text: =ThisItem.Title
-                                                                  Size: =16
-                                                                  FontWeight: =FontWeight.Semibold
+                                                                  AccessibleLabel: =ThisItem.Title
+                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Color: =nfColorText
-                                                                  Wrap: =true
+                                                                  FontWeight: =FontWeight.Semibold
                                                                   Height: =48
-                                                                  PaddingTop: =0
                                                                   PaddingBottom: =0
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
-                                                                  FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
-                                                                  AccessibleLabel: =ThisItem.Title
+                                                                  PaddingTop: =0
+                                                                  Size: =16
+                                                                  Text: =ThisItem.Title
                                                             - txtKbArticleSummary:
                                                                 Control: ModernText
                                                                 Properties:
-                                                                  Text: =ThisItem.Summary
-                                                                  Size: =14
+                                                                  AccessibleLabel: =ThisItem.Summary
+                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Color: =nfColorMuted
-                                                                  Wrap: =true
                                                                   Height: =42
-                                                                  PaddingTop: =0
                                                                   PaddingBottom: =0
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
-                                                                  FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
-                                                                  AccessibleLabel: =ThisItem.Summary
+                                                                  PaddingTop: =0
+                                                                  Size: =14
+                                                                  Text: =ThisItem.Summary
                                                             - conKbArticleFoot:
                                                                 Control: GroupContainer
                                                                 Variant: AutoLayout
                                                                 Properties:
-                                                                  LayoutDirection: =LayoutDirection.Horizontal
-                                                                  LayoutAlignItems: =LayoutAlignItems.Center
-                                                                  LayoutGap: =12
-                                                                  LayoutMinWidth: =0
-                                                                  LayoutMinHeight: =0
                                                                   FillPortions: =0
-                                                                  AlignInContainer: =AlignInContainer.Stretch
                                                                   Height: =44
+                                                                  LayoutAlignItems: =LayoutAlignItems.Center
+                                                                  LayoutDirection: =LayoutDirection.Horizontal
+                                                                  LayoutGap: =12
+                                                                  LayoutMinHeight: =0
+                                                                  LayoutMinWidth: =0
                                                                 Children:
                                                                   - txtKbArticleUpdated:
                                                                       Control: ModernText
                                                                       Properties:
-                                                                        Text: ="Updated " & Text(ThisItem.'Modified On', "mmm d, yyyy")
-                                                                        Size: =12
+                                                                        AccessibleLabel: ="Updated " & Text(ThisItem.'Modified On', "mmm d, yyyy")
+                                                                        AlignInContainer: =AlignInContainer.Center
                                                                         Color: =nfColorMuted
-                                                                        Wrap: =false
+                                                                        FillPortions: =1
                                                                         Height: =18
                                                                         LayoutMinWidth: =0
-                                                                        PaddingTop: =0
                                                                         PaddingBottom: =0
                                                                         PaddingLeft: =0
                                                                         PaddingRight: =0
-                                                                        FillPortions: =1
-                                                                        AlignInContainer: =AlignInContainer.Center
-                                                                        AccessibleLabel: ="Updated " & Text(ThisItem.'Modified On', "mmm d, yyyy")
+                                                                        PaddingTop: =0
+                                                                        Size: =12
+                                                                        Text: ="Updated " & Text(ThisItem.'Modified On', "mmm d, yyyy")
+                                                                        Wrap: =false
                                                                   - btnKbArticleRead:
                                                                       Control: ModernButton
                                                                       Properties:
-                                                                        Text: ="Read"
+                                                                        AccessibleLabel: ="Read article " & ThisItem.Title
+                                                                        AlignInContainer: =AlignInContainer.Center
                                                                         Appearance: =If(ThisItem.'Knowledge Article' = locKbArticle.'Knowledge Article', ButtonAppearance.Primary, ButtonAppearance.Outline)
                                                                         BasePaletteColor: =nfColorSky
                                                                         Color: =If(ThisItem.'Knowledge Article' = locKbArticle.'Knowledge Article', RGBA(255, 255, 255, 1), nfColorSky)
                                                                         FontWeight: =FontWeight.Semibold
-                                                                        AccessibleLabel: ="Read article " & ThisItem.Title
-                                                                        Width: =88
                                                                         Height: =44
-                                                                        FillPortions: =0
-                                                                        AlignInContainer: =AlignInContainer.Center
                                                                         OnSelect: |-
                                                                           =UpdateContext({locKbArticle: ThisItem, locKbReading: true})
+                                                                        Text: ="Read"
+                                                                        Width: =88
                                                 - conKbArticleDivider:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      Height: =1
                                                       Fill: =nfColorBorder
+                                                      FillPortions: =0
+                                                      Height: =1
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                     - conKbListEmpty:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutJustifyContent: =LayoutJustifyContent.Center
-                                          LayoutGap: =8
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
                                           FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
                                           Height: =If(KnowledgeBaseScreen.Width >= 960, Max(560, KnowledgeBaseScreen.Height - 228), Max(436, KnowledgeBaseScreen.Height - 228)) - 12
-                                          PaddingTop: =16
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =8
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                           PaddingBottom: =16
                                           PaddingLeft: =16
                                           PaddingRight: =16
+                                          PaddingTop: =16
                                           Visible: |-
                                             =With({q: Trim(inpKbSearch.Text)},
                                               CountRows(Filter(
@@ -1033,401 +979,391 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                Width: =56
-                                                Height: =56
                                                 Fill: =nfColorInfoBg
-                                                RadiusTopLeft: =28
-                                                RadiusTopRight: =28
+                                                FillPortions: =0
+                                                Height: =56
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 RadiusBottomLeft: =28
                                                 RadiusBottomRight: =28
+                                                RadiusTopLeft: =28
+                                                RadiusTopRight: =28
+                                                Width: =56
                                               Children:
                                                 - icoKbListEmpty:
                                                     Control: ModernIcon
                                                     Properties:
+                                                      AccessibleLabel: ="No matching articles"
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Height: =28
                                                       Icon: ="Search"
                                                       IconColor: =nfColorInfoFg
                                                       Width: =28
-                                                      Height: =28
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: ="No matching articles"
                                           - txtKbListEmptyTitle:
                                               Control: ModernText
                                               Properties:
-                                                Text: =If(!IsBlank(locKbCategory) || !IsBlank(Trim(inpKbSearch.Text)), "No articles match your search", "No articles published yet")
-                                                Size: =16
-                                                FontWeight: =FontWeight.Semibold
-                                                Color: =nfColorText
+                                                AccessibleLabel: =Self.Text
                                                 Align: =Align.Center
-                                                Wrap: =true
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorText
+                                                FontWeight: =FontWeight.Semibold
                                                 Height: =48
-                                                PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: =Self.Text
+                                                PaddingTop: =0
+                                                Size: =16
+                                                Text: =If(!IsBlank(locKbCategory) || !IsBlank(Trim(inpKbSearch.Text)), "No articles match your search", "No articles published yet")
                                           - txtKbListEmptyCaption:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Center
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorMuted
+                                                Height: =63
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =14
                                                 Text: |-
                                                   =If(!IsBlank(locKbCategory) || !IsBlank(Trim(inpKbSearch.Text)),
                                                     "Try a different keyword or category, or clear your filters to see every article.",
                                                     "The service desk publishes new guides regularly. Check back soon.")
-                                                Size: =14
-                                                Color: =nfColorMuted
-                                                Align: =Align.Center
-                                                Wrap: =true
-                                                Height: =63
-                                                PaddingTop: =0
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: =Self.Text
                                           - btnKbListEmptyClear:
                                               Control: ModernButton
                                               Properties:
-                                                Text: ="Clear filters"
+                                                AccessibleLabel: ="Clear the search and category filters"
+                                                AlignInContainer: =AlignInContainer.Center
                                                 Appearance: =ButtonAppearance.Outline
                                                 BasePaletteColor: =nfColorSky
                                                 Color: =nfColorSky
                                                 FontWeight: =FontWeight.Semibold
-                                                AccessibleLabel: ="Clear the search and category filters"
-                                                Width: =160
                                                 Height: =44
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Center
-                                                Visible: =!IsBlank(locKbCategory) || !IsBlank(Trim(inpKbSearch.Text))
                                                 OnSelect: |-
                                                   =UpdateContext({locKbCategory: Blank()});
                                                   Reset(inpKbSearch)
+                                                Text: ="Clear filters"
+                                                Visible: =!IsBlank(locKbCategory) || !IsBlank(Trim(inpKbSearch.Text))
+                                                Width: =160
                               - conKbPane:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutGap: =12
-                                    LayoutOverflowY: =LayoutOverflow.Scroll
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =If(KnowledgeBaseScreen.Width >= 960, 3, 0)
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    Height: =If(KnowledgeBaseScreen.Width >= 960, Max(560, KnowledgeBaseScreen.Height - 228), Max(440, KnowledgeBaseScreen.Height - 288))
-                                    Fill: =nfColorSurface
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
-                                    RadiusTopLeft: =12
-                                    RadiusTopRight: =12
-                                    RadiusBottomLeft: =12
-                                    RadiusBottomRight: =12
                                     DropShadow: =DropShadow.Semilight
-                                    PaddingTop: =If(KnowledgeBaseScreen.Width >= 760, 24, 16)
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(KnowledgeBaseScreen.Width >= 960, 3, 0)
+                                    Height: =If(KnowledgeBaseScreen.Width >= 960, Max(560, KnowledgeBaseScreen.Height - 228), Max(440, KnowledgeBaseScreen.Height - 288))
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    LayoutOverflowY: =LayoutOverflow.Scroll
                                     PaddingBottom: =If(KnowledgeBaseScreen.Width >= 760, 24, 16)
                                     PaddingLeft: =If(KnowledgeBaseScreen.Width >= 760, 24, 16)
                                     PaddingRight: =If(KnowledgeBaseScreen.Width >= 760, 24, 16)
+                                    PaddingTop: =If(KnowledgeBaseScreen.Width >= 760, 24, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
                                     Visible: =KnowledgeBaseScreen.Width >= 960 || locKbReading
                                   Children:
                                     - conKbPaneEmpty:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutJustifyContent: =LayoutJustifyContent.Center
-                                          LayoutGap: =8
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          Height: =280
                                           Fill: =nfColorPage
-                                          RadiusTopLeft: =12
-                                          RadiusTopRight: =12
-                                          RadiusBottomLeft: =12
-                                          RadiusBottomRight: =12
-                                          PaddingTop: =16
+                                          FillPortions: =0
+                                          Height: =280
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =8
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                           PaddingBottom: =16
                                           PaddingLeft: =16
                                           PaddingRight: =16
+                                          PaddingTop: =16
+                                          RadiusBottomLeft: =nfRadiusInner
+                                          RadiusBottomRight: =nfRadiusInner
+                                          RadiusTopLeft: =nfRadiusInner
+                                          RadiusTopRight: =nfRadiusInner
                                           Visible: =IsBlank(locKbArticle)
                                         Children:
                                           - conKbPaneEmptyIcon:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
-                                                FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                Width: =56
-                                                Height: =56
                                                 Fill: =nfColorInfoBg
-                                                RadiusTopLeft: =28
-                                                RadiusTopRight: =28
+                                                FillPortions: =0
+                                                Height: =56
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 RadiusBottomLeft: =28
                                                 RadiusBottomRight: =28
+                                                RadiusTopLeft: =28
+                                                RadiusTopRight: =28
+                                                Width: =56
                                               Children:
                                                 - icoKbPaneEmpty:
                                                     Control: ModernIcon
                                                     Properties:
+                                                      AccessibleLabel: ="No article selected"
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Height: =28
                                                       Icon: ="BookOpen"
                                                       IconColor: =nfColorInfoFg
                                                       Width: =28
-                                                      Height: =28
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: ="No article selected"
                                           - txtKbPaneEmptyTitle:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="Select an article to read it."
-                                                Size: =16
-                                                FontWeight: =FontWeight.Semibold
-                                                Color: =nfColorText
+                                                AccessibleLabel: ="Select an article to read it."
                                                 Align: =Align.Center
-                                                Wrap: =true
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorText
+                                                FontWeight: =FontWeight.Semibold
                                                 Height: =48
-                                                PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="Select an article to read it."
+                                                PaddingTop: =0
+                                                Size: =16
+                                                Text: ="Select an article to read it."
                                           - txtKbPaneEmptyCaption:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="Choose Read on any article to see its step-by-step fix here."
-                                                Size: =14
-                                                Color: =nfColorMuted
+                                                AccessibleLabel: ="Choose Read on any article to see its step-by-step fix here."
                                                 Align: =Align.Center
-                                                Wrap: =true
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorMuted
                                                 Height: =63
-                                                PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="Choose Read on any article to see its step-by-step fix here."
+                                                PaddingTop: =0
+                                                Size: =14
+                                                Text: ="Choose Read on any article to see its step-by-step fix here."
                                     - txtKbReadTitle:
                                         Control: ModernText
                                         Properties:
-                                          Text: =locKbArticle.Title
-                                          Size: =22
-                                          FontWeight: =FontWeight.Bold
-                                          Color: =nfColorText
-                                          Wrap: =true
+                                          AccessibleLabel: =locKbArticle.Title
+                                          AlignInContainer: =AlignInContainer.Stretch
                                           AutoHeight: =true
-                                          PaddingTop: =0
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Bold
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: =locKbArticle.Title
+                                          PaddingTop: =0
+                                          Size: =22
+                                          Text: =locKbArticle.Title
                                           Visible: =!IsBlank(locKbArticle)
                                     - conKbReadMeta:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =If(KnowledgeBaseScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
-                                          LayoutAlignItems: =If(KnowledgeBaseScreen.Width >= 480, LayoutAlignItems.Center, LayoutAlignItems.Stretch)
-                                          LayoutGap: =If(KnowledgeBaseScreen.Width >= 480, 12, 6)
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
                                           FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
                                           Height: =If(KnowledgeBaseScreen.Width >= 480, 24, 48)
+                                          LayoutAlignItems: =If(KnowledgeBaseScreen.Width >= 480, LayoutAlignItems.Center, LayoutAlignItems.Stretch)
+                                          LayoutDirection: =If(KnowledgeBaseScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                          LayoutGap: =If(KnowledgeBaseScreen.Width >= 480, 12, 6)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                           Visible: =!IsBlank(locKbArticle)
                                         Children:
-                                          - txtKbReadCategory:
-                                              Control: ModernText
+                                          - bdgKbReadCategory:
+                                              Control: ModernBadge
                                               Properties:
-                                                Text: =If(IsBlank(locKbArticle.Category), "Uncategorized", Text(locKbArticle.Category))
-                                                Size: =12
-                                                FontWeight: =FontWeight.Semibold
-                                                Color: =nfColorInfoFg
-                                                Fill: =nfColorInfoBg
+                                                AccessibleLabel: ="Category " & If(IsBlank(locKbArticle.Category), "Uncategorized", Text(locKbArticle.Category))
                                                 Align: =Align.Center
-                                                VerticalAlign: =VerticalAlign.Middle
-                                                Wrap: =false
-                                                Width: =Len(If(IsBlank(locKbArticle.Category), "Uncategorized", Text(locKbArticle.Category))) * 7 + 28
+                                                AlignInContainer: =AlignInContainer.Start
+                                                Appearance: =BadgeAppearance.Filled
+                                                Color: =nfColorInfoFg
+                                                Content: =If(IsBlank(locKbArticle.Category), "Uncategorized", Text(locKbArticle.Category))
+                                                Fill: =nfColorInfoBg
+                                                FillPortions: =0
+                                                FontWeight: =FontWeight.Semibold
                                                 Height: =24
-                                                PaddingTop: =0
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =10
                                                 PaddingRight: =10
-                                                RadiusTopLeft: =12
-                                                RadiusTopRight: =12
+                                                PaddingTop: =0
                                                 RadiusBottomLeft: =12
                                                 RadiusBottomRight: =12
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Start
-                                                AccessibleLabel: ="Category " & If(IsBlank(locKbArticle.Category), "Uncategorized", Text(locKbArticle.Category))
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                Size: =12
+                                                Width: =Len(If(IsBlank(locKbArticle.Category), "Uncategorized", Text(locKbArticle.Category))) * 7 + 28
                                           - txtKbReadUpdated:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="Updated " & Text(locKbArticle.'Modified On', "mmm d, yyyy h:mm AM/PM")
-                                                Size: =12
+                                                AccessibleLabel: ="Updated " & Text(locKbArticle.'Modified On', "mmm d, yyyy h:mm AM/PM")
+                                                AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =nfColorMuted
-                                                VerticalAlign: =VerticalAlign.Middle
-                                                Wrap: =false
+                                                FillPortions: =If(KnowledgeBaseScreen.Width >= 480, 1, 0)
                                                 Height: =18
                                                 LayoutMinWidth: =0
-                                                PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                FillPortions: =If(KnowledgeBaseScreen.Width >= 480, 1, 0)
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="Updated " & Text(locKbArticle.'Modified On', "mmm d, yyyy h:mm AM/PM")
+                                                PaddingTop: =0
+                                                Size: =12
+                                                Text: ="Updated " & Text(locKbArticle.'Modified On', "mmm d, yyyy h:mm AM/PM")
+                                                Wrap: =false
                                     - txtKbReadSummary:
                                         Control: ModernText
                                         Properties:
-                                          Text: =locKbArticle.Summary
-                                          Size: =15
-                                          Color: =nfColorMuted
-                                          Wrap: =true
+                                          AccessibleLabel: =locKbArticle.Summary
+                                          AlignInContainer: =AlignInContainer.Stretch
                                           AutoHeight: =true
-                                          PaddingTop: =0
+                                          Color: =nfColorMuted
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: =locKbArticle.Summary
+                                          PaddingTop: =0
+                                          Text: =locKbArticle.Summary
                                           Visible: =!IsBlank(locKbArticle) && !IsBlank(locKbArticle.Summary)
                                     - conKbReadDivider:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          Height: =1
                                           Fill: =nfColorBorder
+                                          FillPortions: =0
+                                          Height: =1
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                           Visible: =!IsBlank(locKbArticle)
                                     - txtKbStepsHeading:
                                         Control: ModernText
                                         Properties:
-                                          Text: ="Step-by-step guide"
-                                          Size: =16
-                                          FontWeight: =FontWeight.Semibold
-                                          Color: =nfColorText
-                                          Wrap: =false
-                                          Height: =24
-                                          PaddingTop: =0
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
                                           AccessibleLabel: ="Step-by-step guide"
-                                          Visible: =!IsBlank(locKbArticle)
-                                    - txtKbReadSteps:
-                                        Control: ModernText
-                                        Properties:
-                                          Text: |-
-                                            =With({stepLines: Filter(Split(Substitute(locKbArticle.Content, Char(13), ""), Char(10)), !IsBlank(Trim(Value)))},
-                                              If(CountRows(stepLines) = 0,
-                                                "No steps have been added to this article yet.",
-                                                Concat(
-                                                  ForAll(Sequence(CountRows(stepLines)), Text(Value) & ".  " & Trim(Index(stepLines, Value).Value)),
-                                                  Value,
-                                                  Char(10) & Char(10))))
-                                          Size: =14
+                                          AlignInContainer: =AlignInContainer.Stretch
                                           Color: =nfColorText
-                                          Wrap: =true
-                                          AutoHeight: =true
-                                          PaddingTop: =0
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =24
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
-                                          FillPortions: =0
+                                          PaddingTop: =0
+                                          Size: =16
+                                          Text: ="Step-by-step guide"
+                                          Visible: =!IsBlank(locKbArticle)
+                                          Wrap: =false
+                                    - htmKbSteps:
+                                        Control: HtmlViewer
+                                        Properties:
                                           AlignInContainer: =AlignInContainer.Stretch
-                                          AccessibleLabel: =Self.Text
+                                          AutoHeight: =true
+                                          FillPortions: =0
+                                          HtmlText: |-
+                                            =With({stepLines: Filter(Split(Substitute(locKbArticle.Content, Char(13), ""), Char(10)), !IsBlank(Trim(Value)))},
+                                              "<div style=""" & nfCssFont & "box-sizing:border-box;margin:0;padding:0;"">" &
+                                              If(CountRows(stepLines) = 0,
+                                                "<div style=""font-size:15px;line-height:22px;color:#0F172A;text-align:left;"">No steps have been added to this article yet.</div>",
+                                                Concat(
+                                                  Sequence(CountRows(stepLines)),
+                                                  "<table role=""presentation"" style=""border-collapse:collapse;width:100%;margin:0 0 12px 0;""><tr>" &
+                                                  "<td style=""width:28px;vertical-align:top;padding:0 12px 0 0;"">" &
+                                                  "<div style=""" & "background-color:#2563EB;" & "width:28px;height:28px;line-height:28px;border-radius:14px;text-align:center;color:#FFFFFF;font-size:13px;font-weight:700;"">" & Value & "</div></td>" &
+                                                  "<td style=""vertical-align:top;padding:3px 0 0 0;font-size:15px;line-height:22px;color:#0F172A;text-align:left;word-wrap:break-word;overflow-wrap:break-word;"">" &
+                                                  Substitute(Substitute(Substitute(Trim(Index(stepLines, Value).Value), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") &
+                                                  "</td></tr></table>")) &
+                                              "</div>")
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
                                           Visible: =!IsBlank(locKbArticle)
                                     - conKbHelp:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutGap: =8
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
-                                          Height: =116 + If(KnowledgeBaseScreen.Width >= 760, 42, 63)
                                           Fill: =nfColorInfoBg
-                                          RadiusTopLeft: =12
-                                          RadiusTopRight: =12
-                                          RadiusBottomLeft: =12
-                                          RadiusBottomRight: =12
-                                          PaddingTop: =16
+                                          FillPortions: =0
+                                          Height: =116 + If(KnowledgeBaseScreen.Width >= 760, 42, 63)
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =8
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
                                           PaddingBottom: =16
                                           PaddingLeft: =If(KnowledgeBaseScreen.Width >= 760, 20, 12)
                                           PaddingRight: =If(KnowledgeBaseScreen.Width >= 760, 20, 12)
+                                          PaddingTop: =16
+                                          RadiusBottomLeft: =nfRadiusInner
+                                          RadiusBottomRight: =nfRadiusInner
+                                          RadiusTopLeft: =nfRadiusInner
+                                          RadiusTopRight: =nfRadiusInner
                                         Children:
                                           - conKbHelpHeading:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutGap: =8
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
                                                 FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
                                                 Height: =24
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutGap: =8
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                               Children:
                                                 - icoKbHelp:
                                                     Control: ModernIcon
                                                     Properties:
+                                                      AccessibleLabel: ="Need more help"
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Height: =20
                                                       Icon: ="QuestionCircle"
                                                       IconColor: =nfColorInfoFg
                                                       Width: =20
-                                                      Height: =20
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: ="Need more help"
                                                 - txtKbHelpTitle:
                                                     Control: ModernText
                                                     Properties:
-                                                      Text: ="Still need help?"
-                                                      Size: =16
-                                                      FontWeight: =FontWeight.Semibold
+                                                      AccessibleLabel: ="Still need help?"
+                                                      AlignInContainer: =AlignInContainer.Center
                                                       Color: =nfColorText
-                                                      Wrap: =false
+                                                      FillPortions: =1
+                                                      FontWeight: =FontWeight.Semibold
                                                       Height: =24
                                                       LayoutMinWidth: =0
-                                                      PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      FillPortions: =1
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: ="Still need help?"
+                                                      PaddingTop: =0
+                                                      Size: =16
+                                                      Text: ="Still need help?"
+                                                      Wrap: =false
                                           - txtKbHelpBody:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorText
+                                                Height: =If(KnowledgeBaseScreen.Width >= 760, 42, 63)
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =14
                                                 Text: |-
                                                   =If(IsBlank(gblPortalUser),
                                                     "Sign in to raise a ticket with the service desk.",
@@ -1435,30 +1371,15 @@ Screens:
                                                       If(IsBlank(helpCategory),
                                                         "Raise a ticket and the service desk will take it from there.",
                                                         "Raise a ticket with " & Text(helpCategory) & " already selected for you.")))
-                                                Size: =14
-                                                Color: =nfColorText
-                                                Wrap: =true
-                                                Height: =If(KnowledgeBaseScreen.Width >= 760, 42, 63)
-                                                PaddingTop: =0
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: =Self.Text
                                           - btnKbRaiseTicket:
                                               Control: ModernButton
                                               Properties:
-                                                Text: =If(IsBlank(gblPortalUser), "Sign in to raise a ticket", "Raise a ticket")
-                                                Appearance: =ButtonAppearance.Primary
+                                                AccessibleLabel: =If(IsBlank(gblPortalUser), "Sign in to raise a ticket", "Still need help? Raise a ticket")
+                                                AlignInContainer: =AlignInContainer.Start
                                                 BasePaletteColor: =nfColorSky
                                                 Color: =RGBA(255, 255, 255, 1)
                                                 FontWeight: =FontWeight.Semibold
-                                                AccessibleLabel: =If(IsBlank(gblPortalUser), "Sign in to raise a ticket", "Still need help? Raise a ticket")
-                                                Width: =If(KnowledgeBaseScreen.Width >= 480, 232, Parent.Width - 24)
                                                 Height: =44
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Start
                                                 OnSelect: |-
                                                   =If(IsBlank(gblPortalUser),
                                                     Navigate(LoginScreen, ScreenTransition.Fade),
@@ -1468,56 +1389,56 @@ Screens:
                                                         Set(gblTicketPrefill, {Category: locKbCategory, AssetTag: "", Source: "Knowledge Base"}),
                                                       Set(gblTicketPrefill, Blank()));
                                                     Navigate(NewTicketScreen, ScreenTransition.None))
+                                                Text: =If(IsBlank(gblPortalUser), "Sign in to raise a ticket", "Raise a ticket")
+                                                Width: =If(KnowledgeBaseScreen.Width >= 480, 232, Parent.Width - 24)
             - conKbFooter:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Horizontal
-                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                  LayoutAlignItems: =LayoutAlignItems.Center
-                  LayoutGap: =16
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
-                  FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  Height: =56
                   Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
                   PaddingLeft: =If(KnowledgeBaseScreen.Width >= 960, 40, 16)
                   PaddingRight: =If(KnowledgeBaseScreen.Width >= 960, 40, 16)
                 Children:
                   - txtKbCopyright:
                       Control: ModernText
                       Properties:
-                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
-                        Size: =12
+                        AccessibleLabel: =Self.Text
+                        AlignInContainer: =AlignInContainer.Center
                         Color: =nfColorFooterText
-                        Wrap: =false
+                        FillPortions: =1
                         Height: =20
                         LayoutMinWidth: =0
-                        PaddingTop: =0
                         PaddingBottom: =0
                         PaddingLeft: =0
                         PaddingRight: =0
-                        FillPortions: =1
-                        AlignInContainer: =AlignInContainer.Center
-                        AccessibleLabel: =Self.Text
+                        PaddingTop: =0
+                        Size: =12
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Wrap: =false
                   - txtKbFooterContact:
                       Control: ModernText
                       Properties:
-                        Text: |-
-                          =If(IsBlank(nfPrimaryContact), "",
-                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
-                        Size: =12
-                        Color: =nfColorFooterText
+                        AccessibleLabel: =Self.Text
                         Align: =Align.Right
-                        Wrap: =false
-                        Width: =380
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
                         Height: =20
-                        PaddingTop: =0
                         PaddingBottom: =0
                         PaddingLeft: =0
                         PaddingRight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Center
-                        AccessibleLabel: =Self.Text
+                        PaddingTop: =0
+                        Size: =12
+                        Text: |-
+                          =If(IsBlank(nfPrimaryContact), "",
+                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
                         Visible: =KnowledgeBaseScreen.Width >= 760 && !IsBlank(nfPrimaryContact)
+                        Width: =380
+                        Wrap: =false

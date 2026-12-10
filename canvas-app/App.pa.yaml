@@ -1,17 +1,17 @@
 App:
   Properties:
     Formulas: |-
-      =nfColorNavy = RGBA(15, 23, 42, 1);
-      nfColorNavy2 = RGBA(30, 41, 59, 1);
-      nfColorSky = RGBA(2, 132, 199, 1);
-      nfColorSkyLight = RGBA(56, 189, 248, 1);
-      nfColorPage = RGBA(241, 245, 249, 1);
+      =nfColorNavy = RGBA(30, 27, 75, 1);
+      nfColorNavy2 = RGBA(49, 46, 129, 1);
+      nfColorSky = RGBA(37, 99, 235, 1);
+      nfColorSkyLight = RGBA(103, 232, 249, 1);
+      nfColorPage = RGBA(243, 245, 250, 1);
       nfColorSurface = RGBA(255, 255, 255, 1);
-      nfColorBorder = RGBA(226, 232, 240, 1);
+      nfColorBorder = RGBA(226, 230, 241, 1);
       nfColorText = RGBA(15, 23, 42, 1);
       nfColorMuted = RGBA(71, 85, 105, 1);
-      nfColorNavText = RGBA(226, 232, 240, 1);
-      nfColorFooterText = RGBA(148, 163, 184, 1);
+      nfColorNavText = RGBA(224, 231, 255, 1);
+      nfColorFooterText = RGBA(165, 180, 252, 1);
       nfColorSuccessFg = RGBA(21, 128, 61, 1);
       nfColorSuccessBg = RGBA(220, 252, 231, 1);
       nfColorWarningFg = RGBA(180, 83, 9, 1);
@@ -36,5 +36,29 @@ App:
       );
       nfServicesWithIssues = Filter('IT Services', 'Service State' <> 'Service State (IT Services)'.Operational);
       nfMyAssets = Filter('IT Hardware Assets', AssignedToEmail = nfMyEmail);
+      nfColorBrand = RGBA(37, 99, 235, 1);
+      nfColorAccent = RGBA(6, 182, 212, 1);
+      nfColorAccentText = RGBA(14, 116, 144, 1);
+      nfColorIndigo = RGBA(30, 27, 75, 1);
+      nfColorHeroText = RGBA(255, 255, 255, 1);
+      nfRadiusCard = 16;
+      nfRadiusInner = 12;
+      nfRadiusControl = 10;
+      nfContentMaxWidth = 1200;
+      nfSizeHeadline = 32;
+      nfSizeSection = 20;
+      nfSizeBody = 15;
+      nfSizeCaption = 12;
+      nfCssFont = "font-family:'Segoe UI','Segoe UI Web (West European)',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;";
+      nfCssHeroBg = "background-color:#1E1B4B;background-image:radial-gradient(circle at 88% 12%,rgba(6,182,212,0.40) 0%,rgba(6,182,212,0) 42%),radial-gradient(circle at 8% 100%,rgba(37,99,235,0.50) 0%,rgba(37,99,235,0) 48%),linear-gradient(135deg,#1E1B4B 0%,#312E81 40%,#1D4ED8 78%,#0E7490 100%);";
+      nfCssHealthyBg = "background-color:#065F46;background-image:radial-gradient(circle at 88% 12%,rgba(110,231,183,0.35) 0%,rgba(110,231,183,0) 45%),linear-gradient(135deg,#022C22 0%,#065F46 55%,#047857 100%);";
+      nfCssWarningBg = "background-color:#92400E;background-image:radial-gradient(circle at 88% 12%,rgba(253,230,138,0.35) 0%,rgba(253,230,138,0) 45%),linear-gradient(135deg,#451A03 0%,#92400E 55%,#B45309 100%);";
+      nfCssDangerBg = "background-color:#991B1B;background-image:radial-gradient(circle at 88% 12%,rgba(252,165,165,0.35) 0%,rgba(252,165,165,0) 45%),linear-gradient(135deg,#450A0A 0%,#991B1B 55%,#B91C1C 100%);";
+      nfCssAccentBg = "background-color:#2563EB;background-image:linear-gradient(90deg,#2563EB 0%,#06B6D4 100%);";
+      nfCssPanel = "border-radius:16px;box-shadow:0 12px 32px rgba(30,27,75,0.22);overflow:hidden;";
+      nfCssEyebrow = "font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#67E8F9;margin:0;";
+      nfCssHeadline = "font-size:32px;line-height:40px;font-weight:700;color:#FFFFFF;margin:0;";
+      nfCssHeroBody = "font-size:15px;line-height:22px;color:#E0E7FF;margin:0;";
+      nfCssGlassChip = "display:inline-block;padding:8px 14px;margin:4px;border-radius:12px;background-color:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);color:#FFFFFF;font-size:13px;line-height:18px;";
     StartScreen: =LoginScreen
     Theme: =PowerAppsTheme

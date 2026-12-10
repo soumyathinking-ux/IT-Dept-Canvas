@@ -17,6 +17,15 @@ The app source is kept as Power Apps YAML (`.pa.yaml`). Provisioning scripts rec
 | **ServiceStatusScreen** | Overall health banner, per-service status with messages, and active announcements. Refreshable. |
 | **MyDevicesScreen** | Card grid of hardware assigned to the user, with in-repair and warranty-expired filters and "report a problem" on each device. |
 
+Design ("Midnight Aurora" theme):
+
+- Every screen opens with an HTML gradient hero (deep indigo to azure, built with `HtmlViewer`), with live data in it. Examples: the "Good morning, {name}" banner with ticket, service and device counts; ticket counts on My Tickets; device and warranty counts on My Devices.
+- The Service Status banner changes gradient with overall health: green when everything is operational, amber when there are issues, red when there is a major outage.
+- Knowledge articles render their steps as numbered circles in HTML.
+- Status, priority, severity, category and role use `ModernBadge`; user photos use `ModernAvatar`.
+- White elevated cards (16 px radius), a centred content column up to 1200 px, and centred headlines, KPIs, empty states and receipts.
+- Theme tokens are named formulas in `App.Formulas`: palette, CSS gradient strings, radii, type scale and content width.
+
 Design and quality:
 
 - One shared colour system as named formulas in `App.Formulas`.

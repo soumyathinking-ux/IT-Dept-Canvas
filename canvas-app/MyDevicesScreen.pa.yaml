@@ -10,44 +10,38 @@ Screens:
           Control: GroupContainer
           Variant: AutoLayout
           Properties:
-            Width: =Parent.Width
-            Height: =Parent.Height
-            LayoutMinWidth: =0
-            LayoutMinHeight: =0
-            LayoutDirection: =LayoutDirection.Vertical
-            LayoutAlignItems: =LayoutAlignItems.Stretch
-            LayoutOverflowY: =LayoutOverflow.Scroll
-            LayoutGap: =0
             Fill: =nfColorPage
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
           Children:
             - conDevHeader:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Vertical
-                  LayoutAlignItems: =LayoutAlignItems.Stretch
-                  LayoutGap: =0
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
-                  FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  Height: =116
                   Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =116
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
                 Children:
                   - conDevTopBar:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                        LayoutAlignItems: =LayoutAlignItems.Center
-                        LayoutGap: =12
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Stretch
-                        Height: =64
                         Fill: =nfColorNavy
+                        FillPortions: =0
+                        Height: =64
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
                         PaddingLeft: =If(MyDevicesScreen.Width >= 960, 40, 16)
                         PaddingRight: =If(MyDevicesScreen.Width >= 960, 40, 16)
                       Children:
@@ -55,128 +49,118 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =12
-                              LayoutMinWidth: =0
                               LayoutMinHeight: =0
-                              FillPortions: =1
-                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
                             Children:
                               - conDevLogoTile:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Horizontal
-                                    LayoutAlignItems: =LayoutAlignItems.Center
-                                    LayoutJustifyContent: =LayoutJustifyContent.Center
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
-                                    Width: =40
-                                    Height: =40
                                     Fill: =nfColorSky
-                                    RadiusTopLeft: =10
-                                    RadiusTopRight: =10
+                                    FillPortions: =0
+                                    Height: =40
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
                                     RadiusBottomLeft: =10
                                     RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    Width: =40
                                   Children:
                                     - icoDevLogo:
                                         Control: ModernIcon
                                         Properties:
-                                          Icon: ="Shield"
-                                          IconStyle: =IconStyle.Filled
-                                          IconColor: =RGBA(255, 255, 255, 1)
-                                          Width: =24
-                                          Height: =24
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Center
                                           AccessibleLabel: ="IT Service Desk logo"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =24
+                                          Icon: ="Shield"
+                                          IconColor: =RGBA(255, 255, 255, 1)
+                                          IconStyle: =IconStyle.Filled
+                                          Width: =24
                               - txtDevBrand:
                                   Control: ModernText
                                   Properties:
-                                    Text: ="IT Service Desk"
                                     AccessibleLabel: ="IT Service Desk"
-                                    Size: =19
-                                    FontWeight: =FontWeight.Bold
+                                    AlignInContainer: =AlignInContainer.Center
                                     Color: =RGBA(255, 255, 255, 1)
-                                    Wrap: =false
-                                    Width: =180
+                                    FontWeight: =FontWeight.Bold
                                     Height: =30
-                                    PaddingTop: =0
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    PaddingTop: =0
+                                    Size: =19
+                                    Text: ="IT Service Desk"
                                     Visible: =MyDevicesScreen.Width >= 480
+                                    Width: =180
+                                    Wrap: =false
                         - conDevUserArea:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutJustifyContent: =LayoutJustifyContent.End
-                              LayoutAlignItems: =LayoutAlignItems.Center
-                              LayoutGap: =12
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                              FillPortions: =0
                               AlignInContainer: =AlignInContainer.Center
-                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(MyDevicesScreen.Width >= 760, 220 + 12, 0) + If(MyDevicesScreen.Width >= 480, 120, 44))
+                              FillPortions: =0
                               Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(MyDevicesScreen.Width >= 760, 220 + 12, 0) + If(MyDevicesScreen.Width >= 480, 120, 44))
                             Children:
-                              - imgDevAvatar:
-                                  Control: Image
+                              - avtDevUser:
+                                  Control: ModernAvatar
                                   Properties:
-                                    TabIndex: =0
-                                    Image: =User().Image
-                                    ImagePosition: =ImagePosition.Fill
                                     AccessibleLabel: ="Profile photo of " & User().FullName
-                                    Width: =36
-                                    Height: =36
-                                    RadiusTopLeft: =18
-                                    RadiusTopRight: =18
-                                    RadiusBottomLeft: =18
-                                    RadiusBottomRight: =18
-                                    FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    Badge: =PresenceBadge.None
+                                    FillPortions: =0
+                                    Height: =36
+                                    Image: =User().Image
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =36
+                                    Name: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Shape: =AvatarShape.Circular
                                     Visible: =!IsBlank(gblPortalUser)
+                                    Width: =36
                               - txtDevUserName:
                                   Control: ModernText
                                   Properties:
-                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
                                     AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
-                                    Size: =14
-                                    FontWeight: =FontWeight.Semibold
-                                    Color: =RGBA(255, 255, 255, 1)
                                     Align: =Align.Right
-                                    Wrap: =false
-                                    Width: =220
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
                                     Height: =22
-                                    PaddingTop: =0
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
                                     Visible: =!IsBlank(gblPortalUser) && MyDevicesScreen.Width >= 760
+                                    Width: =220
+                                    Wrap: =false
                               - btnDevSignOut:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(MyDevicesScreen.Width >= 480, "Sign out", "")
-                                    Icon: ="SignOut"
-                                    Layout: =If(MyDevicesScreen.Width >= 480, ButtonLayout.IconBefore, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="Sign out of the IT portal"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Outline
                                     BasePaletteColor: =nfColorSkyLight
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Sign out of the IT portal"
-                                    Width: =If(MyDevicesScreen.Width >= 480, 120, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: ="SignOut"
+                                    Layout: =If(MyDevicesScreen.Width >= 480, ButtonLayout.IconBefore, ButtonLayout.IconOnly)
                                     OnSelect: |-
                                       =Set(gblPortalUser, Blank());
                                       Set(gblDenyReason, Blank());
@@ -185,34 +169,34 @@ Screens:
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
                                       Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: =If(MyDevicesScreen.Width >= 480, "Sign out", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(MyDevicesScreen.Width >= 480, 120, 44)
                               - btnDevSignIn:
                                   Control: ModernButton
                                   Properties:
-                                    Text: ="Sign in"
-                                    Appearance: =ButtonAppearance.Primary
+                                    AccessibleLabel: ="Go to the sign-in page"
+                                    AlignInContainer: =AlignInContainer.Center
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Go to the sign-in page"
-                                    Width: =112
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =IsBlank(gblPortalUser)
                                     OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: ="Sign in"
+                                    Visible: =IsBlank(gblPortalUser)
+                                    Width: =112
                   - conDevNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutAlignItems: =LayoutAlignItems.Center
-                        LayoutGap: =4
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Stretch
-                        Height: =52
                         Fill: =nfColorNavy2
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
                         PaddingLeft: =If(MyDevicesScreen.Width >= 960, 40, 16)
                         PaddingRight: =If(MyDevicesScreen.Width >= 960, 40, 16)
                       Children:
@@ -220,465 +204,283 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =4
-                              LayoutMinWidth: =0
                               LayoutMinHeight: =0
-                              FillPortions: =1
-                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
                             Children:
                               - btnDevNavHome:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(MyDevicesScreen.Width >= 960, "Home", "")
-                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "Home")
-                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="Home"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="Home"
-                                    Width: =If(MyDevicesScreen.Width >= 960, 88, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "Home")
+                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+                                    Text: =If(MyDevicesScreen.Width >= 960, "Home", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(MyDevicesScreen.Width >= 960, 88, 44)
                               - btnDevNavMyTickets:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(MyDevicesScreen.Width >= 960, "My Tickets", "")
-                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "TicketDiagonal")
-                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="My Tickets"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="My Tickets"
-                                    Width: =If(MyDevicesScreen.Width >= 960, 112, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "TicketDiagonal")
+                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                                    Text: =If(MyDevicesScreen.Width >= 960, "My Tickets", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(MyDevicesScreen.Width >= 960, 112, 44)
                               - btnDevNavKb:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(MyDevicesScreen.Width >= 960, "Knowledge Base", "")
-                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "BookOpen")
-                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="Knowledge Base"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="Knowledge Base"
-                                    Width: =If(MyDevicesScreen.Width >= 960, 136, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "BookOpen")
+                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                                    Text: =If(MyDevicesScreen.Width >= 960, "Knowledge Base", "")
+                                    Width: =If(MyDevicesScreen.Width >= 960, 136, 44)
                               - btnDevNavStatus:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(MyDevicesScreen.Width >= 960, "Service Status", "")
-                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "Pulse")
-                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    AccessibleLabel: ="Service Status"
+                                    AlignInContainer: =AlignInContainer.Center
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
-                                    AccessibleLabel: ="Service Status"
-                                    Width: =If(MyDevicesScreen.Width >= 960, 132, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "Pulse")
+                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+                                    Text: =If(MyDevicesScreen.Width >= 960, "Service Status", "")
+                                    Width: =If(MyDevicesScreen.Width >= 960, 132, 44)
                               - btnDevNavDevices:
                                   Control: ModernButton
                                   Properties:
-                                    Text: =If(MyDevicesScreen.Width >= 960, "My Devices", "")
-                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "Laptop")
-                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
-                                    Appearance: =ButtonAppearance.Primary
+                                    AccessibleLabel: ="My Devices (current page)"
+                                    AlignInContainer: =AlignInContainer.Center
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="My Devices (current page)"
-                                    Width: =If(MyDevicesScreen.Width >= 960, 116, 44)
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Visible: =!IsBlank(gblPortalUser)
+                                    Icon: =If(MyDevicesScreen.Width >= 960, "", "Laptop")
+                                    Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
+                                    Text: =If(MyDevicesScreen.Width >= 960, "My Devices", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(MyDevicesScreen.Width >= 960, 116, 44)
                         - btnDevNavNewTicket:
                             Control: ModernButton
                             Properties:
-                              Text: =If(MyDevicesScreen.Width >= 960, "New ticket", "")
-                              Icon: ="Add"
-                              Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.IconBefore, ButtonLayout.IconOnly)
+                              AccessibleLabel: ="New ticket"
+                              AlignInContainer: =AlignInContainer.Center
                               Appearance: =ButtonAppearance.Outline
                               BasePaletteColor: =nfColorSkyLight
                               Color: =RGBA(255, 255, 255, 1)
                               FontWeight: =FontWeight.Semibold
-                              AccessibleLabel: ="New ticket"
-                              Width: =If(MyDevicesScreen.Width >= 960, 132, 44)
                               Height: =44
-                              FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Center
-                              Visible: =!IsBlank(gblPortalUser)
+                              Icon: ="Add"
+                              Layout: =If(MyDevicesScreen.Width >= 960, ButtonLayout.IconBefore, ButtonLayout.IconOnly)
                               OnSelect: |-
                                 =Set(gblTicketPrefill, Blank());
                                 Navigate(NewTicketScreen, ScreenTransition.None)
+                              Text: =If(MyDevicesScreen.Width >= 960, "New ticket", "")
+                              Visible: =!IsBlank(gblPortalUser)
+                              Width: =If(MyDevicesScreen.Width >= 960, 132, 44)
             - conDevBody:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Vertical
-                  LayoutAlignItems: =LayoutAlignItems.Center
-                  LayoutGap: =0
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
                   FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  PaddingTop: =24
-                  PaddingBottom: =32
                   Height: =Max(conDevContent.Height + 56, MyDevicesScreen.Height - 172)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =32
+                  PaddingTop: =24
                   Visible: =!IsBlank(gblPortalUser)
                 Children:
                   - conDevContent:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Vertical
-                        LayoutAlignItems: =LayoutAlignItems.Stretch
-                        LayoutGap: =24
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
                         AlignInContainer: =AlignInContainer.Center
-                        Width: =Min(1200, MyDevicesScreen.Width - 2 * If(MyDevicesScreen.Width >= 960, 40, 16))
-                        Height: =conDevTitleBlock.Height + 24 + If(conDevSummary.Visible, conDevSummary.Height + 24, 0) + If(galDevGrid.Visible, galDevGrid.Height, conDevEmpty.Height)
+                        FillPortions: =0
+                        Height: =htmDevBanner.Height + 24 + If(conDevSummary.Visible, conDevSummary.Height + 24, 0) + If(galDevGrid.Visible, galDevGrid.Height, conDevEmpty.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =24
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Width: =Min(nfContentMaxWidth, MyDevicesScreen.Width - 2 * If(MyDevicesScreen.Width >= 960, 40, 16))
                       Children:
-                        - conDevTitleBlock:
-                            Control: GroupContainer
-                            Variant: AutoLayout
+                        - htmDevBanner:
+                            Control: HtmlViewer
                             Properties:
-                              LayoutDirection: =LayoutDirection.Vertical
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =4
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                              FillPortions: =0
                               AlignInContainer: =AlignInContainer.Stretch
-                              PaddingLeft: =8
-                              PaddingRight: =8
-                              Height: =txtDevTitle.Height + 4 + txtDevSubtitle.Height
-                            Children:
-                              - txtDevTitle:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: ="My devices"
-                                    AccessibleLabel: ="My devices"
-                                    Size: =If(MyDevicesScreen.Width >= 760, 28, 24)
-                                    FontWeight: =FontWeight.Bold
-                                    Color: =nfColorText
-                                    Wrap: =false
-                                    Height: =If(MyDevicesScreen.Width >= 760, 42, 36)
-                                    PaddingTop: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
-                                    PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
-                              - txtDevSubtitle:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: ="Hardware assigned to you, with warranty health at a glance."
-                                    AccessibleLabel: =Self.Text
-                                    Size: =15
-                                    Color: =nfColorMuted
-                                    Wrap: =true
-                                    AutoHeight: =true
-                                    PaddingTop: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
-                                    PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              Fill: =RGBA(0, 0, 0, 0)
+                              FillPortions: =0
+                              Height: =If(MyDevicesScreen.Width >= 760, 232, MyDevicesScreen.Width >= 480, 256, 290)
+                              HtmlText: |-
+                                =With(
+                                  {
+                                    chip: nfCssGlassChip & "display:inline-block;margin:4px;padding:6px 14px;font-size:13px;line-height:20px;font-weight:600;color:#FFFFFF;border-radius:999px;white-space:nowrap;",
+                                    nAll: CountIf(colMyAssets, true),
+                                    nRepair: CountIf(colMyAssets, AssetStatus.Value = "In Repair"),
+                                    nExpired: CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today())
+                                  },
+                                  "<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
+                                    "box-sizing:border-box;min-height:" & Self.Height & "px;height:" & Self.Height & "px;" &
+                                    "padding:" & If(MyDevicesScreen.Width >= 760, "32px", "20px") & ";" &
+                                    "text-align:center;display:flex;flex-direction:column;justify-content:center;"">" &
+                                  "<div style=""" & nfCssEyebrow & "margin:0;line-height:16px;"">IT ASSETS</div>" &
+                                  "<div style=""" & nfCssHeadline &
+                                    If(MyDevicesScreen.Width < 760, "font-size:26px;line-height:34px;", "") &
+                                    "margin:8px 0 0 0;color:#FFFFFF;"">My devices</div>" &
+                                  "<div style=""" & nfCssHeroBody & "margin:8px 0 0 0;"">Hardware assigned to you, with warranty health at a glance.</div>" &
+                                  "<div style=""margin:12px 0 0 0;"">" &
+                                    If(
+                                      nAll = 0,
+                                      "<span style=""" & chip & """>No devices assigned</span>",
+                                      "<span style=""" & chip & """>" & nAll & If(nAll = 1, " device", " devices") & "</span>" &
+                                      "<span style=""" & chip & """>" & nRepair & " in repair</span>" &
+                                      "<span style=""" & chip & """>" & nExpired & If(nExpired = 1, " warranty expired", " warranties expired") & "</span>"
+                                    ) &
+                                  "</div>" &
+                                  "</div>"
+                                )
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
                         - conDevSummary:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Vertical
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =8
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
                               FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
+                              Height: =txtDevSummaryCaption.Height
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
                               PaddingLeft: =8
                               PaddingRight: =8
-                              Height: =conDevChips.Height + 8 + txtDevSummaryCaption.Height
                               Visible: =!IsEmpty(colMyAssets)
                             Children:
-                              - conDevChips:
-                                  Control: GroupContainer
-                                  Variant: AutoLayout
-                                  Properties:
-                                    LayoutDirection: =If(MyDevicesScreen.Width >= 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
-                                    LayoutAlignItems: =LayoutAlignItems.Start
-                                    LayoutGap: =If(MyDevicesScreen.Width >= 760, 12, 8)
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
-                                    Height: =If(MyDevicesScreen.Width >= 760, 36, 3 * 36 + 2 * 8)
-                                  Children:
-                                    - conDevChipAll:
-                                        Control: GroupContainer
-                                        Variant: AutoLayout
-                                        Properties:
-                                          LayoutDirection: =LayoutDirection.Horizontal
-                                          LayoutAlignItems: =LayoutAlignItems.Center
-                                          LayoutGap: =6
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
-                                          Width: =142
-                                          Height: =36
-                                          Fill: =nfColorInfoBg
-                                          RadiusTopLeft: =18
-                                          RadiusTopRight: =18
-                                          RadiusBottomLeft: =18
-                                          RadiusBottomRight: =18
-                                          PaddingLeft: =12
-                                          PaddingRight: =12
-                                        Children:
-                                          - icoDevChipAll:
-                                              Control: ModernIcon
-                                              Properties:
-                                                Icon: ="Laptop"
-                                                IconColor: =nfColorInfoFg
-                                                Width: =16
-                                                Height: =16
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: ="All devices"
-                                          - txtDevChipAll:
-                                              Control: ModernText
-                                              Properties:
-                                                Text: |-
-                                                  =With({n: CountIf(colMyAssets, true)},
-                                                    n & If(n = 1, " device", " devices"))
-                                                AccessibleLabel: =Self.Text & " assigned to you"
-                                                Size: =13
-                                                FontWeight: =FontWeight.Semibold
-                                                Color: =nfColorInfoFg
-                                                Wrap: =false
-                                                Width: =96
-                                                Height: =20
-                                                PaddingTop: =0
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Center
-                                    - conDevChipRepair:
-                                        Control: GroupContainer
-                                        Variant: AutoLayout
-                                        Properties:
-                                          LayoutDirection: =LayoutDirection.Horizontal
-                                          LayoutAlignItems: =LayoutAlignItems.Center
-                                          LayoutGap: =6
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
-                                          Width: =142
-                                          Height: =36
-                                          Fill: =If(CountIf(colMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningBg, nfColorNeutralBg)
-                                          RadiusTopLeft: =18
-                                          RadiusTopRight: =18
-                                          RadiusBottomLeft: =18
-                                          RadiusBottomRight: =18
-                                          PaddingLeft: =12
-                                          PaddingRight: =12
-                                        Children:
-                                          - icoDevChipRepair:
-                                              Control: ModernIcon
-                                              Properties:
-                                                Icon: ="Wrench"
-                                                IconColor: =If(CountIf(colMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningFg, nfColorNeutralFg)
-                                                Width: =16
-                                                Height: =16
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: ="In repair"
-                                          - txtDevChipRepair:
-                                              Control: ModernText
-                                              Properties:
-                                                Text: =CountIf(colMyAssets, AssetStatus.Value = "In Repair") & " in repair"
-                                                AccessibleLabel: =Self.Text
-                                                Size: =13
-                                                FontWeight: =FontWeight.Semibold
-                                                Color: =If(CountIf(colMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningFg, nfColorNeutralFg)
-                                                Wrap: =false
-                                                Width: =96
-                                                Height: =20
-                                                PaddingTop: =0
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Center
-                                    - conDevChipExpired:
-                                        Control: GroupContainer
-                                        Variant: AutoLayout
-                                        Properties:
-                                          LayoutDirection: =LayoutDirection.Horizontal
-                                          LayoutAlignItems: =LayoutAlignItems.Center
-                                          LayoutGap: =6
-                                          LayoutMinWidth: =0
-                                          LayoutMinHeight: =0
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Start
-                                          Width: =206
-                                          Height: =36
-                                          Fill: =If(CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerBg, nfColorNeutralBg)
-                                          RadiusTopLeft: =18
-                                          RadiusTopRight: =18
-                                          RadiusBottomLeft: =18
-                                          RadiusBottomRight: =18
-                                          PaddingLeft: =12
-                                          PaddingRight: =12
-                                        Children:
-                                          - icoDevChipExpired:
-                                              Control: ModernIcon
-                                              Properties:
-                                                Icon: ="Warning"
-                                                IconColor: =If(CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerFg, nfColorNeutralFg)
-                                                Width: =16
-                                                Height: =16
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: ="Warranty expired"
-                                          - txtDevChipExpired:
-                                              Control: ModernText
-                                              Properties:
-                                                Text: |-
-                                                  =With({n: CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today())},
-                                                    n & If(n = 1, " warranty expired", " warranties expired"))
-                                                AccessibleLabel: =Self.Text
-                                                Size: =13
-                                                FontWeight: =FontWeight.Semibold
-                                                Color: =If(CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerFg, nfColorNeutralFg)
-                                                Wrap: =false
-                                                Width: =160
-                                                Height: =20
-                                                PaddingTop: =0
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Center
                               - txtDevSummaryCaption:
                                   Control: ModernText
                                   Properties:
-                                    Text: ="Sorted by device type, then asset tag. Something not working? Use Report a problem on the device card and we'll prefill the ticket for you."
                                     AccessibleLabel: =Self.Text
-                                    Size: =12
-                                    Color: =nfColorMuted
-                                    Wrap: =true
+                                    AlignInContainer: =AlignInContainer.Stretch
                                     AutoHeight: =true
-                                    PaddingTop: =0
+                                    Color: =nfColorMuted
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Sorted by device type, then asset tag. Something not working? Use Report a problem on the device card and we'll prefill the ticket for you."
                         - galDevGrid:
                             Control: Gallery
                             Variant: Vertical
                             Properties:
-                              TabIndex: =0
-                              Items: =Sort(colMyAssets, Coalesce(DeviceType.Value, "~") & "|" & Title, SortOrder.Ascending)
-                              WrapCount: =If(MyDevicesScreen.Width >= 1200, 3, MyDevicesScreen.Width >= 760, 2, 1)
-                              TemplateSize: =If(MyDevicesScreen.Width >= 760, 360, 400)
-                              TemplatePadding: =8
+                              AccessibleLabel: ="Devices assigned to you, sorted by device type then asset tag"
+                              FillPortions: =0
                               Height: |-
                                 =With({n: CountIf(colMyAssets, true), cols: If(MyDevicesScreen.Width >= 1200, 3, MyDevicesScreen.Width >= 760, 2, 1)},
                                   Min(RoundUp(n / cols, 0), If(cols = 3, 7, cols = 2, 10, 20)) * (If(MyDevicesScreen.Width >= 760, 360, 400) + 8) + 8)
-                              ShowScrollbar: =true
-                              AccessibleLabel: ="Devices assigned to you, sorted by device type then asset tag"
-                              FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
+                              Items: =Sort(colMyAssets, Coalesce(DeviceType.Value, "~") & "|" & Title, SortOrder.Ascending)
+                              TabIndex: =0
+                              TemplatePadding: =8
+                              TemplateSize: =If(MyDevicesScreen.Width >= 760, 360, 400)
                               Visible: =!IsEmpty(colMyAssets)
+                              WrapCount: =If(MyDevicesScreen.Width >= 1200, 3, MyDevicesScreen.Width >= 760, 2, 1)
                             Children:
                               - conDevCard:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    Width: =galDevGrid.TemplateWidth
-                                    Height: =Parent.TemplateHeight
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutGap: =16
-                                    Fill: =nfColorSurface
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
-                                    RadiusTopLeft: =12
-                                    RadiusTopRight: =12
-                                    RadiusBottomLeft: =12
-                                    RadiusBottomRight: =12
                                     DropShadow: =DropShadow.Semilight
-                                    PaddingTop: =If(MyDevicesScreen.Width >= 760, 20, 16)
+                                    Fill: =nfColorSurface
+                                    Height: =Parent.TemplateHeight
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =16
                                     PaddingBottom: =If(MyDevicesScreen.Width >= 760, 20, 16)
                                     PaddingLeft: =If(MyDevicesScreen.Width >= 760, 20, 16)
                                     PaddingRight: =If(MyDevicesScreen.Width >= 760, 20, 16)
+                                    PaddingTop: =If(MyDevicesScreen.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                    Width: =galDevGrid.TemplateWidth
                                   Children:
                                     - conDevCardBody:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
-                                          LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
                                           LayoutGap: =16
-                                          LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          FillPortions: =1
-                                          AlignInContainer: =AlignInContainer.Stretch
+                                          LayoutMinWidth: =0
                                         Children:
                                           - conDevCardHead:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutGap: =12
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
                                                 FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
                                                 Height: =44
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutGap: =12
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                               Children:
                                                 - conDevTypeTile:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
-                                                      LayoutAlignItems: =LayoutAlignItems.Center
-                                                      LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
-                                                      FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      Width: =44
-                                                      Height: =44
                                                       Fill: =nfColorInfoBg
-                                                      RadiusTopLeft: =10
-                                                      RadiusTopRight: =10
-                                                      RadiusBottomLeft: =10
-                                                      RadiusBottomRight: =10
+                                                      FillPortions: =0
+                                                      Height: =44
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                      RadiusBottomLeft: =nfRadiusControl
+                                                      RadiusBottomRight: =nfRadiusControl
+                                                      RadiusTopLeft: =nfRadiusControl
+                                                      RadiusTopRight: =nfRadiusControl
+                                                      Width: =44
                                                     Children:
                                                       - icoDevType:
                                                           Control: ModernIcon
                                                           Properties:
+                                                            AccessibleLabel: ="Device type " & Coalesce(ThisItem.DeviceType.Value, "unknown")
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Height: =22
                                                             Icon: |-
                                                               =Switch(ThisItem.DeviceType.Value,
                                                                 "Laptop", "Laptop",
@@ -688,63 +490,56 @@ Screens:
                                                                 "Tablet", "Tablet",
                                                                 "Peripheral", "Keyboard",
                                                                 "Desktop")
-                                                            IconColor: =nfColorSky
+                                                            IconColor: =nfColorBrand
                                                             Width: =22
-                                                            Height: =22
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: ="Device type " & Coalesce(ThisItem.DeviceType.Value, "unknown")
                                                 - conDevTitleCol:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Vertical
-                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                      LayoutGap: =2
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
-                                                      FillPortions: =1
                                                       AlignInContainer: =AlignInContainer.Center
                                                       Height: =44
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutGap: =2
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                                     Children:
                                                       - txtDevTag:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: =ThisItem.Title
                                                             AccessibleLabel: ="Asset tag " & ThisItem.Title
-                                                            Size: =16
-                                                            FontWeight: =FontWeight.Semibold
+                                                            AlignInContainer: =AlignInContainer.Stretch
                                                             Color: =nfColorText
-                                                            Wrap: =false
+                                                            FontWeight: =FontWeight.Semibold
                                                             Height: =24
-                                                            PaddingTop: =0
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            PaddingTop: =0
+                                                            Size: =16
+                                                            Text: =ThisItem.Title
+                                                            Wrap: =false
                                                       - txtDevType:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: =Coalesce(ThisItem.DeviceType.Value, "Device")
                                                             AccessibleLabel: ="Device type " & Self.Text
-                                                            Size: =12
+                                                            AlignInContainer: =AlignInContainer.Stretch
                                                             Color: =nfColorMuted
-                                                            Wrap: =false
                                                             Height: =18
-                                                            PaddingTop: =0
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Stretch
-                                                - txtDevStatus:
-                                                    Control: ModernText
+                                                            PaddingTop: =0
+                                                            Size: =12
+                                                            Text: =Coalesce(ThisItem.DeviceType.Value, "Device")
+                                                            Wrap: =false
+                                                - bdgDevStatus:
+                                                    Control: ModernBadge
                                                     Properties:
-                                                      Text: =Coalesce(ThisItem.AssetStatus.Value, "Unknown")
-                                                      AccessibleLabel: ="Status " & Self.Text
-                                                      Size: =12
-                                                      FontWeight: =FontWeight.Semibold
+                                                      AccessibleLabel: ="Status " & Coalesce(ThisItem.AssetStatus.Value, "Unknown")
+                                                      Align: =Align.Center
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Appearance: =BadgeAppearance.Filled
                                                       Color: |-
                                                         =Switch(ThisItem.AssetStatus.Value,
                                                           "In Use", nfColorSuccessFg,
@@ -759,260 +554,273 @@ Screens:
                                                           "In Repair", nfColorWarningBg,
                                                           "Retired", nfColorNeutralBg,
                                                           nfColorNeutralBg)
-                                                      Align: =Align.Center
-                                                      VerticalAlign: =VerticalAlign.Middle
-                                                      Wrap: =false
-                                                      Width: =92
+                                                      Content: =Coalesce(ThisItem.AssetStatus.Value, "Unknown")
+                                                      FillPortions: =0
+                                                      FontWeight: =FontWeight.Semibold
                                                       Height: =24
-                                                      PaddingTop: =0
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =10
                                                       PaddingRight: =10
-                                                      RadiusTopLeft: =12
-                                                      RadiusTopRight: =12
-                                                      RadiusBottomLeft: =12
-                                                      RadiusBottomRight: =12
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Center
+                                                      PaddingTop: =0
+                                                      Shape: =BadgeShape.Circular
+                                                      Size: =12
+                                                      Width: =92
                                           - conDevDetails:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Vertical
-                                                LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                LayoutGap: =8
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
                                                 FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
                                                 Height: =conDevRowModel.Height + 8 + conDevRowSerial.Height + 8 + conDevRowPurchased.Height
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =8
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                               Children:
                                                 - conDevRowModel:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
-                                                      LayoutAlignItems: =LayoutAlignItems.Start
-                                                      LayoutGap: =12
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
                                                       FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
                                                       Height: =Max(20, txtDevModel.Height)
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =12
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                                     Children:
                                                       - txtDevModelLabel:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: ="Model"
                                                             AccessibleLabel: ="Model"
-                                                            Size: =12
-                                                            FontWeight: =FontWeight.Semibold
+                                                            AlignInContainer: =AlignInContainer.Start
                                                             Color: =nfColorMuted
-                                                            VerticalAlign: =VerticalAlign.Top
-                                                            Wrap: =false
-                                                            Width: =96
+                                                            FontWeight: =FontWeight.Semibold
                                                             Height: =20
-                                                            PaddingTop: =2
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Start
+                                                            PaddingTop: =2
+                                                            Size: =12
+                                                            Text: ="Model"
+                                                            VerticalAlign: =VerticalAlign.Top
+                                                            Width: =96
+                                                            Wrap: =false
                                                       - txtDevModel:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: =Coalesce(ThisItem.Model, "Not recorded")
                                                             AccessibleLabel: ="Model " & Self.Text
-                                                            Size: =14
-                                                            Color: =If(IsBlank(ThisItem.Model), nfColorMuted, nfColorText)
-                                                            Wrap: =true
+                                                            AlignInContainer: =AlignInContainer.Start
                                                             AutoHeight: =true
-                                                            PaddingTop: =0
+                                                            Color: =If(IsBlank(ThisItem.Model), nfColorMuted, nfColorText)
+                                                            FillPortions: =1
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =1
-                                                            AlignInContainer: =AlignInContainer.Start
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =Coalesce(ThisItem.Model, "Not recorded")
                                                 - conDevRowSerial:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
-                                                      LayoutAlignItems: =LayoutAlignItems.Start
-                                                      LayoutGap: =12
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
                                                       FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
                                                       Height: =Max(20, txtDevSerial.Height)
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =12
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                                     Children:
                                                       - txtDevSerialLabel:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: ="Serial number"
                                                             AccessibleLabel: ="Serial number"
-                                                            Size: =12
-                                                            FontWeight: =FontWeight.Semibold
+                                                            AlignInContainer: =AlignInContainer.Start
                                                             Color: =nfColorMuted
-                                                            VerticalAlign: =VerticalAlign.Top
-                                                            Wrap: =false
-                                                            Width: =96
+                                                            FontWeight: =FontWeight.Semibold
                                                             Height: =20
-                                                            PaddingTop: =2
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Start
+                                                            PaddingTop: =2
+                                                            Size: =12
+                                                            Text: ="Serial number"
+                                                            VerticalAlign: =VerticalAlign.Top
+                                                            Width: =96
+                                                            Wrap: =false
                                                       - txtDevSerial:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: =Coalesce(ThisItem.SerialNumber, "Not recorded")
                                                             AccessibleLabel: ="Serial number " & Self.Text
-                                                            Size: =14
-                                                            Color: =If(IsBlank(ThisItem.SerialNumber), nfColorMuted, nfColorText)
-                                                            Wrap: =true
+                                                            AlignInContainer: =AlignInContainer.Start
                                                             AutoHeight: =true
-                                                            PaddingTop: =0
+                                                            Color: =If(IsBlank(ThisItem.SerialNumber), nfColorMuted, nfColorText)
+                                                            FillPortions: =1
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =1
-                                                            AlignInContainer: =AlignInContainer.Start
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =Coalesce(ThisItem.SerialNumber, "Not recorded")
                                                 - conDevRowPurchased:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
-                                                      LayoutAlignItems: =LayoutAlignItems.Start
-                                                      LayoutGap: =12
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
                                                       FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
                                                       Height: =Max(20, txtDevPurchased.Height)
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =12
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                                     Children:
                                                       - txtDevPurchasedLabel:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: ="Purchased"
                                                             AccessibleLabel: ="Purchased"
-                                                            Size: =12
-                                                            FontWeight: =FontWeight.Semibold
+                                                            AlignInContainer: =AlignInContainer.Start
                                                             Color: =nfColorMuted
-                                                            VerticalAlign: =VerticalAlign.Top
-                                                            Wrap: =false
-                                                            Width: =96
+                                                            FontWeight: =FontWeight.Semibold
                                                             Height: =20
-                                                            PaddingTop: =2
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Start
+                                                            PaddingTop: =2
+                                                            Size: =12
+                                                            Text: ="Purchased"
+                                                            VerticalAlign: =VerticalAlign.Top
+                                                            Width: =96
+                                                            Wrap: =false
                                                       - txtDevPurchased:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: =If(IsBlank(ThisItem.PurchaseDate), "Not recorded", Text(ThisItem.PurchaseDate, "mmm d, yyyy"))
                                                             AccessibleLabel: ="Purchased " & Self.Text
-                                                            Size: =14
-                                                            Color: =If(IsBlank(ThisItem.PurchaseDate), nfColorMuted, nfColorText)
-                                                            Wrap: =true
+                                                            AlignInContainer: =AlignInContainer.Start
                                                             AutoHeight: =true
-                                                            PaddingTop: =0
+                                                            Color: =If(IsBlank(ThisItem.PurchaseDate), nfColorMuted, nfColorText)
+                                                            FillPortions: =1
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =1
-                                                            AlignInContainer: =AlignInContainer.Start
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =If(IsBlank(ThisItem.PurchaseDate), "Not recorded", Text(ThisItem.PurchaseDate, "mmm d, yyyy"))
                                           - conDevWarranty:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
-                                                LayoutDirection: =LayoutDirection.Vertical
-                                                LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                LayoutGap: =8
-                                                LayoutMinWidth: =0
-                                                LayoutMinHeight: =0
                                                 FillPortions: =0
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                Height: =18 + 8 + If(conDevBarTrack.Visible, 8 + 8, 0) + If(txtDevWarrantyExpired.Visible, txtDevWarrantyExpired.Height, txtDevWarrantyText.Height)
+                                                Height: =24 + 8 + If(conDevBarTrack.Visible, 8 + 8, 0) + If(txtDevWarrantyExpired.Visible, txtDevWarrantyExpired.Height, txtDevWarrantyText.Height)
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =8
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                               Children:
                                                 - conDevWarrantyHead:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
-                                                      LayoutAlignItems: =LayoutAlignItems.Center
-                                                      LayoutGap: =8
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
                                                       FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      Height: =18
+                                                      Height: =24
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =8
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                                     Children:
                                                       - txtDevWarrantyLabel:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: ="Warranty"
                                                             AccessibleLabel: ="Warranty"
-                                                            Size: =12
-                                                            FontWeight: =FontWeight.Semibold
+                                                            AlignInContainer: =AlignInContainer.Center
                                                             Color: =nfColorMuted
-                                                            Wrap: =false
+                                                            FillPortions: =1
+                                                            FontWeight: =FontWeight.Semibold
                                                             Height: =18
                                                             LayoutMinWidth: =0
-                                                            PaddingTop: =0
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =1
-                                                            AlignInContainer: =AlignInContainer.Center
+                                                            PaddingTop: =0
+                                                            Size: =12
+                                                            Text: ="Warranty"
+                                                            Wrap: =false
                                                       - txtDevWarrantyPct:
                                                           Control: ModernText
                                                           Properties:
-                                                            Text: |-
-                                                              =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
-                                                                With({total: If(IsBlank(wEnd) || IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: If(IsBlank(wEnd), 0, DateDiff(Today(), wEnd, TimeUnit.Days))},
-                                                                  If(total > 0 && left >= 0, Text(RoundDown(Max(0, Min(1, left / total)) * 100, 0)) & "% left", "")))
                                                             AccessibleLabel: ="Warranty " & Self.Text
-                                                            Size: =12
-                                                            FontWeight: =FontWeight.Semibold
+                                                            Align: =Align.Right
+                                                            AlignInContainer: =AlignInContainer.Center
                                                             Color: |-
                                                               =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
                                                                 With({total: If(IsBlank(wEnd) || IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: If(IsBlank(wEnd), 0, DateDiff(Today(), wEnd, TimeUnit.Days))},
                                                                   If(total > 0 && left / total > 0.25, nfColorSuccessFg, nfColorWarningFg)))
-                                                            Align: =Align.Right
-                                                            Wrap: =false
-                                                            Width: =72
+                                                            FontWeight: =FontWeight.Semibold
                                                             Height: =18
-                                                            PaddingTop: =0
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Center
+                                                            PaddingTop: =0
+                                                            Size: =12
+                                                            Text: |-
+                                                              =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
+                                                                With({total: If(IsBlank(wEnd) || IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: If(IsBlank(wEnd), 0, DateDiff(Today(), wEnd, TimeUnit.Days))},
+                                                                  If(total > 0 && left >= 0, Text(RoundDown(Max(0, Min(1, left / total)) * 100, 0)) & "% left", "")))
                                                             Visible: |-
                                                               =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
                                                                 !IsBlank(wEnd) && !IsBlank(wStart) && DateDiff(wStart, wEnd, TimeUnit.Days) > 0 && DateDiff(Today(), wEnd, TimeUnit.Days) >= 0)
+                                                            Width: =72
+                                                            Wrap: =false
+                                                      - bdgDevWarranty:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: |-
+                                                              ="Warranty status " & With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
+                                                                If(IsBlank(wEnd), "No warranty date",
+                                                                  With({total: If(IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: DateDiff(Today(), wEnd, TimeUnit.Days)},
+                                                                    If(left < 0, "Warranty expired", left <= 30 || (total > 0 && left / total <= 0.25), "Expiring soon", "In warranty"))))
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: |-
+                                                              =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
+                                                                If(IsBlank(wEnd), nfColorNeutralFg,
+                                                                  With({total: If(IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: DateDiff(Today(), wEnd, TimeUnit.Days)},
+                                                                    If(left < 0, nfColorDangerFg, left <= 30 || (total > 0 && left / total <= 0.25), nfColorWarningFg, nfColorSuccessFg))))
+                                                            Content: |-
+                                                              =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
+                                                                If(IsBlank(wEnd), "No warranty date",
+                                                                  With({total: If(IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: DateDiff(Today(), wEnd, TimeUnit.Days)},
+                                                                    If(left < 0, "Warranty expired", left <= 30 || (total > 0 && left / total <= 0.25), "Expiring soon", "In warranty"))))
+                                                            Fill: |-
+                                                              =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
+                                                                If(IsBlank(wEnd), nfColorNeutralBg,
+                                                                  With({total: If(IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: DateDiff(Today(), wEnd, TimeUnit.Days)},
+                                                                    If(left < 0, nfColorDangerBg, left <= 30 || (total > 0 && left / total <= 0.25), nfColorWarningBg, nfColorSuccessBg))))
+                                                            FillPortions: =0
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =10
+                                                            PaddingRight: =10
+                                                            PaddingTop: =0
+                                                            Shape: =BadgeShape.Circular
+                                                            Size: =12
+                                                            Width: =136
                                                 - conDevBarTrack:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
-                                                      LayoutDirection: =LayoutDirection.Horizontal
-                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                      LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                      LayoutGap: =0
-                                                      LayoutMinWidth: =0
-                                                      LayoutMinHeight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      Height: =8
                                                       Fill: =nfColorNeutralBg
-                                                      RadiusTopLeft: =4
-                                                      RadiusTopRight: =4
-                                                      RadiusBottomLeft: =4
-                                                      RadiusBottomRight: =4
+                                                      FillPortions: =0
+                                                      Height: =8
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
                                                       Visible: |-
                                                         =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
                                                           !IsBlank(wEnd) && !IsBlank(wStart) && DateDiff(wStart, wEnd, TimeUnit.Days) > 0)
@@ -1021,28 +829,37 @@ Screens:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
-                                                            LayoutMinWidth: =0
-                                                            LayoutMinHeight: =0
-                                                            FillPortions: =0
-                                                            AlignInContainer: =AlignInContainer.Stretch
-                                                            Width: |-
-                                                              =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
-                                                                With({total: If(IsBlank(wEnd) || IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: If(IsBlank(wEnd), 0, DateDiff(Today(), wEnd, TimeUnit.Days))},
-                                                                  Parent.Width * If(total > 0, Max(0, Min(1, left / total)), 0)))
                                                             Fill: |-
                                                               =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
                                                                 With({total: If(IsBlank(wEnd) || IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: If(IsBlank(wEnd), 0, DateDiff(Today(), wEnd, TimeUnit.Days))},
                                                                   If(total > 0 && left / total > 0.25, nfColorSuccessFg, nfColorWarningFg)))
-                                                            RadiusTopLeft: =4
-                                                            RadiusTopRight: =4
-                                                            RadiusBottomLeft: =4
-                                                            RadiusBottomRight: =4
+                                                            FillPortions: =0
+                                                            LayoutDirection: =LayoutDirection.Horizontal
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
                                                             Visible: |-
                                                               =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
                                                                 !IsBlank(wEnd) && !IsBlank(wStart) && DateDiff(wStart, wEnd, TimeUnit.Days) > 0 && DateDiff(Today(), wEnd, TimeUnit.Days) > 0)
+                                                            Width: |-
+                                                              =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
+                                                                With({total: If(IsBlank(wEnd) || IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: If(IsBlank(wEnd), 0, DateDiff(Today(), wEnd, TimeUnit.Days))},
+                                                                  Parent.Width * If(total > 0, Max(0, Min(1, left / total)), 0)))
                                                 - txtDevWarrantyText:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: ="Warranty, " & Self.Text
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      AutoHeight: =true
+                                                      Color: |-
+                                                        =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
+                                                          If(IsBlank(wEnd), nfColorMuted,
+                                                            With({total: If(IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: DateDiff(Today(), wEnd, TimeUnit.Days)},
+                                                              If(left <= 30 || (total > 0 && left / total <= 0.25), nfColorWarningFg, nfColorMuted))))
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =13
                                                       Text: |-
                                                         =With({wEnd: ThisItem.WarrantyExpires},
                                                           If(IsBlank(wEnd), "No warranty date",
@@ -1051,338 +868,302 @@ Screens:
                                                                 With({months: RoundDown(left / 30.4375, 0)},
                                                                   If(months >= 1, months & If(months = 1, " month", " months"), left & If(left = 1, " day", " days")) &
                                                                   " remaining · until " & Text(wEnd, "mmm d, yyyy"))))))
-                                                      AccessibleLabel: ="Warranty, " & Self.Text
-                                                      Size: =13
-                                                      Color: |-
-                                                        =With({wEnd: ThisItem.WarrantyExpires, wStart: ThisItem.PurchaseDate},
-                                                          If(IsBlank(wEnd), nfColorMuted,
-                                                            With({total: If(IsBlank(wStart), 0, DateDiff(wStart, wEnd, TimeUnit.Days)), left: DateDiff(Today(), wEnd, TimeUnit.Days)},
-                                                              If(left <= 30 || (total > 0 && left / total <= 0.25), nfColorWarningFg, nfColorMuted))))
-                                                      Wrap: =true
-                                                      AutoHeight: =true
-                                                      PaddingTop: =0
-                                                      PaddingBottom: =0
-                                                      PaddingLeft: =0
-                                                      PaddingRight: =0
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
                                                       Visible: =IsBlank(ThisItem.WarrantyExpires) || DateDiff(Today(), ThisItem.WarrantyExpires, TimeUnit.Days) >= 0
                                                 - txtDevWarrantyExpired:
                                                     Control: ModernText
                                                     Properties:
-                                                      Text: ="Warranty expired " & Text(ThisItem.WarrantyExpires, "mmm d, yyyy")
                                                       AccessibleLabel: =Self.Text
-                                                      Size: =13
-                                                      FontWeight: =FontWeight.Semibold
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      AutoHeight: =true
                                                       Color: =nfColorDangerFg
                                                       Fill: =nfColorDangerBg
-                                                      Wrap: =true
-                                                      AutoHeight: =true
-                                                      PaddingTop: =6
+                                                      FontWeight: =FontWeight.Semibold
                                                       PaddingBottom: =6
                                                       PaddingLeft: =10
                                                       PaddingRight: =10
-                                                      RadiusTopLeft: =8
-                                                      RadiusTopRight: =8
-                                                      RadiusBottomLeft: =8
-                                                      RadiusBottomRight: =8
-                                                      FillPortions: =0
-                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      PaddingTop: =6
+                                                      RadiusBottomLeft: =nfRadiusInner
+                                                      RadiusBottomRight: =nfRadiusInner
+                                                      RadiusTopLeft: =nfRadiusInner
+                                                      RadiusTopRight: =nfRadiusInner
+                                                      Size: =13
+                                                      Text: ="Warranty expired " & Text(ThisItem.WarrantyExpires, "mmm d, yyyy")
                                                       Visible: =!IsBlank(ThisItem.WarrantyExpires) && DateDiff(Today(), ThisItem.WarrantyExpires, TimeUnit.Days) < 0
                                     - btnDevReport:
                                         Control: ModernButton
                                         Properties:
-                                          Text: ="Report a problem"
+                                          AccessibleLabel: ="Report a problem with device " & ThisItem.Title
+                                          AlignInContainer: =AlignInContainer.Stretch
                                           Appearance: =ButtonAppearance.Outline
                                           BasePaletteColor: =nfColorSky
                                           Color: =nfColorSky
                                           FontWeight: =FontWeight.Semibold
-                                          AccessibleLabel: ="Report a problem with device " & ThisItem.Title
-                                          Width: =Parent.Width
                                           Height: =44
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Stretch
                                           OnSelect: |-
                                             =Set(gblTicketPrefill, {Category: 'IT Category'.Hardware, AssetTag: ThisItem.Title, Source: "My Devices"});
                                             Navigate(NewTicketScreen, ScreenTransition.None)
+                                          Text: ="Report a problem"
+                                          Width: =Parent.Width
                         - conDevEmpty:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Vertical
-                              LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutGap: =12
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                              FillPortions: =0
                               AlignInContainer: =AlignInContainer.Center
-                              Width: =Min(560, Parent.Width)
-                              Height: =32 + 56 + 12 + txtDevEmptyTitle.Height + 12 + txtDevEmptyMessage.Height + 12 + 44 + 32
-                              Fill: =nfColorSurface
                               BorderColor: =nfColorBorder
                               BorderThickness: =1
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
                               DropShadow: =DropShadow.Semilight
-                              PaddingTop: =32
+                              Fill: =nfColorSurface
+                              FillPortions: =0
+                              Height: =32 + 56 + 12 + txtDevEmptyTitle.Height + 12 + txtDevEmptyMessage.Height + 12 + 44 + 32
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =12
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
                               PaddingBottom: =32
                               PaddingLeft: =24
                               PaddingRight: =24
+                              PaddingTop: =32
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
                               Visible: =IsEmpty(colMyAssets)
+                              Width: =Min(560, Parent.Width)
                             Children:
                               - conDevEmptyIcon:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    LayoutDirection: =LayoutDirection.Horizontal
-                                    LayoutAlignItems: =LayoutAlignItems.Center
-                                    LayoutJustifyContent: =LayoutJustifyContent.Center
-                                    LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
-                                    FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
-                                    Width: =56
-                                    Height: =56
                                     Fill: =nfColorInfoBg
-                                    RadiusTopLeft: =28
-                                    RadiusTopRight: =28
+                                    FillPortions: =0
+                                    Height: =56
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
                                     RadiusBottomLeft: =28
                                     RadiusBottomRight: =28
+                                    RadiusTopLeft: =28
+                                    RadiusTopRight: =28
+                                    Width: =56
                                   Children:
                                     - icoDevEmpty:
                                         Control: ModernIcon
                                         Properties:
+                                          AccessibleLabel: ="No devices"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =28
                                           Icon: ="Laptop"
                                           IconColor: =nfColorInfoFg
                                           Width: =28
-                                          Height: =28
-                                          FillPortions: =0
-                                          AlignInContainer: =AlignInContainer.Center
-                                          AccessibleLabel: ="No devices"
                               - txtDevEmptyTitle:
                                   Control: ModernText
                                   Properties:
-                                    Text: ="No devices are assigned to you"
                                     AccessibleLabel: =Self.Text
-                                    Size: =20
-                                    FontWeight: =FontWeight.Semibold
-                                    Color: =nfColorText
                                     Align: =Align.Center
-                                    Wrap: =true
+                                    AlignInContainer: =AlignInContainer.Stretch
                                     AutoHeight: =true
-                                    PaddingTop: =0
+                                    Color: =nfColorText
+                                    FontWeight: =FontWeight.Semibold
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
+                                    PaddingTop: =0
+                                    Size: =20
+                                    Text: ="No devices are assigned to you"
                               - txtDevEmptyMessage:
                                   Control: ModernText
                                   Properties:
-                                    Text: ="If this is wrong, raise a ticket."
                                     AccessibleLabel: =Self.Text
-                                    Size: =14
-                                    Color: =nfColorMuted
                                     Align: =Align.Center
-                                    Wrap: =true
+                                    AlignInContainer: =AlignInContainer.Stretch
                                     AutoHeight: =true
-                                    PaddingTop: =0
+                                    Color: =nfColorMuted
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Stretch
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: ="If this is wrong, raise a ticket."
                               - btnDevEmptyNewTicket:
                                   Control: ModernButton
                                   Properties:
-                                    Text: ="New ticket"
-                                    Icon: ="Add"
-                                    Layout: =ButtonLayout.IconBefore
-                                    Appearance: =ButtonAppearance.Primary
+                                    AccessibleLabel: ="Raise a new ticket"
+                                    AlignInContainer: =AlignInContainer.Center
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
-                                    AccessibleLabel: ="Raise a new ticket"
-                                    Width: =160
                                     Height: =44
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
+                                    Icon: ="Add"
                                     OnSelect: |-
                                       =Set(gblTicketPrefill, Blank());
                                       Navigate(NewTicketScreen, ScreenTransition.None)
+                                    Text: ="New ticket"
+                                    Width: =160
             - conDevGate:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Vertical
-                  LayoutAlignItems: =LayoutAlignItems.Center
-                  LayoutJustifyContent: =LayoutJustifyContent.Center
-                  LayoutGap: =0
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
                   FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
                   Height: =Max(320, MyDevicesScreen.Height - 172)
-                  PaddingTop: =24
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
                   PaddingBottom: =24
                   PaddingLeft: =16
                   PaddingRight: =16
+                  PaddingTop: =24
                   Visible: =IsBlank(gblPortalUser)
                 Children:
                   - conDevGateCard:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
-                        LayoutDirection: =LayoutDirection.Vertical
-                        LayoutAlignItems: =LayoutAlignItems.Stretch
-                        LayoutGap: =12
-                        LayoutMinWidth: =0
-                        LayoutMinHeight: =0
-                        FillPortions: =0
                         AlignInContainer: =AlignInContainer.Center
-                        Width: =Min(440, MyDevicesScreen.Width - 32)
-                        Height: =260
-                        Fill: =nfColorSurface
                         BorderColor: =nfColorBorder
                         BorderThickness: =1
-                        RadiusTopLeft: =14
-                        RadiusTopRight: =14
-                        RadiusBottomLeft: =14
-                        RadiusBottomRight: =14
                         DropShadow: =DropShadow.Regular
-                        PaddingTop: =28
+                        Fill: =nfColorSurface
+                        FillPortions: =0
+                        Height: =260
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =12
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
                         PaddingBottom: =28
                         PaddingLeft: =24
                         PaddingRight: =24
+                        PaddingTop: =28
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        Width: =Min(440, MyDevicesScreen.Width - 32)
                       Children:
                         - conDevGateIcon:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
-                              LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutAlignItems: =LayoutAlignItems.Center
-                              LayoutJustifyContent: =LayoutJustifyContent.Center
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                              FillPortions: =0
                               AlignInContainer: =AlignInContainer.Center
-                              Width: =48
-                              Height: =48
                               Fill: =nfColorInfoBg
-                              RadiusTopLeft: =24
-                              RadiusTopRight: =24
+                              FillPortions: =0
+                              Height: =48
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
                               RadiusBottomLeft: =24
                               RadiusBottomRight: =24
+                              RadiusTopLeft: =24
+                              RadiusTopRight: =24
+                              Width: =48
                             Children:
                               - icoDevGate:
                                   Control: ModernIcon
                                   Properties:
+                                    AccessibleLabel: ="Sign-in required"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Height: =24
                                     Icon: ="Shield"
                                     IconColor: =nfColorInfoFg
                                     Width: =24
-                                    Height: =24
-                                    FillPortions: =0
-                                    AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: ="Sign-in required"
                         - txtDevGateTitle:
                             Control: ModernText
                             Properties:
-                              Text: ="Sign in required"
                               AccessibleLabel: ="Sign in required"
-                              Size: =20
-                              FontWeight: =FontWeight.Semibold
-                              Color: =nfColorText
                               Align: =Align.Center
-                              Wrap: =false
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =nfColorText
+                              FontWeight: =FontWeight.Semibold
                               Height: =30
-                              PaddingTop: =0
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
-                              FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
+                              PaddingTop: =0
+                              Size: =20
+                              Text: ="Sign in required"
+                              Wrap: =false
                         - txtDevGateMessage:
                             Control: ModernText
                             Properties:
-                              Text: ="Verify your access on the sign-in page to use this page."
                               AccessibleLabel: =Self.Text
-                              Size: =14
-                              Color: =nfColorMuted
                               Align: =Align.Center
-                              Wrap: =true
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =nfColorMuted
                               Height: =42
-                              PaddingTop: =0
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
-                              FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
+                              PaddingTop: =0
+                              Size: =14
+                              Text: ="Verify your access on the sign-in page to use this page."
                         - btnDevGateSignIn:
                             Control: ModernButton
                             Properties:
-                              Text: ="Go to sign-in"
-                              Appearance: =ButtonAppearance.Primary
+                              AccessibleLabel: ="Go to the sign-in page"
+                              AlignInContainer: =AlignInContainer.Stretch
                               BasePaletteColor: =nfColorSky
                               Color: =RGBA(255, 255, 255, 1)
                               FontWeight: =FontWeight.Semibold
-                              AccessibleLabel: ="Go to the sign-in page"
-                              Width: =Parent.Width
                               Height: =44
-                              FillPortions: =0
-                              AlignInContainer: =AlignInContainer.Stretch
                               OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                              Text: ="Go to sign-in"
+                              Width: =Parent.Width
             - conDevFooter:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
-                  LayoutDirection: =LayoutDirection.Horizontal
-                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                  LayoutAlignItems: =LayoutAlignItems.Center
-                  LayoutGap: =16
-                  LayoutMinWidth: =0
-                  LayoutMinHeight: =0
-                  FillPortions: =0
-                  AlignInContainer: =AlignInContainer.Stretch
-                  Height: =56
                   Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
                   PaddingLeft: =If(MyDevicesScreen.Width >= 960, 40, 16)
                   PaddingRight: =If(MyDevicesScreen.Width >= 960, 40, 16)
                 Children:
                   - txtDevCopyright:
                       Control: ModernText
                       Properties:
-                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
                         AccessibleLabel: =Self.Text
-                        Size: =12
+                        AlignInContainer: =AlignInContainer.Center
                         Color: =nfColorFooterText
-                        Wrap: =false
+                        FillPortions: =1
                         Height: =20
                         LayoutMinWidth: =0
-                        PaddingTop: =0
                         PaddingBottom: =0
                         PaddingLeft: =0
                         PaddingRight: =0
-                        FillPortions: =1
-                        AlignInContainer: =AlignInContainer.Center
+                        PaddingTop: =0
+                        Size: =12
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Wrap: =false
                   - txtDevFooterContact:
                       Control: ModernText
                       Properties:
-                        Text: |-
-                          =If(IsBlank(nfPrimaryContact), "",
-                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
                         AccessibleLabel: =Self.Text
-                        Size: =12
-                        Color: =nfColorFooterText
                         Align: =Align.Right
-                        Wrap: =false
-                        Width: =380
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
                         Height: =20
-                        PaddingTop: =0
                         PaddingBottom: =0
                         PaddingLeft: =0
                         PaddingRight: =0
-                        FillPortions: =0
-                        AlignInContainer: =AlignInContainer.Center
+                        PaddingTop: =0
+                        Size: =12
+                        Text: |-
+                          =If(IsBlank(nfPrimaryContact), "",
+                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
                         Visible: =MyDevicesScreen.Width >= 760 && !IsBlank(nfPrimaryContact)
+                        Width: =380
+                        Wrap: =false
