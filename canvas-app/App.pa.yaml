@@ -36,5 +36,5 @@ App:
       );
       nfServicesWithIssues = Filter('IT Services', 'Service State' <> 'Service State (IT Services)'.Operational);
       nfMyAssets = Filter('IT Hardware Assets', AssignedToEmail = nfMyEmail);
-    StartScreen: =Screen1
+    StartScreen: =LoginScreen
     Theme: =PowerAppsTheme

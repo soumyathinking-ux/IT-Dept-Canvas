@@ -4,6 +4,7 @@ Screens:
       Fill: =nfColorPage
       LoadingSpinner: =LoadingSpinner.Data
       LoadingSpinnerColor: =nfColorSky
+      OnVisible: =ClearCollect(colMyAssets, nfMyAssets)
     Children:
       - conDevRoot:
           Control: GroupContainer
@@ -128,6 +129,7 @@ Screens:
                               - imgDevAvatar:
                                   Control: Image
                                   Properties:
+                                    TabIndex: =0
                                     Image: =User().Image
                                     ImagePosition: =ImagePosition.Fill
                                     AccessibleLabel: ="Profile photo of " & User().FullName
@@ -182,7 +184,7 @@ Screens:
                                       Set(gblTicketPrefill, Blank());
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
-                                      Navigate(Screen1, ScreenTransition.Fade)
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
                               - btnDevSignIn:
                                   Control: ModernButton
                                   Properties:
@@ -197,7 +199,7 @@ Screens:
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     Visible: =IsBlank(gblPortalUser)
-                                    OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
                   - conDevNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
@@ -410,7 +412,7 @@ Screens:
                               PaddingLeft: =8
                               PaddingRight: =8
                               Height: =conDevChips.Height + 8 + txtDevSummaryCaption.Height
-                              Visible: =!IsEmpty(nfMyAssets)
+                              Visible: =!IsEmpty(colMyAssets)
                             Children:
                               - conDevChips:
                                   Control: GroupContainer
@@ -455,12 +457,12 @@ Screens:
                                                 Height: =16
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: =""
+                                                AccessibleLabel: ="All devices"
                                           - txtDevChipAll:
                                               Control: ModernText
                                               Properties:
                                                 Text: |-
-                                                  =With({n: CountIf(nfMyAssets, true)},
+                                                  =With({n: CountIf(colMyAssets, true)},
                                                     n & If(n = 1, " device", " devices"))
                                                 AccessibleLabel: =Self.Text & " assigned to you"
                                                 Size: =13
@@ -488,7 +490,7 @@ Screens:
                                           AlignInContainer: =AlignInContainer.Start
                                           Width: =142
                                           Height: =36
-                                          Fill: =If(CountIf(nfMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningBg, nfColorNeutralBg)
+                                          Fill: =If(CountIf(colMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningBg, nfColorNeutralBg)
                                           RadiusTopLeft: =18
                                           RadiusTopRight: =18
                                           RadiusBottomLeft: =18
@@ -500,20 +502,20 @@ Screens:
                                               Control: ModernIcon
                                               Properties:
                                                 Icon: ="Wrench"
-                                                IconColor: =If(CountIf(nfMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningFg, nfColorNeutralFg)
+                                                IconColor: =If(CountIf(colMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningFg, nfColorNeutralFg)
                                                 Width: =16
                                                 Height: =16
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: =""
+                                                AccessibleLabel: ="In repair"
                                           - txtDevChipRepair:
                                               Control: ModernText
                                               Properties:
-                                                Text: =CountIf(nfMyAssets, AssetStatus.Value = "In Repair") & " in repair"
+                                                Text: =CountIf(colMyAssets, AssetStatus.Value = "In Repair") & " in repair"
                                                 AccessibleLabel: =Self.Text
                                                 Size: =13
                                                 FontWeight: =FontWeight.Semibold
-                                                Color: =If(CountIf(nfMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningFg, nfColorNeutralFg)
+                                                Color: =If(CountIf(colMyAssets, AssetStatus.Value = "In Repair") > 0, nfColorWarningFg, nfColorNeutralFg)
                                                 Wrap: =false
                                                 Width: =96
                                                 Height: =20
@@ -536,7 +538,7 @@ Screens:
                                           AlignInContainer: =AlignInContainer.Start
                                           Width: =206
                                           Height: =36
-                                          Fill: =If(CountIf(nfMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerBg, nfColorNeutralBg)
+                                          Fill: =If(CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerBg, nfColorNeutralBg)
                                           RadiusTopLeft: =18
                                           RadiusTopRight: =18
                                           RadiusBottomLeft: =18
@@ -548,22 +550,22 @@ Screens:
                                               Control: ModernIcon
                                               Properties:
                                                 Icon: ="Warning"
-                                                IconColor: =If(CountIf(nfMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerFg, nfColorNeutralFg)
+                                                IconColor: =If(CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerFg, nfColorNeutralFg)
                                                 Width: =16
                                                 Height: =16
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: =""
+                                                AccessibleLabel: ="Warranty expired"
                                           - txtDevChipExpired:
                                               Control: ModernText
                                               Properties:
                                                 Text: |-
-                                                  =With({n: CountIf(nfMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today())},
+                                                  =With({n: CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today())},
                                                     n & If(n = 1, " warranty expired", " warranties expired"))
                                                 AccessibleLabel: =Self.Text
                                                 Size: =13
                                                 FontWeight: =FontWeight.Semibold
-                                                Color: =If(CountIf(nfMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerFg, nfColorNeutralFg)
+                                                Color: =If(CountIf(colMyAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today()) > 0, nfColorDangerFg, nfColorNeutralFg)
                                                 Wrap: =false
                                                 Width: =160
                                                 Height: =20
@@ -592,18 +594,19 @@ Screens:
                             Control: Gallery
                             Variant: Vertical
                             Properties:
-                              Items: =Sort(nfMyAssets, Coalesce(DeviceType.Value, "~") & "|" & Title, SortOrder.Ascending)
+                              TabIndex: =0
+                              Items: =Sort(colMyAssets, Coalesce(DeviceType.Value, "~") & "|" & Title, SortOrder.Ascending)
                               WrapCount: =If(MyDevicesScreen.Width >= 1200, 3, MyDevicesScreen.Width >= 760, 2, 1)
                               TemplateSize: =If(MyDevicesScreen.Width >= 760, 360, 400)
                               TemplatePadding: =8
                               Height: |-
-                                =With({n: CountIf(nfMyAssets, true), cols: If(MyDevicesScreen.Width >= 1200, 3, MyDevicesScreen.Width >= 760, 2, 1)},
+                                =With({n: CountIf(colMyAssets, true), cols: If(MyDevicesScreen.Width >= 1200, 3, MyDevicesScreen.Width >= 760, 2, 1)},
                                   Min(RoundUp(n / cols, 0), If(cols = 3, 7, cols = 2, 10, 20)) * (If(MyDevicesScreen.Width >= 760, 360, 400) + 8) + 8)
                               ShowScrollbar: =true
                               AccessibleLabel: ="Devices assigned to you, sorted by device type then asset tag"
                               FillPortions: =0
                               AlignInContainer: =AlignInContainer.Stretch
-                              Visible: =!IsEmpty(nfMyAssets)
+                              Visible: =!IsEmpty(colMyAssets)
                             Children:
                               - conDevCard:
                                   Control: GroupContainer
@@ -690,7 +693,7 @@ Screens:
                                                             Height: =22
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: ="Device type " & Coalesce(ThisItem.DeviceType.Value, "unknown")
                                                 - conDevTitleCol:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
@@ -1127,7 +1130,7 @@ Screens:
                               PaddingBottom: =32
                               PaddingLeft: =24
                               PaddingRight: =24
-                              Visible: =IsEmpty(nfMyAssets)
+                              Visible: =IsEmpty(colMyAssets)
                             Children:
                               - conDevEmptyIcon:
                                   Control: GroupContainer
@@ -1157,7 +1160,7 @@ Screens:
                                           Height: =28
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Center
-                                          AccessibleLabel: =""
+                                          AccessibleLabel: ="No devices"
                               - txtDevEmptyTitle:
                                   Control: ModernText
                                   Properties:
@@ -1282,7 +1285,7 @@ Screens:
                                     Height: =24
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: =""
+                                    AccessibleLabel: ="Sign-in required"
                         - txtDevGateTitle:
                             Control: ModernText
                             Properties:
@@ -1329,7 +1332,7 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               AlignInContainer: =AlignInContainer.Stretch
-                              OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                              OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
             - conDevFooter:
                 Control: GroupContainer
                 Variant: AutoLayout

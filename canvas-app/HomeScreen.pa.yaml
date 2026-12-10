@@ -4,6 +4,9 @@ Screens:
       Fill: =nfColorPage
       LoadingSpinner: =LoadingSpinner.Data
       LoadingSpinnerColor: =nfColorSky
+      OnVisible: |-
+        =ClearCollect(colAnnouncements, nfActiveAnnouncements);
+        ClearCollect(colMyAssets, nfMyAssets)
     Children:
       - conHomeRoot:
           Control: GroupContainer
@@ -94,6 +97,7 @@ Screens:
                               - txtHomeBrand:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Text: ="IT Service Desk"
                                     Size: =19
                                     FontWeight: =FontWeight.Bold
@@ -126,6 +130,7 @@ Screens:
                               - imgHomeAvatar:
                                   Control: Image
                                   Properties:
+                                    TabIndex: =0
                                     Image: =User().Image
                                     ImagePosition: =ImagePosition.Fill
                                     AccessibleLabel: ="Profile photo of " & User().FullName
@@ -141,6 +146,7 @@ Screens:
                               - txtHomeUserName:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
                                     Size: =14
                                     FontWeight: =FontWeight.Semibold
@@ -178,7 +184,7 @@ Screens:
                                       Set(gblTicketPrefill, Blank());
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
-                                      Navigate(Screen1, ScreenTransition.Fade)
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
                               - btnHomeSignIn:
                                   Control: ModernButton
                                   Properties:
@@ -193,7 +199,7 @@ Screens:
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     Visible: =IsBlank(gblPortalUser)
-                                    OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
                   - conHomeNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
@@ -227,6 +233,7 @@ Screens:
                                   Properties:
                                     Text: =If(HomeScreen.Width >= 960, "Home", "")
                                     Icon: =If(HomeScreen.Width >= 960, "", "Home")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Primary
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
@@ -243,6 +250,7 @@ Screens:
                                   Properties:
                                     Text: =If(HomeScreen.Width >= 960, "My Tickets", "")
                                     Icon: =If(HomeScreen.Width >= 960, "", "TicketDiagonal")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="My Tickets"
@@ -257,6 +265,7 @@ Screens:
                                   Properties:
                                     Text: =If(HomeScreen.Width >= 960, "Knowledge Base", "")
                                     Icon: =If(HomeScreen.Width >= 960, "", "BookOpen")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="Knowledge Base"
@@ -270,6 +279,7 @@ Screens:
                                   Properties:
                                     Text: =If(HomeScreen.Width >= 960, "Service Status", "")
                                     Icon: =If(HomeScreen.Width >= 960, "", "Pulse")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="Service Status"
@@ -283,6 +293,7 @@ Screens:
                                   Properties:
                                     Text: =If(HomeScreen.Width >= 960, "My Devices", "")
                                     Icon: =If(HomeScreen.Width >= 960, "", "Laptop")
+                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="My Devices"
@@ -359,9 +370,10 @@ Screens:
                               - imgHomeBanner:
                                   Control: Image
                                   Properties:
+                                    TabIndex: =0
                                     Image: ="https://cdn.hubblecontent.osi.office.net/m365content/publish/25474d7b-2fd0-4f14-b751-5d4e3c787e97/thumbnails/xlarge.jpg"
                                     ImagePosition: =ImagePosition.Fill
-                                    AccessibleLabel: =""
+                                    AccessibleLabel: ="IT service desk banner"
                                     X: =0
                                     Y: =0
                                     Width: =Parent.Width
@@ -397,6 +409,7 @@ Screens:
                                     - txtHomeEyebrow:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Text: ="IT SERVICE DESK · ACCESS VERIFIED"
                                           Size: =12
                                           FontWeight: =FontWeight.Semibold
@@ -412,6 +425,7 @@ Screens:
                                     - txtHomeWelcome:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Text: ="Welcome back, " & gblPortalUser.'Full Name'
                                           Size: =If(HomeScreen.Width >= 760, 28, 24)
                                           FontWeight: =FontWeight.Bold
@@ -440,6 +454,7 @@ Screens:
                                           - txtHomeRolePill:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: =Text(gblPortalUser.'Portal Role')
                                                 Size: =12
                                                 FontWeight: =FontWeight.Semibold
@@ -472,6 +487,7 @@ Screens:
                                           - txtHomeJobDept:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: |-
                                                   =With({jobTitle: gblPortalUser.'Job Title', dept: gblPortalUser.Department},
                                                     If(!IsBlank(jobTitle) && !IsBlank(dept), jobTitle & " · " & dept, Coalesce(jobTitle, dept, "")))
@@ -488,6 +504,7 @@ Screens:
                                     - txtHomeAccess:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Text: |-
                                             =If(IsBlank(gblLastSignIn), "Sign-in receipt unavailable",
                                               If(gblLastSignIn.Outcome = 'Outcome (Sign-in Logs)'.Granted, "Access granted", "Access denied") &
@@ -506,6 +523,7 @@ Screens:
                                     - txtHomePrevSignIn:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Text: |-
                                             =With({prevLog: First(Sort(Filter('Sign-in Logs',
                                                 Email = nfMyEmail &&
@@ -536,7 +554,7 @@ Screens:
                               FillPortions: =0
                               AlignInContainer: =AlignInContainer.Stretch
                               Height: |-
-                                =With({annCount: CountRows(nfActiveAnnouncements), cardPad: If(HomeScreen.Width >= 760, 20, 16), rowSize: If(HomeScreen.Width >= 760, 168, 192)},
+                                =With({annCount: CountRows(colAnnouncements), cardPad: If(HomeScreen.Width >= 760, 20, 16), rowSize: If(HomeScreen.Width >= 760, 168, 192)},
                                   2 * cardPad + 32 + 12 + If(annCount = 0, 104,Min(2, annCount) * (rowSize + 6) + 6))
                               Fill: =nfColorSurface
                               BorderColor: =nfColorBorder
@@ -592,10 +610,11 @@ Screens:
                                                 Height: =18
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: =""
+                                                AccessibleLabel: ="Announcements"
                                     - txtHomeAnnHeading:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Text: ="Announcements"
                                           Size: =20
                                           FontWeight: =FontWeight.Semibold
@@ -611,7 +630,8 @@ Screens:
                                     - txtHomeAnnCount:
                                         Control: ModernText
                                         Properties:
-                                          Text: =CountRows(nfActiveAnnouncements) & " active"
+                                          AccessibleLabel: =Self.Text
+                                          Text: =CountRows(colAnnouncements) & " active"
                                           Size: =12
                                           FontWeight: =FontWeight.Semibold
                                           Color: =nfColorInfoFg
@@ -630,20 +650,21 @@ Screens:
                                           RadiusBottomRight: =12
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Center
-                                          Visible: =CountRows(nfActiveAnnouncements) > 0 && HomeScreen.Width >= 480
+                                          Visible: =CountRows(colAnnouncements) > 0 && HomeScreen.Width >= 480
                               - galHomeAnn:
                                   Control: Gallery
                                   Variant: Vertical
                                   Properties:
-                                    Items: =nfActiveAnnouncements
+                                    TabIndex: =0
+                                    Items: =colAnnouncements
                                     TemplateSize: =If(HomeScreen.Width >= 760, 168, 192)
                                     TemplatePadding: =6
-                                    Height: =Min(2, CountRows(nfActiveAnnouncements)) * (If(HomeScreen.Width >= 760, 168, 192) + 6) + 6
+                                    Height: =Min(2, CountRows(colAnnouncements)) * (If(HomeScreen.Width >= 760, 168, 192) + 6) + 6
                                     ShowScrollbar: =true
                                     AccessibleLabel: ="Active IT announcements, pinned first then newest"
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Stretch
-                                    Visible: =CountRows(nfActiveAnnouncements) > 0
+                                    Visible: =CountRows(colAnnouncements) > 0
                                   Children:
                                     - conHomeAnnRow:
                                         Control: GroupContainer
@@ -711,6 +732,7 @@ Screens:
                                                       - txtHomeAnnSeverity:
                                                           Control: ModernText
                                                           Properties:
+                                                            AccessibleLabel: =Self.Text
                                                             Text: =ThisItem.Severity.Value
                                                             Size: =12
                                                             FontWeight: =FontWeight.Semibold
@@ -754,6 +776,7 @@ Screens:
                                                       - txtHomeAnnDate:
                                                           Control: ModernText
                                                           Properties:
+                                                            AccessibleLabel: =Self.Text
                                                             Text: =If(ThisItem.IsPinned && HomeScreen.Width >= 480, "Pinned · ", "") & If(HomeScreen.Width >= 480, "Published ", "") & Text(ThisItem.PublishOn, "mmm d, yyyy")
                                                             Size: =12
                                                             Color: =nfColorMuted
@@ -769,6 +792,7 @@ Screens:
                                                 - txtHomeAnnTitle:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: =ThisItem.Title
                                                       Size: =16
                                                       FontWeight: =FontWeight.Semibold
@@ -784,6 +808,7 @@ Screens:
                                                 - txtHomeAnnBody:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: =PlainText(ThisItem.Body)
                                                       Size: =14
                                                       Color: =nfColorMuted
@@ -816,7 +841,7 @@ Screens:
                                     PaddingBottom: =12
                                     PaddingLeft: =16
                                     PaddingRight: =16
-                                    Visible: =CountRows(nfActiveAnnouncements) = 0
+                                    Visible: =CountRows(colAnnouncements) = 0
                                   Children:
                                     - conHomeAnnEmptyIcon:
                                         Control: GroupContainer
@@ -846,7 +871,7 @@ Screens:
                                                 Height: =22
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: =""
+                                                AccessibleLabel: ="No active announcements"
                                     - conHomeAnnEmptyText:
                                         Control: GroupContainer
                                         Variant: AutoLayout
@@ -863,6 +888,7 @@ Screens:
                                           - txtHomeAnnEmptyTitle:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="No active announcements"
                                                 Size: =14
                                                 FontWeight: =FontWeight.Semibold
@@ -878,6 +904,7 @@ Screens:
                                           - txtHomeAnnEmptyCaption:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="You're all caught up. New IT notices will appear here."
                                                 Size: =12
                                                 Color: =nfColorMuted
@@ -981,10 +1008,11 @@ Screens:
                                                             Height: =24
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: ="Open tickets"
                                                 - txtHomeTileOpenValue:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: |-
                                                         =Text(CountRows(Filter('IT Tickets',
                                                           'Requester Email' = nfMyEmail &&
@@ -1006,6 +1034,7 @@ Screens:
                                           - txtHomeTileOpenLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="My open tickets"
                                                 Size: =13
                                                 FontWeight: =FontWeight.Semibold
@@ -1021,6 +1050,7 @@ Screens:
                                           - txtHomeTileOpenCaption:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="New, In Progress or On Hold"
                                                 Size: =12
                                                 Color: =nfColorMuted
@@ -1098,10 +1128,11 @@ Screens:
                                                             Height: =24
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: ="Resolved tickets"
                                                 - txtHomeTileResolvedValue:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: |-
                                                         =Text(CountRows(Filter('IT Tickets',
                                                           'Requester Email' = nfMyEmail &&
@@ -1123,6 +1154,7 @@ Screens:
                                           - txtHomeTileResolvedLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="Resolved (last 30 days)"
                                                 Size: =13
                                                 FontWeight: =FontWeight.Semibold
@@ -1138,6 +1170,7 @@ Screens:
                                           - txtHomeTileResolvedCaption:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="Resolved or closed in the last 30 days"
                                                 Size: =12
                                                 Color: =nfColorMuted
@@ -1213,7 +1246,7 @@ Screens:
                                                       AlignInContainer: =AlignInContainer.Center
                                                       Width: =44
                                                       Height: =44
-                                                      Fill: =If(CountRows(nfServicesWithIssues) > 0, nfColorWarningBg, nfColorSuccessBg)
+                                                      Fill: =If(CountIf(nfServicesWithIssues, true) > 0, nfColorWarningBg, nfColorSuccessBg)
                                                       RadiusTopLeft: =12
                                                       RadiusTopRight: =12
                                                       RadiusBottomLeft: =12
@@ -1223,16 +1256,17 @@ Screens:
                                                           Control: ModernIcon
                                                           Properties:
                                                             Icon: ="Pulse"
-                                                            IconColor: =If(CountRows(nfServicesWithIssues) > 0, nfColorWarningFg, nfColorSuccessFg)
+                                                            IconColor: =If(CountIf(nfServicesWithIssues, true) > 0, nfColorWarningFg, nfColorSuccessFg)
                                                             Width: =24
                                                             Height: =24
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: ="Services"
                                                 - txtHomeTileSvcValue:
                                                     Control: ModernText
                                                     Properties:
-                                                      Text: =Text(CountRows(nfServicesWithIssues))
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =Text(CountIf(nfServicesWithIssues, true))
                                                       Size: =32
                                                       FontWeight: =FontWeight.Bold
                                                       Color: =nfColorText
@@ -1248,6 +1282,7 @@ Screens:
                                           - txtHomeTileSvcLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="Services with issues"
                                                 Size: =13
                                                 FontWeight: =FontWeight.Semibold
@@ -1263,7 +1298,8 @@ Screens:
                                           - txtHomeTileSvcCaption:
                                               Control: ModernText
                                               Properties:
-                                                Text: =If(CountRows(nfServicesWithIssues) = 0, "All services operational", "Not fully operational right now")
+                                                AccessibleLabel: =Self.Text
+                                                Text: =If(CountIf(nfServicesWithIssues, true) = 0, "All services operational", "Not fully operational right now")
                                                 Size: =12
                                                 Color: =nfColorMuted
                                                 Wrap: =true
@@ -1340,11 +1376,12 @@ Screens:
                                                             Height: =24
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: ="My devices"
                                                 - txtHomeTileDevValue:
                                                     Control: ModernText
                                                     Properties:
-                                                      Text: =Text(CountRows(nfMyAssets))
+                                                      AccessibleLabel: =Self.Text
+                                                      Text: =Text(CountRows(colMyAssets))
                                                       Size: =32
                                                       FontWeight: =FontWeight.Bold
                                                       Color: =nfColorText
@@ -1360,6 +1397,7 @@ Screens:
                                           - txtHomeTileDevLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="My devices"
                                                 Size: =13
                                                 FontWeight: =FontWeight.Semibold
@@ -1375,6 +1413,7 @@ Screens:
                                           - txtHomeTileDevCaption:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="Hardware assigned to you"
                                                 Size: =12
                                                 Color: =nfColorMuted
@@ -1402,6 +1441,7 @@ Screens:
                               - txtHomeQuickHeading:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Text: ="Quick actions"
                                     Size: =20
                                     FontWeight: =FontWeight.Semibold
@@ -1418,6 +1458,7 @@ Screens:
                                   Control: Gallery
                                   Variant: Vertical
                                   Properties:
+                                    TabIndex: =0
                                     Items: |-
                                       =Table(
                                         {Key: "new", Title: "New ticket", Description: "Report an issue or request help", IconName: "Add", ActionText: "Create ticket"},
@@ -1514,10 +1555,11 @@ Screens:
                                                             Height: =24
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: =ThisItem.Title
                                                 - txtHomeQuickTitle:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: =ThisItem.Title
                                                       Size: =16
                                                       FontWeight: =FontWeight.Semibold
@@ -1534,6 +1576,7 @@ Screens:
                                           - txtHomeQuickDesc:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: =ThisItem.Description
                                                 Size: =14
                                                 Color: =nfColorMuted
@@ -1647,10 +1690,11 @@ Screens:
                                                       Height: =18
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="Recent tickets"
                                           - txtHomeTicketsHeading:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="My latest tickets"
                                                 Size: =20
                                                 FontWeight: =FontWeight.Semibold
@@ -1681,6 +1725,7 @@ Screens:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
+                                          TabIndex: =0
                                           Items: =FirstN(Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail), 'Created On', SortOrder.Descending), 5)
                                           TemplateSize: =124
                                           TemplatePadding: =0
@@ -1734,6 +1779,7 @@ Screens:
                                                             - txtHomeTicketMeta:
                                                                 Control: ModernText
                                                                 Properties:
+                                                                  AccessibleLabel: =Self.Text
                                                                   Text: =ThisItem.'Ticket Number' & " · " & Text(ThisItem.'Created On', "mmm d, yyyy")
                                                                   Size: =12
                                                                   Color: =nfColorMuted
@@ -1748,6 +1794,7 @@ Screens:
                                                             - txtHomeTicketTitle:
                                                                 Control: ModernText
                                                                 Properties:
+                                                                  AccessibleLabel: =Self.Text
                                                                   Text: =ThisItem.Title
                                                                   Size: =16
                                                                   FontWeight: =FontWeight.Semibold
@@ -1763,6 +1810,7 @@ Screens:
                                                             - txtHomeTicketStatus:
                                                                 Control: ModernText
                                                                 Properties:
+                                                                  AccessibleLabel: =Self.Text
                                                                   Text: =Text(ThisItem.'Ticket Status')
                                                                   Size: =12
                                                                   FontWeight: =FontWeight.Semibold
@@ -1874,10 +1922,11 @@ Screens:
                                                       Height: =24
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="No tickets"
                                           - txtHomeTicketsEmptyTitle:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="You haven't raised any tickets yet"
                                                 Size: =16
                                                 FontWeight: =FontWeight.Semibold
@@ -1894,6 +1943,7 @@ Screens:
                                           - txtHomeTicketsEmptyCaption:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="When you report a problem or make a request, it will show up here."
                                                 Size: =14
                                                 Color: =nfColorMuted
@@ -1935,7 +1985,7 @@ Screens:
                                     FillPortions: =If(HomeScreen.Width >= 960, 2, 0)
                                     AlignInContainer: =If(HomeScreen.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
                                     Height: |-
-                                      =With({svcCount: CountRows('IT Services'), cardPad: If(HomeScreen.Width >= 760, 20, 16), chipCols: If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1)},
+                                      =With({svcCount: CountIf('IT Services', true), cardPad: If(HomeScreen.Width >= 760, 20, 16), chipCols: If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1)},
                                         2 * cardPad + 32 + 12 + If(HomeScreen.Width >= 480, 60, 80) + 12 +
                                         If(svcCount = 0, 0, Min(4, RoundUp(svcCount / chipCols, 0)) * 76 + 4 + 12) + 44)
                                     Fill: =nfColorSurface
@@ -1992,10 +2042,11 @@ Screens:
                                                       Height: =18
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="Service health"
                                           - txtHomeHealthHeading:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Text: ="Service health"
                                                 Size: =20
                                                 FontWeight: =FontWeight.Semibold
@@ -2022,7 +2073,7 @@ Screens:
                                           AlignInContainer: =AlignInContainer.Stretch
                                           Height: =If(HomeScreen.Width >= 480, 60, 80)
                                           Fill: |-
-                                            =With({issueCount: CountRows(nfServicesWithIssues), majorCount: CountRows(Filter(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage'))},
+                                            =With({issueCount: CountIf(nfServicesWithIssues, true), majorCount: CountIf(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')},
                                               If(issueCount = 0, nfColorSuccessBg, majorCount > 0, nfColorDangerBg, nfColorWarningBg))
                                           RadiusTopLeft: =10
                                           RadiusTopRight: =10
@@ -2036,15 +2087,15 @@ Screens:
                                           - icoHomeHealthSummary:
                                               Control: ModernIcon
                                               Properties:
-                                                Icon: =If(CountRows(nfServicesWithIssues) = 0, "CheckmarkCircle", "Warning")
+                                                Icon: =If(CountIf(nfServicesWithIssues, true) = 0, "CheckmarkCircle", "Warning")
                                                 IconColor: |-
-                                                  =With({issueCount: CountRows(nfServicesWithIssues), majorCount: CountRows(Filter(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage'))},
+                                                  =With({issueCount: CountIf(nfServicesWithIssues, true), majorCount: CountIf(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')},
                                                     If(issueCount = 0, nfColorSuccessFg, majorCount > 0, nfColorDangerFg, nfColorWarningFg))
                                                 Width: =28
                                                 Height: =28
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: =""
+                                                AccessibleLabel: =If(CountIf(nfServicesWithIssues, true) = 0, "All services operational", "Some services have issues")
                                           - conHomeHealthSummaryText:
                                               Control: GroupContainer
                                               Variant: AutoLayout
@@ -2061,14 +2112,15 @@ Screens:
                                                 - txtHomeHealthSummaryTitle:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: |-
-                                                        =With({issueCount: CountRows(nfServicesWithIssues)},
+                                                        =With({issueCount: CountIf(nfServicesWithIssues, true)},
                                                           If(issueCount = 0, "All systems operational",
                                                             issueCount & If(issueCount = 1, " service needs attention", " services need attention")))
                                                       Size: =14
                                                       FontWeight: =FontWeight.Semibold
                                                       Color: |-
-                                                        =With({issueCount: CountRows(nfServicesWithIssues), majorCount: CountRows(Filter(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage'))},
+                                                        =With({issueCount: CountIf(nfServicesWithIssues, true), majorCount: CountIf(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')},
                                                           If(issueCount = 0, nfColorSuccessFg, majorCount > 0, nfColorDangerFg, nfColorWarningFg))
                                                       Wrap: =HomeScreen.Width < 480
                                                       Height: =If(HomeScreen.Width >= 480, 21, 42)
@@ -2081,8 +2133,9 @@ Screens:
                                                 - txtHomeHealthSummaryCaption:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: |-
-                                                        =With({svcCount: CountRows('IT Services')},
+                                                        =With({svcCount: CountIf('IT Services', true)},
                                                           svcCount & If(svcCount = 1, " service monitored", " services monitored"))
                                                       Size: =12
                                                       Color: =nfColorMuted
@@ -2098,16 +2151,17 @@ Screens:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
+                                          TabIndex: =0
                                           Items: =Sort('IT Services', 'Sort Order', SortOrder.Ascending)
                                           WrapCount: =If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1)
                                           TemplateSize: =72
                                           TemplatePadding: =4
-                                          Height: =Min(4, RoundUp(CountRows('IT Services') / If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1), 0)) * 76 + 4
+                                          Height: =Min(4, RoundUp(CountIf('IT Services', true) / If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1), 0)) * 76 + 4
                                           ShowScrollbar: =true
                                           AccessibleLabel: ="IT service health, in service order"
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Stretch
-                                          Visible: =CountRows('IT Services') > 0
+                                          Visible: =CountIf('IT Services', true) > 0
                                         Children:
                                           - conHomeHealthChip:
                                               Control: GroupContainer
@@ -2135,6 +2189,7 @@ Screens:
                                                 - txtHomeHealthChipName:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: =ThisItem.'Service Name'
                                                       Size: =14
                                                       FontWeight: =FontWeight.Semibold
@@ -2150,6 +2205,7 @@ Screens:
                                                 - txtHomeHealthChipState:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Text: =If(IsBlank(ThisItem.'Service State'), "Unknown", Text(ThisItem.'Service State'))
                                                       Size: =12
                                                       FontWeight: =FontWeight.Semibold
@@ -2270,10 +2326,11 @@ Screens:
                                     Height: =24
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: =""
+                                    AccessibleLabel: ="Sign-in required"
                         - txtHomeGateTitle:
                             Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               Text: ="Sign in required"
                               Size: =20
                               FontWeight: =FontWeight.Semibold
@@ -2290,6 +2347,7 @@ Screens:
                         - txtHomeGateMessage:
                             Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               Text: ="Verify your access on the sign-in page to use this page."
                               Size: =14
                               Color: =nfColorMuted
@@ -2315,7 +2373,7 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               AlignInContainer: =AlignInContainer.Stretch
-                              OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                              OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
             - conHomeFooter:
                 Control: GroupContainer
                 Variant: AutoLayout
@@ -2336,6 +2394,7 @@ Screens:
                   - txtHomeCopyright:
                       Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         Text: ="© " & Year(Today()) & " IT Department · Internal use only"
                         Size: =12
                         Color: =nfColorFooterText
@@ -2351,6 +2410,7 @@ Screens:
                   - txtHomeFooterContact:
                       Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         Text: |-
                           =If(IsBlank(nfPrimaryContact), "",
                             "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')

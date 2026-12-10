@@ -1,5 +1,5 @@
 Screens:
-  Screen1:
+  LoginScreen:
     Properties:
       Fill: =RGBA(255, 255, 255, 1)
       LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
@@ -34,8 +34,8 @@ Screens:
                   LayoutMinHeight: =72
                   LayoutMinWidth: =16
                   PaddingBottom: =8
-                  PaddingLeft: =If(Screen1.Width >= 960, 40, 16)
-                  PaddingRight: =If(Screen1.Width >= 960, 40, 16)
+                  PaddingLeft: =If(LoginScreen.Width >= 960, 40, 16)
+                  PaddingRight: =If(LoginScreen.Width >= 960, 40, 16)
                   PaddingTop: =8
                   RadiusBottomLeft: =0
                   RadiusBottomRight: =0
@@ -55,7 +55,7 @@ Screens:
                         LayoutJustifyContent: =LayoutJustifyContent.End
                         LayoutMinHeight: =48
                         LayoutMinWidth: =200
-                        Visible: =Screen1.Width >= 760
+                        Visible: =LoginScreen.Width >= 760
                         Width: =416
                       Children:
                         - btnS1NavKb:
@@ -136,6 +136,7 @@ Screens:
                         - txtS1Brand:
                             Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               Color: =RGBA(255, 255, 255, 1)
                               FillPortions: =1
                               FontWeight: =FontWeight.Bold
@@ -151,8 +152,8 @@ Screens:
                   DropShadow: =DropShadow.None
                   Fill: =RGBA(255, 255, 255, 1)
                   LayoutAlignItems: =LayoutAlignItems.Stretch
-                  LayoutDirection: =If(Screen1.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
-                  LayoutMinHeight: =If(Screen1.Width >= 960, 680, 960)
+                  LayoutDirection: =If(LoginScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                  LayoutMinHeight: =If(LoginScreen.Width >= 960, 680, 960)
                   LayoutMinWidth: =16
                   RadiusBottomLeft: =0
                   RadiusBottomRight: =0
@@ -169,7 +170,7 @@ Screens:
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutJustifyContent: =LayoutJustifyContent.Center
                         LayoutMinHeight: =680
-                        LayoutMinWidth: =If(Screen1.Width >= 960, 480, 0)
+                        LayoutMinWidth: =If(LoginScreen.Width >= 960, 480, 0)
                         PaddingBottom: =32
                         PaddingLeft: =16
                         PaddingRight: =16
@@ -215,6 +216,7 @@ Screens:
                               - txtS1LoginTitle:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =RGBA(15, 23, 42, 1)
                                     FontWeight: =FontWeight.Bold
                                     Height: =40
@@ -224,8 +226,9 @@ Screens:
                               - txtS1LoginSub:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =RGBA(71, 85, 105, 1)
-                                    Height: =If(Screen1.Width >= 480, 70, 90)
+                                    Height: =If(LoginScreen.Width >= 480, 70, 90)
                                     LayoutMinWidth: =120
                                     Size: =14
                                     Text: ="You're signed in with your Microsoft work account. Continue to verify your access to the IT portal."
@@ -238,16 +241,16 @@ Screens:
                                     DropShadow: =DropShadow.None
                                     Fill: =nfColorPage
                                     FillPortions: =0
-                                    Height: =If(Screen1.Width >= 480, 110, 124)
+                                    Height: =If(LoginScreen.Width >= 480, 110, 124)
                                     LayoutAlignItems: =LayoutAlignItems.Center
                                     LayoutDirection: =LayoutDirection.Horizontal
                                     LayoutGap: =8
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
-                                    PaddingBottom: =If(Screen1.Width >= 480, 12, 8)
-                                    PaddingLeft: =If(Screen1.Width >= 480, 12, 8)
-                                    PaddingRight: =If(Screen1.Width >= 480, 12, 8)
-                                    PaddingTop: =If(Screen1.Width >= 480, 12, 8)
+                                    PaddingBottom: =If(LoginScreen.Width >= 480, 12, 8)
+                                    PaddingLeft: =If(LoginScreen.Width >= 480, 12, 8)
+                                    PaddingRight: =If(LoginScreen.Width >= 480, 12, 8)
+                                    PaddingTop: =If(LoginScreen.Width >= 480, 12, 8)
                                     RadiusBottomLeft: =10
                                     RadiusBottomRight: =10
                                     RadiusTopLeft: =10
@@ -261,18 +264,19 @@ Screens:
                                           DropShadow: =DropShadow.None
                                           Fill: =nfColorSky
                                           FillPortions: =0
-                                          Height: =If(Screen1.Width >= 480, 48, 40)
+                                          Height: =If(LoginScreen.Width >= 480, 48, 40)
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
-                                          RadiusBottomLeft: =If(Screen1.Width >= 480, 24, 20)
-                                          RadiusBottomRight: =If(Screen1.Width >= 480, 24, 20)
-                                          RadiusTopLeft: =If(Screen1.Width >= 480, 24, 20)
-                                          RadiusTopRight: =If(Screen1.Width >= 480, 24, 20)
-                                          Width: =If(Screen1.Width >= 480, 48, 40)
+                                          RadiusBottomLeft: =If(LoginScreen.Width >= 480, 24, 20)
+                                          RadiusBottomRight: =If(LoginScreen.Width >= 480, 24, 20)
+                                          RadiusTopLeft: =If(LoginScreen.Width >= 480, 24, 20)
+                                          RadiusTopRight: =If(LoginScreen.Width >= 480, 24, 20)
+                                          Width: =If(LoginScreen.Width >= 480, 48, 40)
                                         Children:
                                           - imgS1UserPhoto:
                                               Control: Image
                                               Properties:
+                                                TabIndex: =0
                                                 AccessibleLabel: ="Profile photo of " & User().FullName
                                                 Height: =Parent.Height
                                                 Image: =User().Image
@@ -287,7 +291,7 @@ Screens:
                                           AlignInContainer: =AlignInContainer.Center
                                           DropShadow: =DropShadow.None
                                           FillPortions: =1
-                                          Height: =If(Screen1.Width >= 480, 86, 108)
+                                          Height: =If(LoginScreen.Width >= 480, 86, 108)
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutGap: =2
@@ -297,6 +301,7 @@ Screens:
                                           - txtS1IdentityCaption:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =nfColorMuted
                                                 FillPortions: =0
@@ -312,11 +317,12 @@ Screens:
                                           - txtS1UserName:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =nfColorText
                                                 FillPortions: =0
                                                 FontWeight: =FontWeight.Semibold
-                                                Height: =If(Screen1.Width >= 480, 24, 46)
+                                                Height: =If(LoginScreen.Width >= 480, 24, 46)
                                                 LayoutMinWidth: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
@@ -328,6 +334,7 @@ Screens:
                                           - txtS1UserEmail:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =nfColorMuted
                                                 FillPortions: =0
@@ -343,11 +350,12 @@ Screens:
                               - txtS1SignInError:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     AlignInContainer: =AlignInContainer.Stretch
                                     Color: =nfColorDangerFg
                                     Fill: =nfColorDangerBg
                                     FillPortions: =0
-                                    Height: =If(Screen1.Width >= 480, 52, 70)
+                                    Height: =If(LoginScreen.Width >= 480, 52, 70)
                                     LayoutMinWidth: =0
                                     PaddingBottom: =8
                                     PaddingLeft: =12
@@ -438,9 +446,10 @@ Screens:
                               - txtS1HelpNote:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Align: =Align.Center
                                     Color: =RGBA(100, 116, 139, 1)
-                                    Height: =If(Screen1.Width >= 480, 42, 58)
+                                    Height: =If(LoginScreen.Width >= 480, 42, 58)
                                     LayoutMinHeight: =36
                                     LayoutMinWidth: =120
                                     Size: =12
@@ -482,17 +491,17 @@ Screens:
                                     Fill: =nfColorInfoBg
                                     FillPortions: =0
                                     Height: |-
-                                      =If(Screen1.Width >= 480, 24, 16) + conS1ContactHead.Height + 4 + txtS1ContactDetails.Height +
+                                      =If(LoginScreen.Width >= 480, 24, 16) + conS1ContactHead.Height + 4 + txtS1ContactDetails.Height +
                                       If(IsBlank(nfPrimaryContact), 0, 4 + conS1ContactActions.Height)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =4
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
-                                    PaddingBottom: =If(Screen1.Width >= 480, 12, 8)
-                                    PaddingLeft: =If(Screen1.Width >= 480, 12, 8)
-                                    PaddingRight: =If(Screen1.Width >= 480, 12, 8)
-                                    PaddingTop: =If(Screen1.Width >= 480, 12, 8)
+                                    PaddingBottom: =If(LoginScreen.Width >= 480, 12, 8)
+                                    PaddingLeft: =If(LoginScreen.Width >= 480, 12, 8)
+                                    PaddingRight: =If(LoginScreen.Width >= 480, 12, 8)
+                                    PaddingTop: =If(LoginScreen.Width >= 480, 12, 8)
                                     RadiusBottomLeft: =10
                                     RadiusBottomRight: =10
                                     RadiusTopLeft: =10
@@ -516,6 +525,7 @@ Screens:
                                           - txtS1ContactTitle:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 AlignInContainer: =AlignInContainer.Center
                                                 Color: =nfColorText
                                                 FillPortions: =1
@@ -549,10 +559,11 @@ Screens:
                                     - txtS1ContactDetails:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           AlignInContainer: =AlignInContainer.Stretch
                                           Color: =nfColorText
                                           FillPortions: =0
-                                          Height: =If(Screen1.Width >= 480, 84, 100)
+                                          Height: =If(LoginScreen.Width >= 480, 84, 100)
                                           LayoutMinWidth: =0
                                           PaddingBottom: =0
                                           PaddingLeft: =0
@@ -625,7 +636,7 @@ Screens:
                       Properties:
                         DropShadow: =DropShadow.None
                         Fill: =RGBA(15, 23, 42, 1)
-                        FillPortions: =If(Screen1.Width >= 960, 1, 0)
+                        FillPortions: =If(LoginScreen.Width >= 960, 1, 0)
                         Height: =280
                         LayoutMinHeight: =280
                         RadiusBottomLeft: =0
@@ -636,6 +647,7 @@ Screens:
                         - imgS1Hero:
                             Control: Image
                             Properties:
+                              TabIndex: =0
                               AccessibleLabel: ="Server room with illuminated network equipment"
                               Height: =Parent.Height
                               Image: ="https://cdn.hubblecontent.osi.office.net/m365content/publish/25474d7b-2fd0-4f14-b751-5d4e3c787e97/thumbnails/xlarge.jpg"
@@ -656,6 +668,7 @@ Screens:
                         - txtS1HeroEyebrow:
                             Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               Color: =RGBA(56, 189, 248, 1)
                               FontWeight: =FontWeight.Semibold
                               Height: =28
@@ -663,15 +676,16 @@ Screens:
                               Text: ="INFORMATION TECHNOLOGY DEPARTMENT"
                               Width: =Min(Parent.Width - 2 * Self.X, 560)
                               Wrap: =false
-                              X: =If(Screen1.Width >= 960, 56, 24)
-                              Y: =(Parent.Height - If(Screen1.Width >= 960, 340, 140)) / 2
+                              X: =If(LoginScreen.Width >= 960, 56, 24)
+                              Y: =(Parent.Height - If(LoginScreen.Width >= 960, 340, 140)) / 2
                         - txtS1HeroTitle:
                             Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               Color: =RGBA(255, 255, 255, 1)
                               FontWeight: =FontWeight.Bold
-                              Height: =If(Screen1.Width >= 960, 104, 96)
-                              Size: =If(Screen1.Width >= 960, 38, 26)
+                              Height: =If(LoginScreen.Width >= 960, 104, 96)
+                              Size: =If(LoginScreen.Width >= 960, 38, 26)
                               Text: ="Everything IT, one secure sign-in."
                               VerticalAlign: =VerticalAlign.Top
                               Width: =Min(Parent.Width - 2 * Self.X, 560)
@@ -680,24 +694,26 @@ Screens:
                         - txtS1HeroBody:
                             Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               Color: =RGBA(226, 232, 240, 1)
                               Height: =80
                               Size: =16
                               Text: ="Raise tickets, track requests, manage devices and browse the knowledge base from the IT Service Desk portal."
                               VerticalAlign: =VerticalAlign.Top
-                              Visible: =Screen1.Width >= 960
+                              Visible: =LoginScreen.Width >= 960
                               Width: =Min(Parent.Width - 2 * Self.X, 520)
                               X: =txtS1HeroEyebrow.X
                               Y: =txtS1HeroTitle.Y + txtS1HeroTitle.Height + 12
                         - txtS1HeroPoints:
                             Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               Color: =RGBA(186, 230, 253, 1)
                               FontWeight: =FontWeight.Semibold
                               Height: =96
                               Text: ="✓  24/7 incident reporting" & Char(10) & "✓  Software and hardware requests" & Char(10) & "✓  Live status of IT services"
                               VerticalAlign: =VerticalAlign.Top
-                              Visible: =Screen1.Width >= 960
+                              Visible: =LoginScreen.Width >= 960
                               Width: =Min(Parent.Width - 2 * Self.X, 520)
                               X: =txtS1HeroEyebrow.X
                               Y: =txtS1HeroBody.Y + txtS1HeroBody.Height + 16
@@ -716,8 +732,8 @@ Screens:
                   LayoutMinHeight: =56
                   LayoutMinWidth: =16
                   PaddingBottom: =8
-                  PaddingLeft: =If(Screen1.Width >= 960, 40, 16)
-                  PaddingRight: =If(Screen1.Width >= 960, 40, 16)
+                  PaddingLeft: =If(LoginScreen.Width >= 960, 40, 16)
+                  PaddingRight: =If(LoginScreen.Width >= 960, 40, 16)
                   PaddingTop: =8
                   RadiusBottomLeft: =0
                   RadiusBottomRight: =0
@@ -727,16 +743,18 @@ Screens:
                   - txtS1FooterLinks:
                       Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         Align: =Align.Right
                         Color: =RGBA(148, 163, 184, 1)
                         Size: =12
                         Text: ="Privacy  ·  Acceptable Use  ·  Accessibility"
-                        Visible: =Screen1.Width >= 760
+                        Visible: =LoginScreen.Width >= 760
                         Width: =300
                         Wrap: =false
                   - txtS1Copyright:
                       Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         Color: =RGBA(148, 163, 184, 1)
                         FillPortions: =1
                         Size: =12

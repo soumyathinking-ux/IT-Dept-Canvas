@@ -5,7 +5,8 @@ Screens:
       LoadingSpinner: =LoadingSpinner.Data
       LoadingSpinnerColor: =nfColorSky
       OnVisible: |-
-        =If(IsBlank(locMyTTab), UpdateContext({locMyTTab: "Open"}));
+        =ClearCollect(colMyTickets, Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail), 'Created On', SortOrder.Descending));
+        If(IsBlank(locMyTTab), UpdateContext({locMyTTab: "Open"}));
         UpdateContext({locMyTBusy: false, locMyTError: Blank()});
         If(!IsBlank(gblFocusTicketNumber),
           Reset(inpMyTSearch);
@@ -137,6 +138,7 @@ Screens:
                               - imgMyTAvatar:
                                   Control: Image
                                   Properties:
+                                    TabIndex: =0
                                     Image: =User().Image
                                     ImagePosition: =ImagePosition.Fill
                                     AccessibleLabel: ="Profile photo of " & User().FullName
@@ -191,7 +193,7 @@ Screens:
                                       Set(gblTicketPrefill, Blank());
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
-                                      Navigate(Screen1, ScreenTransition.Fade)
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
                               - btnMyTSignIn:
                                   Control: ModernButton
                                   Properties:
@@ -206,7 +208,7 @@ Screens:
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     Visible: =IsBlank(gblPortalUser)
-                                    OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
                   - conMyTNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
@@ -447,9 +449,8 @@ Screens:
                                           Text: |-
                                             =With({q: Trim(inpMyTSearch.Text)},
                                               With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
-                                                "Open (" & CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail &&
-                                                  ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') &&
-                                                  (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))) & ")"))
+                                                "Open (" & CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') &&
+                                                  (q in Title || q in 'Ticket Number'))) & ")"))
                                           Appearance: =If(Coalesce(locMyTTab, "Open") = "Open", ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(Coalesce(locMyTTab, "Open") = "Open", RGBA(255, 255, 255, 1), nfColorSky)
@@ -467,9 +468,8 @@ Screens:
                                           Text: |-
                                             =With({q: Trim(inpMyTSearch.Text)},
                                               With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
-                                                "Resolved & Closed (" & CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail &&
-                                                  ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) &&
-                                                  (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))) & ")"))
+                                                "Resolved & Closed (" & CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) &&
+                                                  (q in Title || q in 'Ticket Number'))) & ")"))
                                           Appearance: =If(locMyTTab = "Closed", ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locMyTTab = "Closed", RGBA(255, 255, 255, 1), nfColorSky)
@@ -487,8 +487,7 @@ Screens:
                                           Text: |-
                                             =With({q: Trim(inpMyTSearch.Text)},
                                               With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
-                                                "All (" & CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail &&
-                                                  (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))) & ")"))
+                                                "All (" & CountRows(Filter(colMyTickets, (q in Title || q in 'Ticket Number'))) & ")"))
                                           Appearance: =If(locMyTTab = "All", ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locMyTTab = "All", RGBA(255, 255, 255, 1), nfColorSky)
@@ -575,9 +574,9 @@ Screens:
                                       =With({q: Trim(inpMyTSearch.Text), tab: Coalesce(locMyTTab, "Open")},
                                         With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
                                           With({n: Switch(tab,
-                                              "Closed", CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))),
-                                              "All", CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))),
-                                              CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))))},
+                                              "Closed", CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (q in Title || q in 'Ticket Number'))),
+                                              "All", CountRows(Filter(colMyTickets, (q in Title || q in 'Ticket Number'))),
+                                              CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (q in Title || q in 'Ticket Number'))))},
                                             "Showing " & n & Switch(tab, "Closed", " resolved or closed", "All", "", " open") &
                                             If(n = 1, " ticket", " tickets") &
                                             If(IsBlank(q), "", " matching '" & q & "'") &
@@ -673,7 +672,7 @@ Screens:
                                                       Height: =18
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="My tickets"
                                           - txtMyTListHeading:
                                               Control: ModernText
                                               Properties:
@@ -695,22 +694,23 @@ Screens:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
+                                          TabIndex: =0
                                           Items: |-
                                             =With({q: Trim(inpMyTSearch.Text), tab: Coalesce(locMyTTab, "Open")},
                                               With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
                                                 Switch(tab,
-                                                  "Closed", Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail && ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum))), 'Created On', SortOrder.Descending),
-                                                  "All", Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum))), 'Created On', SortOrder.Descending),
-                                                  Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail && ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum))), 'Created On', SortOrder.Descending))))
+                                                  "Closed", Sort(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (q in Title || q in 'Ticket Number')), 'Created On', SortOrder.Descending),
+                                                  "All", Sort(Filter(colMyTickets, (q in Title || q in 'Ticket Number')), 'Created On', SortOrder.Descending),
+                                                  Sort(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (q in Title || q in 'Ticket Number')), 'Created On', SortOrder.Descending))))
                                           TemplateSize: =174
                                           TemplatePadding: =6
                                           Height: |-
                                             =With({q: Trim(inpMyTSearch.Text), tab: Coalesce(locMyTTab, "Open")},
                                               With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
                                                 Min(5, Switch(tab,
-                                                  "Closed", CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))),
-                                                  "All", CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))),
-                                                  CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))))) * (174 + 6) + 6))
+                                                  "Closed", CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (q in Title || q in 'Ticket Number'))),
+                                                  "All", CountRows(Filter(colMyTickets, (q in Title || q in 'Ticket Number'))),
+                                                  CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (q in Title || q in 'Ticket Number'))))) * (174 + 6) + 6))
                                           ShowScrollbar: =true
                                           AccessibleLabel: ="My tickets in the selected view, newest first"
                                           FillPortions: =0
@@ -719,9 +719,9 @@ Screens:
                                             =With({q: Trim(inpMyTSearch.Text), tab: Coalesce(locMyTTab, "Open")},
                                               With({qNum: If(IsMatch(q, "\d+"), "INC-" & q, q)},
                                                 Switch(tab,
-                                                  "Closed", CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))),
-                                                  "All", CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum)))),
-                                                  CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail && ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (StartsWith(Title, q) || StartsWith('Ticket Number', q) || StartsWith('Ticket Number', qNum))))) > 0))
+                                                  "Closed", CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed) && (q in Title || q in 'Ticket Number'))),
+                                                  "All", CountRows(Filter(colMyTickets, (q in Title || q in 'Ticket Number'))),
+                                                  CountRows(Filter(colMyTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && (q in Title || q in 'Ticket Number')))) > 0))
                                         Children:
                                           - conMyTRow:
                                               Control: GroupContainer
@@ -991,7 +991,7 @@ Screens:
                                                       Height: =24
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="No tickets"
                                           - txtMyTEmptyTitle:
                                               Control: ModernText
                                               Properties:
@@ -1158,7 +1158,7 @@ Screens:
                                                       Height: =24
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="No ticket selected"
                                           - txtMyTDetailEmptyTitle:
                                               Control: ModernText
                                               Properties:
@@ -1398,7 +1398,7 @@ Screens:
                                                             Height: =20
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: ="Update saved"
                                                             Visible: =MyTicketsScreen.Width >= 480
                                                       - txtMyTReceiptHeading:
                                                           Control: ModernText
@@ -1710,6 +1710,7 @@ Screens:
                                                                           RequestedStatus: Text('Ticket Status (IT Tickets)'.Closed),
                                                                           NewStatus: Text(saved.'Ticket Status')}}))),
                                                                     UpdateContext({locMyTError: "This ticket is no longer Resolved (it's now " & Text(current.'Ticket Status') & "), so it can't be closed. No changes were made."})));
+                                                                ClearCollect(colMyTickets, Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail), 'Created On', SortOrder.Descending));
                                                                 UpdateContext({locMyTBusy: false}))
                                                       - btnMyTReopen:
                                                           Control: ModernButton
@@ -1744,6 +1745,7 @@ Screens:
                                                                           RequestedStatus: Text('Ticket Status (IT Tickets)'.New),
                                                                           NewStatus: Text(saved.'Ticket Status')}}))),
                                                                     UpdateContext({locMyTError: "This ticket is no longer Resolved (it's now " & Text(current.'Ticket Status') & "), so it can't be reopened. No changes were made."})));
+                                                                ClearCollect(colMyTickets, Sort(Filter('IT Tickets', 'Requester Email' = nfMyEmail), 'Created On', SortOrder.Descending));
                                                                 UpdateContext({locMyTBusy: false}))
                                           - conMyTDivider:
                                               Control: GroupContainer
@@ -2089,7 +2091,7 @@ Screens:
                                     Height: =24
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: =""
+                                    AccessibleLabel: ="Sign-in required"
                         - txtMyTGateTitle:
                             Control: ModernText
                             Properties:
@@ -2136,7 +2138,7 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               AlignInContainer: =AlignInContainer.Stretch
-                              OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                              OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
             - conMyTFooter:
                 Control: GroupContainer
                 Variant: AutoLayout

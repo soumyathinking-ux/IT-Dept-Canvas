@@ -5,7 +5,9 @@ Screens:
       LoadingSpinner: =LoadingSpinner.Data
       LoadingSpinnerColor: =nfColorSky
       OnVisible: |-
-        =UpdateContext({
+        =ClearCollect(colMyAssets, nfMyAssets);
+        UpdateContext({locKbPublished: Sort(Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes), 'Modified On', SortOrder.Descending)});
+        UpdateContext({
             locLastTicket: Blank(),
             locAttempted: false,
             locSubmitting: false,
@@ -13,7 +15,7 @@ Screens:
             locCategory: gblTicketPrefill.Category,
             locPriority: 'Priority (IT Tickets)'.Medium,
             locDeviceTag: If(
-                !IsBlank(gblTicketPrefill.AssetTag) && !IsBlank(LookUp(nfMyAssets, Title = gblTicketPrefill.AssetTag)),
+                !IsBlank(gblTicketPrefill.AssetTag) && !IsBlank(LookUp(colMyAssets, Title = gblTicketPrefill.AssetTag)),
                 gblTicketPrefill.AssetTag,
                 ""
             ),
@@ -144,6 +146,7 @@ Screens:
                               - imgNewTAvatar:
                                   Control: Image
                                   Properties:
+                                    TabIndex: =0
                                     Image: =User().Image
                                     ImagePosition: =ImagePosition.Fill
                                     AccessibleLabel: ="Profile photo of " & User().FullName
@@ -197,7 +200,7 @@ Screens:
                                       Set(gblTicketPrefill, Blank());
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
-                                      Navigate(Screen1, ScreenTransition.Fade)
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
                               - btnNewTSignIn:
                                   Control: ModernButton
                                   Properties:
@@ -212,7 +215,7 @@ Screens:
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     Visible: =IsBlank(gblPortalUser)
-                                    OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
                   - conNewTNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
@@ -246,6 +249,7 @@ Screens:
                                   Properties:
                                     Text: =If(NewTicketScreen.Width >= 960, "Home", "")
                                     Icon: =If(NewTicketScreen.Width >= 960, "", "Home")
+                                    Layout: =If(NewTicketScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="Home"
@@ -260,6 +264,7 @@ Screens:
                                   Properties:
                                     Text: =If(NewTicketScreen.Width >= 960, "My Tickets", "")
                                     Icon: =If(NewTicketScreen.Width >= 960, "", "TicketDiagonal")
+                                    Layout: =If(NewTicketScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="My Tickets"
@@ -274,6 +279,7 @@ Screens:
                                   Properties:
                                     Text: =If(NewTicketScreen.Width >= 960, "Knowledge Base", "")
                                     Icon: =If(NewTicketScreen.Width >= 960, "", "BookOpen")
+                                    Layout: =If(NewTicketScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="Knowledge Base"
@@ -287,6 +293,7 @@ Screens:
                                   Properties:
                                     Text: =If(NewTicketScreen.Width >= 960, "Service Status", "")
                                     Icon: =If(NewTicketScreen.Width >= 960, "", "Pulse")
+                                    Layout: =If(NewTicketScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="Service Status"
@@ -300,6 +307,7 @@ Screens:
                                   Properties:
                                     Text: =If(NewTicketScreen.Width >= 960, "My Devices", "")
                                     Icon: =If(NewTicketScreen.Width >= 960, "", "Laptop")
+                                    Layout: =If(NewTicketScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="My Devices"
@@ -436,7 +444,7 @@ Screens:
                                     Height: =24
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Start
-                                    AccessibleLabel: =""
+                                    AccessibleLabel: ="Information"
                               - conNewTPrefillText:
                                   Control: GroupContainer
                                   Variant: AutoLayout
@@ -554,7 +562,7 @@ Screens:
                                                 Height: =28
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
-                                                AccessibleLabel: =""
+                                                AccessibleLabel: ="Ticket submitted"
                                     - conNewTRcptHeadText:
                                         Control: GroupContainer
                                         Variant: AutoLayout
@@ -1262,7 +1270,7 @@ Screens:
                                                       Height: =22
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="New ticket"
                                           - txtNewTFormHeading:
                                               Control: ModernText
                                               Properties:
@@ -1387,6 +1395,7 @@ Screens:
                                               Control: Gallery
                                               Variant: Vertical
                                               Properties:
+                                                TabIndex: =0
                                                 Items: =Choices('IT Category')
                                                 WrapCount: =Max(1, Min(4, RoundDown((Self.Width - 4) / 152, 0)))
                                                 TemplateSize: =44
@@ -1490,6 +1499,7 @@ Screens:
                                               Control: Gallery
                                               Variant: Vertical
                                               Properties:
+                                                TabIndex: =0
                                                 Items: |-
                                                   =Table(
                                                     {Value: 'Priority (IT Tickets)'.Low, ToneFg: nfColorNeutralFg},
@@ -1660,7 +1670,7 @@ Screens:
                                               Control: ModernText
                                               Properties:
                                                 Text: |-
-                                                  =With({linked: LookUp(nfMyAssets, Title = locDeviceTag)},
+                                                  =With({linked: LookUp(colMyAssets, Title = locDeviceTag)},
                                                     "Linked device · " & locDeviceTag & If(IsBlank(linked.Model), "", " · " & linked.Model))
                                                 Size: =14
                                                 FontWeight: =FontWeight.Semibold
@@ -1694,15 +1704,16 @@ Screens:
                                               Control: Gallery
                                               Variant: Vertical
                                               Properties:
-                                                Items: =nfMyAssets
+                                                TabIndex: =0
+                                                Items: =colMyAssets
                                                 TemplateSize: =60
                                                 TemplatePadding: =4
-                                                Height: =Min(4, CountRows(nfMyAssets)) * (60 + 4) + 4
+                                                Height: =Min(4, CountRows(colMyAssets)) * (60 + 4) + 4
                                                 ShowScrollbar: =true
                                                 AccessibleLabel: ="Devices assigned to you"
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
-                                                Visible: =CountRows(nfMyAssets) > 0
+                                                Visible: =CountRows(colMyAssets) > 0
                                               Children:
                                                 - conNewTDevRow:
                                                     Control: GroupContainer
@@ -1756,7 +1767,7 @@ Screens:
                                                                   Height: =20
                                                                   FillPortions: =0
                                                                   AlignInContainer: =AlignInContainer.Center
-                                                                  AccessibleLabel: =""
+                                                                  AccessibleLabel: ="Affected device"
                                                       - conNewTDevText:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
@@ -1819,7 +1830,7 @@ Screens:
                                           - txtNewTDevMore:
                                               Control: ModernText
                                               Properties:
-                                                Text: ="Scroll the list to see all " & CountRows(nfMyAssets) & " devices."
+                                                Text: ="Scroll the list to see all " & CountRows(colMyAssets) & " devices."
                                                 Size: =12
                                                 Color: =nfColorMuted
                                                 Wrap: =false
@@ -1830,8 +1841,8 @@ Screens:
                                                 PaddingRight: =0
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
-                                                AccessibleLabel: ="Scroll the list to see all " & CountRows(nfMyAssets) & " devices."
-                                                Visible: =CountRows(nfMyAssets) > 4
+                                                AccessibleLabel: ="Scroll the list to see all " & CountRows(colMyAssets) & " devices."
+                                                Visible: =CountRows(colMyAssets) > 4
                                           - txtNewTDevEmpty:
                                               Control: ModernText
                                               Properties:
@@ -1847,7 +1858,7 @@ Screens:
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 AccessibleLabel: ="No devices are assigned to you."
-                                                Visible: =CountRows(nfMyAssets) = 0
+                                                Visible: =CountRows(colMyAssets) = 0
                                     - txtNewTFixSummary:
                                         Control: ModernText
                                         Properties:
@@ -1940,7 +1951,7 @@ Screens:
                                                       !IsBlank(Trim(inpNewTDesc.Text)),
                                                       UpdateContext({locSubmitting: true});
                                                       With(
-                                                          {device: If(locDeviceTag = "", Blank(), LookUp(nfMyAssets, Title = locDeviceTag))},
+                                                          {device: If(locDeviceTag = "", Blank(), LookUp(colMyAssets, Title = locDeviceTag))},
                                                           With(
                                                               {
                                                                   created: Patch(
@@ -2084,7 +2095,7 @@ Screens:
                                                             Height: =18
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: ="Suggested articles"
                                                 - txtNewTSuggestHeading:
                                                     Control: ModernText
                                                     Properties:
@@ -2163,15 +2174,13 @@ Screens:
                                               Control: Gallery
                                               Variant: Vertical
                                               Properties:
+                                                TabIndex: =0
                                                 Items: |-
                                                   =If(IsBlank(locCategory), Blank(),
                                                     With({keywords: MatchAll(inpNewTTitle.Text, "\w{4,}")},
                                                       FirstN(
                                                         Filter(
-                                                          Sort(
-                                                            Filter('Knowledge Articles',
-                                                              'Is Published' = 'Is Published (Knowledge Articles)'.Yes && Category = locCategory),
-                                                            'Modified On', SortOrder.Descending) As article,
+                                                          Filter(locKbPublished, Category = locCategory) As article,
                                                           IsEmpty(keywords) ||
                                                             !IsEmpty(Filter(keywords, FullMatch in article.Title || FullMatch in article.Summary))),
                                                         3)))
@@ -2182,8 +2191,7 @@ Screens:
                                                     With({keywords: MatchAll(inpNewTTitle.Text, "\w{4,}")},
                                                       Min(3, CountRows(
                                                         Filter(
-                                                          Filter('Knowledge Articles',
-                                                            'Is Published' = 'Is Published (Knowledge Articles)'.Yes && Category = locCategory) As article,
+                                                          Filter(locKbPublished, Category = locCategory) As article,
                                                           IsEmpty(keywords) ||
                                                             !IsEmpty(Filter(keywords, FullMatch in article.Title || FullMatch in article.Summary))))) * (160 + 4) + 4))
                                                 ShowScrollbar: =false
@@ -2334,7 +2342,7 @@ Screens:
                                                             Height: =18
                                                             FillPortions: =0
                                                             AlignInContainer: =AlignInContainer.Center
-                                                            AccessibleLabel: =""
+                                                            AccessibleLabel: ="What happens next"
                                                 - txtNewTNextHeading:
                                                     Control: ModernText
                                                     Properties:
@@ -2604,7 +2612,7 @@ Screens:
                                     Height: =24
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
-                                    AccessibleLabel: =""
+                                    AccessibleLabel: ="Sign-in required"
                         - txtNewTGateTitle:
                             Control: ModernText
                             Properties:
@@ -2651,7 +2659,7 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               AlignInContainer: =AlignInContainer.Stretch
-                              OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                              OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
             - conNewTFooter:
                 Control: GroupContainer
                 Variant: AutoLayout

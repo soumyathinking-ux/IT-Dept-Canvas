@@ -1,6 +1,6 @@
 EditorState:
   ScreensOrder:
-    - Screen1
+    - LoginScreen
     - HomeScreen
     - AccessDeniedScreen
     - NewTicketScreen

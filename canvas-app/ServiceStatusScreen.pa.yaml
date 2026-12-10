@@ -9,6 +9,7 @@ Screens:
         IfError(
           Refresh('IT Services');
           Refresh('IT Announcements');
+          ClearCollect(colAnnouncements, nfActiveAnnouncements);
           UpdateContext({locStatCheckedAt: Now()}),
           UpdateContext({locStatRefreshFailed: true})
         );
@@ -136,6 +137,7 @@ Screens:
                               - imgStatAvatar:
                                   Control: Image
                                   Properties:
+                                    TabIndex: =0
                                     Image: =User().Image
                                     ImagePosition: =ImagePosition.Fill
                                     AccessibleLabel: ="Profile photo of " & User().FullName
@@ -189,7 +191,7 @@ Screens:
                                       Set(gblTicketPrefill, Blank());
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
-                                      Navigate(Screen1, ScreenTransition.Fade)
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
                               - btnStatSignIn:
                                   Control: ModernButton
                                   Properties:
@@ -204,7 +206,7 @@ Screens:
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     Visible: =IsBlank(gblPortalUser)
-                                    OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
                   - conStatNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
@@ -238,6 +240,7 @@ Screens:
                                   Properties:
                                     Text: =If(ServiceStatusScreen.Width >= 960, "Home", "")
                                     Icon: =If(ServiceStatusScreen.Width >= 960, "", "Home")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="Home"
@@ -252,6 +255,7 @@ Screens:
                                   Properties:
                                     Text: =If(ServiceStatusScreen.Width >= 960, "My Tickets", "")
                                     Icon: =If(ServiceStatusScreen.Width >= 960, "", "TicketDiagonal")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="My Tickets"
@@ -266,6 +270,7 @@ Screens:
                                   Properties:
                                     Text: =If(ServiceStatusScreen.Width >= 960, "Knowledge Base", "")
                                     Icon: =If(ServiceStatusScreen.Width >= 960, "", "BookOpen")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="Knowledge Base"
@@ -279,6 +284,7 @@ Screens:
                                   Properties:
                                     Text: =If(ServiceStatusScreen.Width >= 960, "Service Status", "")
                                     Icon: =If(ServiceStatusScreen.Width >= 960, "", "Pulse")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Primary
                                     BasePaletteColor: =nfColorSky
                                     Color: =RGBA(255, 255, 255, 1)
@@ -294,6 +300,7 @@ Screens:
                                   Properties:
                                     Text: =If(ServiceStatusScreen.Width >= 960, "My Devices", "")
                                     Icon: =If(ServiceStatusScreen.Width >= 960, "", "Laptop")
+                                    Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     AccessibleLabel: ="My Devices"
@@ -497,7 +504,7 @@ Screens:
                                         Control: ModernText
                                         Properties:
                                           Text: |-
-                                            =With({n: CountRows(nfServicesWithIssues)},
+                                            =With({n: CountIf(nfServicesWithIssues, true)},
                                               If(n = 0, "All systems operational",
                                                 n & If(n = 1, " service", " services") & " with issues"))
                                           Size: =If(ServiceStatusScreen.Width >= 760, 20, 18)
@@ -517,7 +524,7 @@ Screens:
                                         Control: ModernText
                                         Properties:
                                           Text: |-
-                                            =With({n: CountRows(nfServicesWithIssues)},
+                                            =With({n: CountIf(nfServicesWithIssues, true)},
                                               If(n = 0, "Every IT service is running normally. No action needed.",
                                                 "Affected: " &
                                                   Concat(FirstN(Sort(nfServicesWithIssues, 'Sort Order', SortOrder.Ascending), 3), 'Service Name', ", ") &
@@ -582,6 +589,7 @@ Screens:
                                       IfError(
                                         Refresh('IT Services');
                                         Refresh('IT Announcements');
+                                        ClearCollect(colAnnouncements, nfActiveAnnouncements);
                                         UpdateContext({locStatCheckedAt: Now()}),
                                         UpdateContext({locStatRefreshFailed: true})
                                       );
@@ -665,7 +673,7 @@ Screens:
                                                       Height: =22
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="Services"
                                           - conStatSvcHeadText:
                                               Control: GroupContainer
                                               Variant: AutoLayout
@@ -713,6 +721,7 @@ Screens:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
+                                          TabIndex: =0
                                           Items: =Sort('IT Services', 'Sort Order', SortOrder.Ascending)
                                           TemplateSize: =If(ServiceStatusScreen.Width >= 760, 163, 213)
                                           TemplatePadding: =0
@@ -952,7 +961,7 @@ Screens:
                                                       Height: =24
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="No services"
                                           - txtStatSvcEmptyTitle:
                                               Control: ModernText
                                               Properties:
@@ -1053,7 +1062,7 @@ Screens:
                                                       Height: =22
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="Announcements"
                                           - conStatAnnHeadText:
                                               Control: GroupContainer
                                               Variant: AutoLayout
@@ -1101,7 +1110,8 @@ Screens:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
-                                          Items: =nfActiveAnnouncements
+                                          TabIndex: =0
+                                          Items: =colAnnouncements
                                           TemplateSize: =257
                                           TemplatePadding: =0
                                           Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
@@ -1109,7 +1119,7 @@ Screens:
                                           AccessibleLabel: ="Active IT announcements, pinned first then newest"
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Stretch
-                                          Visible: =!IsEmpty(nfActiveAnnouncements)
+                                          Visible: =!IsEmpty(colAnnouncements)
                                         Children:
                                           - conStatAnnRow:
                                               Control: GroupContainer
@@ -1318,7 +1328,7 @@ Screens:
                                           PaddingBottom: =16
                                           PaddingLeft: =16
                                           PaddingRight: =16
-                                          Visible: =IsEmpty(nfActiveAnnouncements)
+                                          Visible: =IsEmpty(colAnnouncements)
                                         Children:
                                           - conStatAnnEmptyIcon:
                                               Control: GroupContainer
@@ -1348,7 +1358,7 @@ Screens:
                                                       Height: =24
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Center
-                                                      AccessibleLabel: =""
+                                                      AccessibleLabel: ="No announcements"
                                           - txtStatAnnEmptyTitle:
                                               Control: ModernText
                                               Properties:

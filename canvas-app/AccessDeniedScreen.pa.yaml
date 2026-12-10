@@ -69,6 +69,7 @@ Screens:
                               - icoDenyLogo:
                                   Control: ModernIcon
                                   Properties:
+                                    AccessibleLabel: ="IT Service Desk logo"
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     LayoutMinWidth: =0
@@ -89,6 +90,7 @@ Screens:
                               - txtDenyBrand:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     LayoutMinWidth: =0
@@ -119,7 +121,7 @@ Screens:
                               BasePaletteColor: =nfColorSky
                               FontWeight: =FontWeight.Semibold
                               AccessibleLabel: ="Go to the sign-in page"
-                              OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                              OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
                   - conDenyNavBar:
                       Control: GroupContainer
                       Variant: AutoLayout
@@ -259,6 +261,7 @@ Screens:
                                     - icoDenyReason:
                                         Control: ModernIcon
                                         Properties:
+                                          AccessibleLabel: ="Access status"
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           LayoutMinWidth: =0
@@ -299,6 +302,7 @@ Screens:
                                           - txtDenyStatusPill:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Start
                                                 LayoutMinWidth: =0
@@ -323,6 +327,7 @@ Screens:
                                           - txtDenyEyebrow:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -347,6 +352,7 @@ Screens:
                               - txtDenyTitle:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Stretch
                                     LayoutMinWidth: =0
@@ -370,6 +376,7 @@ Screens:
                               - txtDenyExplain:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Stretch
                                     LayoutMinWidth: =0
@@ -417,6 +424,7 @@ Screens:
                                     - icoDenyLocked:
                                         Control: ModernIcon
                                         Properties:
+                                          AccessibleLabel: ="Warning"
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Start
                                           LayoutMinWidth: =0
@@ -428,6 +436,7 @@ Screens:
                                     - txtDenyLockedText:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           FillPortions: =1
                                           AlignInContainer: =AlignInContainer.Start
                                           LayoutMinWidth: =0
@@ -485,6 +494,7 @@ Screens:
                                           - txtDenyAttemptHeading:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =1
                                                 AlignInContainer: =AlignInContainer.Center
                                                 LayoutMinWidth: =0
@@ -502,6 +512,7 @@ Screens:
                                           - txtDenyOutcomePill:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 LayoutMinWidth: =0
@@ -552,6 +563,7 @@ Screens:
                                                 - txtDenyAttemptTimeLabel:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -568,6 +580,7 @@ Screens:
                                                 - txtDenyAttemptTimeValue:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -597,6 +610,7 @@ Screens:
                                                 - txtDenyAttemptRefLabel:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -613,6 +627,7 @@ Screens:
                                                 - txtDenyAttemptRefValue:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -643,6 +658,7 @@ Screens:
                                           - txtDenyAttemptReasonLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -659,6 +675,7 @@ Screens:
                                           - txtDenyAttemptReasonValue:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -687,6 +704,7 @@ Screens:
                                           - txtDenyAttemptAccountLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -703,6 +721,7 @@ Screens:
                                           - txtDenyAttemptAccountValue:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -718,6 +737,7 @@ Screens:
                               - txtDenyCheckedNote:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Stretch
                                     LayoutMinWidth: =0
@@ -899,10 +919,11 @@ Screens:
                                             Set(gblTicketPrefill, Blank());
                                             Set(gblFocusTicketNumber, Blank());
                                             Set(gblKbFocusArticle, Blank());
-                                            Navigate(Screen1, ScreenTransition.Fade)
+                                            Navigate(LoginScreen, ScreenTransition.Fade)
                               - txtDenyRetryError:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Stretch
                                     LayoutMinWidth: =0
@@ -925,6 +946,7 @@ Screens:
                               - txtDenyRequestError:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Stretch
                                     LayoutMinWidth: =0
@@ -993,6 +1015,7 @@ Screens:
                                           - icoDenyReceipt:
                                               Control: ModernIcon
                                               Properties:
+                                                AccessibleLabel: ="Request submitted"
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 LayoutMinWidth: =0
@@ -1013,6 +1036,7 @@ Screens:
                                           - txtDenyReceiptHeading:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =1
                                                 AlignInContainer: =AlignInContainer.Center
                                                 LayoutMinWidth: =0
@@ -1029,6 +1053,7 @@ Screens:
                                     - txtDenyReceiptNumber:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Stretch
                                           LayoutMinWidth: =0
@@ -1059,6 +1084,7 @@ Screens:
                                           - txtDenyReceiptTitleLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1075,6 +1101,7 @@ Screens:
                                           - txtDenyReceiptTitleValue:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1118,6 +1145,7 @@ Screens:
                                                 - txtDenyReceiptStatusLabel:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1134,6 +1162,7 @@ Screens:
                                                 - txtDenyReceiptStatusPill:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Start
                                                       LayoutMinWidth: =0
@@ -1188,6 +1217,7 @@ Screens:
                                                 - txtDenyReceiptPriorityLabel:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1204,6 +1234,7 @@ Screens:
                                                 - txtDenyReceiptPriorityPill:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Start
                                                       LayoutMinWidth: =0
@@ -1257,6 +1288,7 @@ Screens:
                                           - txtDenyReceiptCategoryLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1273,6 +1305,7 @@ Screens:
                                           - txtDenyReceiptCategoryValue:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1301,6 +1334,7 @@ Screens:
                                           - txtDenyReceiptRequesterLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1317,6 +1351,7 @@ Screens:
                                           - txtDenyReceiptRequesterValue:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1345,6 +1380,7 @@ Screens:
                                           - txtDenyReceiptDescLabel:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1361,6 +1397,7 @@ Screens:
                                           - txtDenyReceiptDescValue:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1376,6 +1413,7 @@ Screens:
                                     - txtDenyReceiptNext:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Stretch
                                           LayoutMinWidth: =0
@@ -1440,6 +1478,7 @@ Screens:
                                     - icoDenySupport:
                                         Control: ModernIcon
                                         Properties:
+                                          AccessibleLabel: ="IT support"
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           LayoutMinWidth: =0
@@ -1473,6 +1512,7 @@ Screens:
                                           - txtDenySupportTitle:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1490,6 +1530,7 @@ Screens:
                                           - txtDenySupportCaption:
                                               Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 LayoutMinWidth: =0
@@ -1506,6 +1547,7 @@ Screens:
                               - txtDenySupportIntro:
                                   Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     FillPortions: =0
                                     AlignInContainer: =AlignInContainer.Stretch
                                     LayoutMinWidth: =0
@@ -1549,6 +1591,7 @@ Screens:
                                     - txtDenyContactNone:
                                         Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           FillPortions: =0
                                           AlignInContainer: =AlignInContainer.Stretch
                                           LayoutMinWidth: =0
@@ -1595,6 +1638,7 @@ Screens:
                                           - icoDenyCtChannel:
                                               Control: ModernIcon
                                               Properties:
+                                                AccessibleLabel: ="Support channel"
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Start
                                                 LayoutMinWidth: =0
@@ -1628,6 +1672,7 @@ Screens:
                                                 - txtDenyCtChannelLabel:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1644,6 +1689,7 @@ Screens:
                                                 - txtDenyCtChannelValue:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1673,6 +1719,7 @@ Screens:
                                           - icoDenyCtHours:
                                               Control: ModernIcon
                                               Properties:
+                                                AccessibleLabel: ="Support hours"
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Start
                                                 LayoutMinWidth: =0
@@ -1706,6 +1753,7 @@ Screens:
                                                 - txtDenyCtHoursLabel:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1722,6 +1770,7 @@ Screens:
                                                 - txtDenyCtHoursValue:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1751,6 +1800,7 @@ Screens:
                                           - icoDenyCtPhone:
                                               Control: ModernIcon
                                               Properties:
+                                                AccessibleLabel: ="Phone"
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Start
                                                 LayoutMinWidth: =0
@@ -1784,6 +1834,7 @@ Screens:
                                                 - txtDenyCtPhoneLabel:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1800,6 +1851,7 @@ Screens:
                                                 - lnkDenyPhone:
                                                     Control: ModernLink
                                                     Properties:
+                                                      AccessibleLabel: ="Call the service desk at " & nfPrimaryContact.Phone
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1824,6 +1876,7 @@ Screens:
                                           - icoDenyCtEmail:
                                               Control: ModernIcon
                                               Properties:
+                                                AccessibleLabel: ="Email"
                                                 FillPortions: =0
                                                 AlignInContainer: =AlignInContainer.Start
                                                 LayoutMinWidth: =0
@@ -1857,6 +1910,7 @@ Screens:
                                                 - txtDenyCtEmailLabel:
                                                     Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1873,6 +1927,7 @@ Screens:
                                                 - lnkDenyEmail:
                                                     Control: ModernLink
                                                     Properties:
+                                                      AccessibleLabel: ="Email the service desk at " & nfPrimaryContact.Email
                                                       FillPortions: =0
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       LayoutMinWidth: =0
@@ -1902,6 +1957,7 @@ Screens:
                   - txtDenyCopyright:
                       Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         FillPortions: =1
                         AlignInContainer: =AlignInContainer.Center
                         LayoutMinWidth: =0
@@ -1918,6 +1974,7 @@ Screens:
                   - txtDenyFooterContact:
                       Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         FillPortions: =0
                         AlignInContainer: =AlignInContainer.Center
                         LayoutMinWidth: =0
