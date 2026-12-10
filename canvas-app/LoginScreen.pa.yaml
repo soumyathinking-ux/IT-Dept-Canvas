@@ -161,15 +161,64 @@ Screens:
                     2 * If(LoginScreen.Width >= 760, 32, 16)
                   LayoutMinWidth: =16
                   PaddingBottom: =If(LoginScreen.Width >= 760, 32, 16)
-                  PaddingLeft: =0
-                  PaddingRight: =0
                   PaddingTop: =If(LoginScreen.Width >= 760, 32, 16)
-                  Width: =Min(nfContentMaxWidth, LoginScreen.Width - 2 * If(LoginScreen.Width >= 960, 40, 16))
                   RadiusBottomLeft: =0
                   RadiusBottomRight: =0
                   RadiusTopLeft: =0
                   RadiusTopRight: =0
+                  Width: =Min(nfContentMaxWidth, LoginScreen.Width - 2 * If(LoginScreen.Width >= 960, 40, 16))
                 Children:
+                  - conS1Hero:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.Regular
+                        Fill: =nfColorIndigo
+                        FillPortions: =If(LoginScreen.Width >= 760, 1, 0)
+                        Height: =If(LoginScreen.Width >= 760, 280, 200)
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =nfRadiusCard
+                        RadiusBottomRight: =nfRadiusCard
+                        RadiusTopLeft: =nfRadiusCard
+                        RadiusTopRight: =nfRadiusCard
+                      Children:
+                        - htmS1Hero:
+                            Control: HtmlViewer
+                            Properties:
+                              Height: =Parent.Height
+                              HtmlText: |-
+                                ="<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
+                                "box-sizing:border-box;width:100%;height:" & Self.Height & "px;min-height:" & Self.Height & "px;padding:" &
+                                If(LoginScreen.Width >= 760, "32px", "20px") &
+                                ";display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;"">" &
+                                "<p style=""" & nfCssEyebrow & """>INFORMATION TECHNOLOGY DEPARTMENT</p>" &
+                                "<h1 style=""" & nfCssHeadline & "margin-top:12px;" &
+                                If(LoginScreen.Width < 760, "font-size:26px;line-height:34px;", "") &
+                                """>Everything IT, one secure sign-in.</h1>" &
+                                If(
+                                    LoginScreen.Width >= 760,
+                                    "<p style=""" & nfCssHeroBody & "margin-top:16px;max-width:520px;"">Raise tickets, track requests, manage devices and browse the knowledge base from the IT Service Desk portal.</p>",
+                                    ""
+                                ) &
+                                If(
+                                    LoginScreen.Width >= 960,
+                                    "<div style=""margin-top:24px;display:inline-block;text-align:left;"">" &
+                                    Concat(
+                                        ["24/7 incident reporting", "Software and hardware requests", "Live status of IT services"],
+                                        "<div style=""display:flex;align-items:center;margin-top:12px;"">" &
+                                        "<span style=""" & nfCssAccentBg & "display:inline-block;flex:0 0 24px;width:24px;height:24px;border-radius:12px;color:#FFFFFF;font-size:13px;line-height:24px;font-weight:700;text-align:center;margin-right:12px;"">&#10003;</span>" &
+                                        "<span style=""font-size:15px;line-height:22px;font-weight:600;color:#E0E7FF;"">" & Value & "</span></div>"
+                                    ) &
+                                    "</div>",
+                                    ""
+                                ) &
+                                "</div>"
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Width: =Parent.Width
                   - conS1LoginPane:
                       Control: GroupContainer
                       Variant: AutoLayout
@@ -184,14 +233,12 @@ Screens:
                         LayoutMinHeight: =0
                         LayoutMinWidth: =If(LoginScreen.Width >= 960, 440, LoginScreen.Width >= 760, 380, 0)
                         PaddingBottom: =If(LoginScreen.Width >= 760, 32, 0)
-                        PaddingLeft: =0
-                        PaddingRight: =0
                         PaddingTop: =If(LoginScreen.Width >= 760, 32, 0)
-                        Width: =If(LoginScreen.Width >= 960, 440, LoginScreen.Width >= 760, 380, Parent.Width)
                         RadiusBottomLeft: =0
                         RadiusBottomRight: =0
                         RadiusTopLeft: =0
                         RadiusTopRight: =0
+                        Width: =If(LoginScreen.Width >= 960, 440, LoginScreen.Width >= 760, 380, Parent.Width)
                       Children:
                         - conS1LoginCard:
                             Control: GroupContainer
@@ -279,12 +326,9 @@ Screens:
                                           AccessibleLabel: ="Profile photo of " & User().FullName
                                           AlignInContainer: =AlignInContainer.Center
                                           Badge: =PresenceBadge.None
-                                          FillPortions: =0
                                           Height: =If(LoginScreen.Width >= 480, 48, 40)
                                           LayoutMinHeight: =If(LoginScreen.Width >= 480, 48, 40)
                                           LayoutMinWidth: =If(LoginScreen.Width >= 480, 48, 40)
-                                          Name: =User().FullName
-                                          Shape: =AvatarShape.Circular
                                           Width: =If(LoginScreen.Width >= 480, 48, 40)
                                     - conS1IdentityText:
                                         Control: GroupContainer
@@ -618,59 +662,6 @@ Screens:
                                                 Size: =14
                                                 Text: ="Email"
                                                 Visible: =!IsBlank(nfPrimaryContact.Email)
-                  - conS1Hero:
-                      Control: GroupContainer
-                      Variant: ManualLayout
-                      Properties:
-                        DropShadow: =DropShadow.Regular
-                        Fill: =nfColorIndigo
-                        FillPortions: =If(LoginScreen.Width >= 760, 1, 0)
-                        Height: =If(LoginScreen.Width >= 760, 280, 200)
-                        LayoutMinHeight: =0
-                        LayoutMinWidth: =0
-                        RadiusBottomLeft: =nfRadiusCard
-                        RadiusBottomRight: =nfRadiusCard
-                        RadiusTopLeft: =nfRadiusCard
-                        RadiusTopRight: =nfRadiusCard
-                      Children:
-                        - htmS1Hero:
-                            Control: HtmlViewer
-                            Properties:
-                              Height: =Parent.Height
-                              HtmlText: |-
-                                ="<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
-                                "box-sizing:border-box;width:100%;height:" & (Self.Height - 4) & "px;padding:" &
-                                If(LoginScreen.Width >= 760, "32px", "20px") &
-                                ";display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;"">" &
-                                "<p style=""" & nfCssEyebrow & """>INFORMATION TECHNOLOGY DEPARTMENT</p>" &
-                                "<h1 style=""" & nfCssHeadline & "margin-top:12px;" &
-                                If(LoginScreen.Width < 760, "font-size:26px;line-height:34px;", "") &
-                                """>Everything IT, one secure sign-in.</h1>" &
-                                If(
-                                    LoginScreen.Width >= 760,
-                                    "<p style=""" & nfCssHeroBody & "margin-top:16px;max-width:520px;"">Raise tickets, track requests, manage devices and browse the knowledge base from the IT Service Desk portal.</p>",
-                                    ""
-                                ) &
-                                If(
-                                    LoginScreen.Width >= 760,
-                                    "<div style=""margin-top:24px;display:inline-block;text-align:left;"">" &
-                                    Concat(
-                                        ["24/7 incident reporting", "Software and hardware requests", "Live status of IT services"],
-                                        "<div style=""display:flex;align-items:center;margin-top:12px;"">" &
-                                        "<span style=""" & nfCssAccentBg & "display:inline-block;flex:0 0 24px;width:24px;height:24px;border-radius:12px;color:#FFFFFF;font-size:13px;line-height:24px;font-weight:700;text-align:center;margin-right:12px;"">&#10003;</span>" &
-                                        "<span style=""font-size:15px;line-height:22px;font-weight:600;color:#E0E7FF;"">" & Value & "</span></div>"
-                                    ) &
-                                    "</div>",
-                                    ""
-                                ) &
-                                "</div>"
-                              PaddingBottom: =0
-                              PaddingLeft: =0
-                              PaddingRight: =0
-                              PaddingTop: =0
-                              Width: =Parent.Width
-                              X: =0
-                              Y: =0
             - FooterContainer1:
                 Control: GroupContainer
                 Variant: AutoLayout
