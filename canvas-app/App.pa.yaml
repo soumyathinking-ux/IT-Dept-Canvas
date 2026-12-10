@@ -1,3 +1,40 @@
 App:
   Properties:
+    Formulas: |-
+      =nfColorNavy = RGBA(15, 23, 42, 1);
+      nfColorNavy2 = RGBA(30, 41, 59, 1);
+      nfColorSky = RGBA(2, 132, 199, 1);
+      nfColorSkyLight = RGBA(56, 189, 248, 1);
+      nfColorPage = RGBA(241, 245, 249, 1);
+      nfColorSurface = RGBA(255, 255, 255, 1);
+      nfColorBorder = RGBA(226, 232, 240, 1);
+      nfColorText = RGBA(15, 23, 42, 1);
+      nfColorMuted = RGBA(71, 85, 105, 1);
+      nfColorNavText = RGBA(226, 232, 240, 1);
+      nfColorFooterText = RGBA(148, 163, 184, 1);
+      nfColorSuccessFg = RGBA(21, 128, 61, 1);
+      nfColorSuccessBg = RGBA(220, 252, 231, 1);
+      nfColorWarningFg = RGBA(180, 83, 9, 1);
+      nfColorWarningBg = RGBA(254, 243, 199, 1);
+      nfColorDangerFg = RGBA(185, 28, 28, 1);
+      nfColorDangerBg = RGBA(254, 226, 226, 1);
+      nfColorInfoFg = RGBA(3, 105, 161, 1);
+      nfColorInfoBg = RGBA(224, 242, 254, 1);
+      nfColorNeutralFg = RGBA(71, 85, 105, 1);
+      nfColorNeutralBg = RGBA(241, 245, 249, 1);
+      nfColorPurpleFg = RGBA(109, 40, 217, 1);
+      nfColorPurpleBg = RGBA(237, 233, 254, 1);
+      nfMyEmail = User().Email;
+      nfPrimaryContact = With(
+          {primaryContact: LookUp('Support Contacts', 'Is Primary' = 'Is Primary (Support Contacts)'.Yes)},
+          If(IsBlank(primaryContact), First('Support Contacts'), primaryContact)
+      );
+      nfActiveAnnouncements = SortByColumns(
+          Filter('IT Announcements', PublishOn <= Today() && (ExpiresOn >= Today() || ExpiresOn = Blank())),
+          "IsPinned", SortOrder.Descending,
+          "PublishOn", SortOrder.Descending
+      );
+      nfServicesWithIssues = Filter('IT Services', 'Service State' <> 'Service State (IT Services)'.Operational);
+      nfMyAssets = Filter('IT Hardware Assets', AssignedToEmail = nfMyEmail);
+    StartScreen: =Screen1
     Theme: =PowerAppsTheme

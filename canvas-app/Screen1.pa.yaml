@@ -67,7 +67,7 @@ Screens:
                               Height: =44
                               Layout: =ButtonLayout.TextOnly
                               LayoutMinHeight: =44
-                              OnSelect: =Notify("Sign in to browse the IT knowledge base.", NotificationType.Information)
+                              OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
                               Size: =14
                               Text: ="Knowledge Base"
                               Width: =136
@@ -80,7 +80,7 @@ Screens:
                               Height: =44
                               Layout: =ButtonLayout.TextOnly
                               LayoutMinHeight: =44
-                              OnSelect: =Notify("All core IT services are operational.", NotificationType.Success)
+                              OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
                               Size: =14
                               Text: ="System Status"
                               Width: =128
@@ -95,7 +95,7 @@ Screens:
                               Layout: =ButtonLayout.TextOnly
                               LayoutMinHeight: =44
                               OnSelect: |-
-                                =Notify("IT Service Desk: ext. 4357 · Mon–Fri, 8am–6pm.", NotificationType.Information)
+                                =UpdateContext({locS1ShowContact: !locS1ShowContact, locS1SignInError: Blank()})
                               Size: =14
                               Text: ="Contact IT"
                               Width: =128
@@ -188,11 +188,19 @@ Screens:
                               DropShadow: =DropShadow.Regular
                               Fill: =RGBA(255, 255, 255, 1)
                               FillPortions: =0
-                              Height: =If(IsBlank(locError), 564, 610)
+                              Height: |-
+                                =64 + txtS1LoginTitle.Height + 10 + txtS1LoginSub.Height + 10 + conS1Identity.Height +
+                                If(IsBlank(locS1SignInError), 0, 10 + txtS1SignInError.Height) +
+                                10 + btnS1SignIn.Height +
+                                If(
+                                    locS1ShowContact,
+                                    10 + conS1ContactPanel.Height,
+                                    10 + txtS1HelpNote.Height + 10 + btnS1ContactInline.Height
+                                )
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =10
-                              LayoutMinHeight: =564
+                              LayoutMinHeight: =0
                               LayoutMinWidth: =240
                               PaddingBottom: =32
                               PaddingLeft: =32
@@ -217,113 +225,148 @@ Screens:
                                   Control: ModernText
                                   Properties:
                                     Color: =RGBA(71, 85, 105, 1)
-                                    Height: =44
+                                    Height: =If(Screen1.Width >= 480, 70, 90)
                                     LayoutMinWidth: =120
                                     Size: =14
-                                    Text: ="Use your company account to access the IT portal."
+                                    Text: ="You're signed in with your Microsoft work account. Continue to verify your access to the IT portal."
                                     VerticalAlign: =VerticalAlign.Top
-                              - txtS1UserLabel:
-                                  Control: ModernText
-                                  Properties:
-                                    Color: =RGBA(15, 23, 42, 1)
-                                    FontWeight: =FontWeight.Semibold
-                                    Height: =24
-                                    LayoutMinHeight: =24
-                                    LayoutMinWidth: =120
-                                    Size: =13
-                                    Text: ="Username or email"
-                              - inpS1Username:
-                                  Control: ModernTextInput
-                                  Properties:
-                                    AccessibleLabel: ="Username or email"
-                                    Height: =44
-                                    LayoutMinHeight: =44
-                                    LayoutMinWidth: =120
-                                    OnChange: |-
-                                      =UpdateContext({locError: Blank()})
-                                    Placeholder: ="name@company.com"
-                                    Required: =true
-                                    ValidationState: =If(locSubmitted && IsBlank(Trim(Self.Text)), ValidationState.Error, ValidationState.None)
-                              - txtS1PassLabel:
-                                  Control: ModernText
-                                  Properties:
-                                    Color: =RGBA(15, 23, 42, 1)
-                                    FontWeight: =FontWeight.Semibold
-                                    Height: =24
-                                    LayoutMinHeight: =24
-                                    LayoutMinWidth: =120
-                                    Size: =13
-                                    Text: ="Password"
-                              - inpS1Password:
-                                  Control: ModernTextInput
-                                  Properties:
-                                    AccessibleLabel: ="Password"
-                                    Height: =44
-                                    LayoutMinHeight: =44
-                                    LayoutMinWidth: =120
-                                    OnChange: |-
-                                      =UpdateContext({locError: Blank()})
-                                    Placeholder: ="Enter your password"
-                                    Required: =true
-                                    Type: =TextInputType.Password
-                                    ValidationState: =If(locSubmitted && IsBlank(Self.Text), ValidationState.Error, ValidationState.None)
-                              - conS1Options:
+                              - conS1Identity:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
                                     DropShadow: =DropShadow.None
+                                    Fill: =nfColorPage
                                     FillPortions: =0
-                                    Height: =36
+                                    Height: =If(Screen1.Width >= 480, 110, 124)
                                     LayoutAlignItems: =LayoutAlignItems.Center
                                     LayoutDirection: =LayoutDirection.Horizontal
-                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                                    LayoutMinHeight: =36
-                                    LayoutMinWidth: =120
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(Screen1.Width >= 480, 12, 8)
+                                    PaddingLeft: =If(Screen1.Width >= 480, 12, 8)
+                                    PaddingRight: =If(Screen1.Width >= 480, 12, 8)
+                                    PaddingTop: =If(Screen1.Width >= 480, 12, 8)
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
                                   Children:
-                                    - chkS1Remember:
-                                        Control: ModernCheckbox
+                                    - conS1PhotoFrame:
+                                        Control: GroupContainer
+                                        Variant: ManualLayout
                                         Properties:
-                                          AccessibleLabel: ="Remember me on this device"
-                                          Height: =36
-                                          Label: ="Remember me"
-                                          LayoutMinHeight: =36
-                                          LayoutMinWidth: =110
-                                          Width: =124
-                                    - btnS1Forgot:
-                                        Control: ModernButton
+                                          AlignInContainer: =AlignInContainer.Center
+                                          DropShadow: =DropShadow.None
+                                          Fill: =nfColorSky
+                                          FillPortions: =0
+                                          Height: =If(Screen1.Width >= 480, 48, 40)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          RadiusBottomLeft: =If(Screen1.Width >= 480, 24, 20)
+                                          RadiusBottomRight: =If(Screen1.Width >= 480, 24, 20)
+                                          RadiusTopLeft: =If(Screen1.Width >= 480, 24, 20)
+                                          RadiusTopRight: =If(Screen1.Width >= 480, 24, 20)
+                                          Width: =If(Screen1.Width >= 480, 48, 40)
+                                        Children:
+                                          - imgS1UserPhoto:
+                                              Control: Image
+                                              Properties:
+                                                AccessibleLabel: ="Profile photo of " & User().FullName
+                                                Height: =Parent.Height
+                                                Image: =User().Image
+                                                ImagePosition: =ImagePosition.Fill
+                                                Width: =Parent.Width
+                                                X: =0
+                                                Y: =0
+                                    - conS1IdentityText:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
                                         Properties:
-                                          AccessibleLabel: ="Forgot password"
-                                          Appearance: =ButtonAppearance.Subtle
-                                          Color: =RGBA(2, 132, 199, 1)
-                                          Height: =36
-                                          Layout: =ButtonLayout.TextOnly
-                                          LayoutMinHeight: =36
-                                          LayoutMinWidth: =110
-                                          OnSelect: =Notify("To reset your password, contact the IT Service Desk at ext. 4357.", NotificationType.Information)
-                                          Size: =13
-                                          Text: ="Forgot password?"
-                                          Width: =136
-                              - txtS1Error:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =1
+                                          Height: =If(Screen1.Width >= 480, 86, 108)
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =2
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - txtS1IdentityCaption:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorMuted
+                                                FillPortions: =0
+                                                Height: =18
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =12
+                                                Text: ="Signed in as"
+                                                Wrap: =false
+                                          - txtS1UserName:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorText
+                                                FillPortions: =0
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =If(Screen1.Width >= 480, 24, 46)
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =15
+                                                Text: =User().FullName
+                                                VerticalAlign: =VerticalAlign.Top
+                                          - txtS1UserEmail:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfColorMuted
+                                                FillPortions: =0
+                                                Height: =40
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =13
+                                                Text: =User().Email
+                                                VerticalAlign: =VerticalAlign.Top
+                              - txtS1SignInError:
                                   Control: ModernText
                                   Properties:
-                                    Color: =RGBA(185, 28, 28, 1)
-                                    Fill: =RGBA(254, 226, 226, 1)
-                                    Height: =36
-                                    LayoutMinHeight: =36
-                                    LayoutMinWidth: =120
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =nfColorDangerFg
+                                    Fill: =nfColorDangerBg
+                                    FillPortions: =0
+                                    Height: =If(Screen1.Width >= 480, 52, 70)
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =8
                                     PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
                                     RadiusBottomLeft: =6
                                     RadiusBottomRight: =6
                                     RadiusTopLeft: =6
                                     RadiusTopRight: =6
                                     Size: =13
-                                    Text: =locError
-                                    Visible: =!IsBlank(locError)
+                                    Text: =locS1SignInError
+                                    VerticalAlign: =VerticalAlign.Top
+                                    Visible: =!IsBlank(locS1SignInError)
                               - btnS1SignIn:
                                   Control: ModernButton
                                   Properties:
-                                    AccessibleLabel: ="Sign in"
+                                    AccessibleLabel: ="Continue to the IT portal"
                                     BasePaletteColor: =RGBA(2, 132, 199, 1)
+                                    DisplayMode: =If(locS1Busy, DisplayMode.Disabled, DisplayMode.Edit)
                                     FontWeight: =FontWeight.Semibold
                                     Height: =44
                                     Icon: ="ArrowRight"
@@ -331,49 +374,251 @@ Screens:
                                     LayoutMinHeight: =44
                                     LayoutMinWidth: =120
                                     OnSelect: |-
-                                      =UpdateContext({locSubmitted: true});
-                                      If(
-                                          IsBlank(Trim(inpS1Username.Text)) || IsBlank(inpS1Password.Text),
-                                          UpdateContext({locError: "Enter both your username and password."}),
-                                          UpdateContext({locError: Blank(), locSubmitted: false});
-                                          Notify("Sign-in submitted for " & Trim(inpS1Username.Text) & ".", NotificationType.Success)
+                                      =UpdateContext({locS1Busy: true, locS1SignInError: Blank(), locS1ShowContact: false});
+                                      With(
+                                          {portalUser: LookUp('IT Portal Users', Email = User().Email)},
+                                          If(
+                                              IsError(portalUser),
+                                              UpdateContext({locS1Busy: false, locS1SignInError: "We couldn't verify your access. Try again."}),
+                                              With(
+                                                  {
+                                                      decision: If(
+                                                          IsBlank(portalUser), "NotRegistered",
+                                                          portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Active, "Granted",
+                                                          portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Locked, "Locked",
+                                                          "Disabled"
+                                                      ),
+                                                      reason: If(
+                                                          IsBlank(portalUser), "No IT Portal Users record",
+                                                          portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Active, "Active access",
+                                                          portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Locked, "Access status Locked",
+                                                          portalUser.'Access Status' = 'Access Status (IT Portal Users)'.Disabled, "Access status Disabled",
+                                                          "Access status not active"
+                                                      )
+                                                  },
+                                                  With(
+                                                      {
+                                                          logRecord: IfError(
+                                                              Patch(
+                                                                  'Sign-in Logs',
+                                                                  Defaults('Sign-in Logs'),
+                                                                  {
+                                                                      Summary: If(decision = "Granted", "Granted sign-in · ", "Denied sign-in · ") & User().Email,
+                                                                      Email: User().Email,
+                                                                      Outcome: If(decision = "Granted", 'Outcome (Sign-in Logs)'.Granted, 'Outcome (Sign-in Logs)'.Denied),
+                                                                      Reason: reason,
+                                                                      'Attempted On': Now()
+                                                                  }
+                                                              ),
+                                                              Blank()
+                                                          )
+                                                      },
+                                                      If(
+                                                          IsBlank(logRecord),
+                                                          UpdateContext({locS1Busy: false, locS1SignInError: "We couldn't verify your access. Try again."}),
+                                                          Set(gblLastSignIn, logRecord);
+                                                          If(
+                                                              decision = "Granted",
+                                                              Set(gblPortalUser, portalUser);
+                                                              Set(gblDenyReason, Blank());
+                                                              UpdateContext({locS1Busy: false});
+                                                              Navigate(HomeScreen, ScreenTransition.Fade),
+                                                              Set(gblPortalUser, Blank());
+                                                              Set(gblDenyReason, decision);
+                                                              UpdateContext({locS1Busy: false});
+                                                              Navigate(AccessDeniedScreen, ScreenTransition.Fade)
+                                                          )
+                                                      )
+                                                  )
+                                              )
+                                          )
                                       )
                                     Size: =15
-                                    Text: ="Sign in"
-                              - txtS1Or:
-                                  Control: ModernText
-                                  Properties:
-                                    Align: =Align.Center
-                                    Color: =RGBA(100, 116, 139, 1)
-                                    Height: =20
-                                    LayoutMinHeight: =20
-                                    LayoutMinWidth: =120
-                                    PaddingBottom: =0
-                                    PaddingTop: =0
-                                    Size: =12
-                                    Text: ="or"
-                              - btnS1Sso:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: ="Continue with company single sign-on"
-                                    Appearance: =ButtonAppearance.Outline
-                                    Height: =44
-                                    Icon: ="Person"
-                                    LayoutMinHeight: =44
-                                    LayoutMinWidth: =120
-                                    OnSelect: =Notify("You're signed in with your Microsoft account as " & User().FullName & " (" & User().Email & ").", NotificationType.Success)
-                                    Size: =14
-                                    Text: ="Continue with company SSO"
+                                    Text: =If(locS1Busy, "Checking access…", "Continue to portal")
                               - txtS1HelpNote:
                                   Control: ModernText
                                   Properties:
                                     Align: =Align.Center
                                     Color: =RGBA(100, 116, 139, 1)
-                                    Height: =36
+                                    Height: =If(Screen1.Width >= 480, 42, 58)
                                     LayoutMinHeight: =36
                                     LayoutMinWidth: =120
                                     Size: =12
-                                    Text: ="Need access? Contact the IT Service Desk · ext. 4357"
+                                    Text: |-
+                                      =If(
+                                          IsBlank(nfPrimaryContact),
+                                          "Need access? Contact the IT Service Desk.",
+                                          "Need access? Contact " & nfPrimaryContact.'Channel Name' &
+                                          If(IsBlank(nfPrimaryContact.Phone), "", " · " & nfPrimaryContact.Phone)
+                                      )
+                                    Visible: =!locS1ShowContact
+                              - btnS1ContactInline:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Show IT support contact details"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =ButtonAppearance.Subtle
+                                    Color: =nfColorSky
+                                    FillPortions: =0
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =UpdateContext({locS1ShowContact: true, locS1SignInError: Blank()})
+                                    Size: =14
+                                    Text: ="Contact IT support"
+                                    Visible: =!locS1ShowContact
+                                    Width: =Parent.Width
+                              - conS1ContactPanel:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfColorInfoBg
+                                    FillPortions: =0
+                                    Height: |-
+                                      =If(Screen1.Width >= 480, 24, 16) + conS1ContactHead.Height + 4 + txtS1ContactDetails.Height +
+                                      If(IsBlank(nfPrimaryContact), 0, 4 + conS1ContactActions.Height)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(Screen1.Width >= 480, 12, 8)
+                                    PaddingLeft: =If(Screen1.Width >= 480, 12, 8)
+                                    PaddingRight: =If(Screen1.Width >= 480, 12, 8)
+                                    PaddingTop: =If(Screen1.Width >= 480, 12, 8)
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    Visible: =locS1ShowContact
+                                  Children:
+                                    - conS1ContactHead:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =44
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =8
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - txtS1ContactTitle:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Color: =nfColorText
+                                                FillPortions: =1
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =15
+                                                Text: ="Contact IT"
+                                                Wrap: =false
+                                          - btnS1ContactClose:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Close IT contact details"
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Subtle
+                                                Color: =nfColorInfoFg
+                                                FillPortions: =0
+                                                Height: =44
+                                                Layout: =ButtonLayout.TextOnly
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =72
+                                                OnSelect: |-
+                                                  =UpdateContext({locS1ShowContact: false})
+                                                Size: =14
+                                                Text: ="Close"
+                                                Width: =72
+                                    - txtS1ContactDetails:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FillPortions: =0
+                                          Height: =If(Screen1.Width >= 480, 84, 100)
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: |-
+                                            =If(
+                                                IsBlank(nfPrimaryContact),
+                                                "Support contact details are unavailable.",
+                                                nfPrimaryContact.'Channel Name' & Char(10) & nfPrimaryContact.'Support Hours' &
+                                                If(IsBlank(nfPrimaryContact.Phone), "", Char(10) & nfPrimaryContact.Phone) &
+                                                If(IsBlank(nfPrimaryContact.Email), "", Char(10) & nfPrimaryContact.Email)
+                                            )
+                                          VerticalAlign: =VerticalAlign.Top
+                                    - conS1ContactActions:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =44
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =8
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Visible: =!IsBlank(nfPrimaryContact)
+                                        Children:
+                                          - btnS1ContactCall:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Call the IT Service Desk at " & nfPrimaryContact.Phone
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorInfoFg
+                                                Color: =nfColorInfoFg
+                                                FillPortions: =1
+                                                Height: =44
+                                                Layout: =ButtonLayout.TextOnly
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                OnSelect: |-
+                                                  =Launch("tel:" & Substitute(nfPrimaryContact.Phone, " ", ""))
+                                                Size: =14
+                                                Text: ="Call"
+                                                Visible: =!IsBlank(nfPrimaryContact.Phone)
+                                          - btnS1ContactEmail:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Email the IT Service Desk at " & nfPrimaryContact.Email
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorInfoFg
+                                                Color: =nfColorInfoFg
+                                                FillPortions: =1
+                                                Height: =44
+                                                Layout: =ButtonLayout.TextOnly
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                OnSelect: |-
+                                                  =Launch("mailto:" & nfPrimaryContact.Email)
+                                                Size: =14
+                                                Text: ="Email"
+                                                Visible: =!IsBlank(nfPrimaryContact.Email)
                   - conS1Hero:
                       Control: GroupContainer
                       Variant: ManualLayout
