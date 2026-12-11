@@ -4,6 +4,16 @@ A responsive self-service IT portal for employees, built as a Power Apps canvas 
 
 The app source is kept as Power Apps YAML (`.pa.yaml`). Provisioning scripts recreate every table, choice, security role and SharePoint list it uses.
 
+## Screenshots
+
+All data shown is sample data from a development environment.
+
+| My tickets | Knowledge base |
+|---|---|
+| ![My tickets: open, resolved and all tabs with search and a ticket list](docs/screenshots/my-tickets.png) | ![Knowledge base: search, category filters and article list](docs/screenshots/knowledge-base.png) |
+| **Service status** | **My devices** |
+| ![Service status: overall health banner, per-service status and announcements](docs/screenshots/service-status.png) | ![My devices: device cards with status and warranty bars](docs/screenshots/my-devices.png) |
+
 ## Screens
 
 | Screen | What it does |
@@ -117,3 +127,7 @@ The zip is written to `solution/`. Import it in the target environment, then run
 
 - **Passwords:** the portal never stores them. Identity comes from Microsoft Entra ID (`User().Email`). The Dataverse access list controls who gets in.
 - **Starter data:** the support contact's phone number and hours, the knowledge articles and the sample devices (serials prefixed `SAMPLE-`) are starter content. Replace them with your organisation's real details before go-live.
+
+## License
+
+Released under the [MIT License](LICENSE).
