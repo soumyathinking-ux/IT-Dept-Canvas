@@ -1,0 +1,10 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnError
+  id: main
+  actions:
+    - kind: SendActivity
+      id: sayError
+      activity: "Something went wrong, so I stopped and changed nothing more. Error: {System.Error.Message}"
+    - kind: CancelAllDialogs
+      id: cancelAll

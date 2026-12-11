@@ -1,0 +1,83 @@
+kind: AdaptiveDialog
+modelDescription: "Retires (archives) a knowledge base article. Nothing is deleted."
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: "Retire knowledge article"
+    triggerQueries:
+      - "retire a knowledge article"
+      - "archive kb article"
+      - "remove an article"
+      - "delete an article"
+
+  actions:
+    - kind: InvokeFlowAction
+      id: verifyAdmin
+      input:
+        binding:
+          actorEmail: =System.User.Email
+      output:
+        binding:
+          isAdmin: Topic.IsAdmin
+      flowId: 71de4f45-d804-53e3-ada7-2f0677002229
+
+    - kind: ConditionGroup
+      id: adminGate
+      conditions:
+        - id: notAdmin
+          condition: =Topic.IsAdmin <> "true"
+          actions:
+            - kind: SendActivity
+              id: sayNotAdmin
+              activity: Only active IT Administrators can make changes through me. If that should be you, ask another administrator to check your role in the portal's Users screen.
+            - kind: EndDialog
+              id: endNotAdmin
+
+    - kind: Question
+      id: askTarget
+      alwaysPrompt: true
+      variable: init:Topic.Target
+      prompt: "What is the article's title?"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: confirmChange
+      alwaysPrompt: true
+      variable: init:Topic.Confirmed
+      prompt: "=\"Retire \" & Topic.Target & \"? It stays in Dataverse as Retired and leaves the portal. Nothing is deleted.\""
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: confirmGate
+      conditions:
+        - id: declined
+          condition: =Topic.Confirmed = false
+          actions:
+            - kind: SendActivity
+              id: sayCancelled
+              activity: Okay, I've changed nothing.
+            - kind: EndDialog
+              id: endCancelled
+
+    - kind: InvokeFlowAction
+      id: applyChange
+      input:
+        binding:
+          actorEmail: =System.User.Email
+          action: KBRetire
+          target: =Topic.Target
+          value: =""
+          note: =""
+      output:
+        binding:
+          outcome: Topic.Outcome
+          result: Topic.Result
+      flowId: df846fb0-0ea1-5474-8de1-2786e001bd03
+
+    - kind: SendActivity
+      id: sayResult
+      activity: "{Topic.Result}"
+
+    - kind: EndDialog
+      id: endDone

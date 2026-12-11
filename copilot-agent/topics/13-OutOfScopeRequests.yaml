@@ -1,0 +1,23 @@
+kind: AdaptiveDialog
+modelDescription: "Explains what the agent will not do: hard deletes, security roles, users, permissions, or edits to the app, flows or solution."
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: "Out of scope requests"
+    triggerQueries:
+      - "delete a ticket"
+      - "delete a user"
+      - "change security roles"
+      - "give someone admin"
+      - "edit a flow"
+      - "change the app"
+      - "remove permissions"
+      - "hard delete"
+
+  actions:
+    - kind: SendActivity
+      id: sayScope
+      activity: |-
+        I can't do that one. To keep the portal safe I never delete records, change security roles, users or permissions, or edit the app, flows or solution.
+        I can archive instead: retire an article, close a ticket or return a device. A Power Platform administrator can make the other changes in the admin center.

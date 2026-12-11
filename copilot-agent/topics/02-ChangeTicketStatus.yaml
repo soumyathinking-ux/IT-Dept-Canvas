@@ -1,0 +1,98 @@
+kind: AdaptiveDialog
+modelDescription: "Moves one ticket to New, In Progress, On Hold, Resolved or Closed."
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: "Change ticket status"
+    triggerQueries:
+      - "change ticket status"
+      - "put a ticket on hold"
+      - "mark a ticket resolved"
+      - "reopen a ticket"
+      - "move a ticket to in progress"
+
+  actions:
+    - kind: InvokeFlowAction
+      id: verifyAdmin
+      input:
+        binding:
+          actorEmail: =System.User.Email
+      output:
+        binding:
+          isAdmin: Topic.IsAdmin
+      flowId: 71de4f45-d804-53e3-ada7-2f0677002229
+
+    - kind: ConditionGroup
+      id: adminGate
+      conditions:
+        - id: notAdmin
+          condition: =Topic.IsAdmin <> "true"
+          actions:
+            - kind: SendActivity
+              id: sayNotAdmin
+              activity: Only active IT Administrators can make changes through me. If that should be you, ask another administrator to check your role in the portal's Users screen.
+            - kind: EndDialog
+              id: endNotAdmin
+
+    - kind: Question
+      id: askTarget
+      alwaysPrompt: true
+      variable: init:Topic.Target
+      prompt: "Which ticket number?"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askValue
+      alwaysPrompt: true
+      variable: init:Topic.Value
+      prompt: "What status should it have: New, In Progress, On Hold, Resolved or Closed?"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askNote
+      alwaysPrompt: true
+      variable: init:Topic.Note
+      prompt: "Add a resolution or status note, or say none."
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: confirmChange
+      alwaysPrompt: true
+      variable: init:Topic.Confirmed
+      prompt: "=\"Move \" & Topic.Target & \" to \" & Topic.Value & \"?\""
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: confirmGate
+      conditions:
+        - id: declined
+          condition: =Topic.Confirmed = false
+          actions:
+            - kind: SendActivity
+              id: sayCancelled
+              activity: Okay, I've changed nothing.
+            - kind: EndDialog
+              id: endCancelled
+
+    - kind: InvokeFlowAction
+      id: applyChange
+      input:
+        binding:
+          actorEmail: =System.User.Email
+          action: TicketStatus
+          target: =Topic.Target
+          value: =Topic.Value
+          note: =Topic.Note
+      output:
+        binding:
+          outcome: Topic.Outcome
+          result: Topic.Result
+      flowId: df846fb0-0ea1-5474-8de1-2786e001bd03
+
+    - kind: SendActivity
+      id: sayResult
+      activity: "{Topic.Result}"
+
+    - kind: EndDialog
+      id: endDone
