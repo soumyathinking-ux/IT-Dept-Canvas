@@ -19,6 +19,7 @@ Screens:
           Control: GroupContainer
           Variant: AutoLayout
           Properties:
+            DropShadow: =DropShadow.None
             Fill: =nfColorPage
             Height: =Parent.Height
             LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -30,6 +31,7 @@ Screens:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
+                  DropShadow: =DropShadow.None
                   Fill: =nfColorNavy
                   FillPortions: =0
                   Height: =116
@@ -42,6 +44,7 @@ Screens:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
+                        DropShadow: =DropShadow.None
                         Fill: =nfColorNavy
                         FillPortions: =0
                         Height: =64
@@ -58,6 +61,7 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
+                              DropShadow: =DropShadow.None
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =12
@@ -69,6 +73,7 @@ Screens:
                                   Variant: AutoLayout
                                   Properties:
                                     AlignInContainer: =AlignInContainer.Center
+                                    DropShadow: =DropShadow.None
                                     Fill: =nfColorSky
                                     FillPortions: =0
                                     Height: =40
@@ -115,6 +120,7 @@ Screens:
                             Variant: AutoLayout
                             Properties:
                               AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
                               FillPortions: =0
                               Height: =44
                               LayoutAlignItems: =LayoutAlignItems.Center
@@ -196,6 +202,7 @@ Screens:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
+                        DropShadow: =DropShadow.None
                         Fill: =nfColorNavy2
                         FillPortions: =0
                         Height: =52
@@ -211,6 +218,7 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
+                              DropShadow: =DropShadow.None
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =4
@@ -308,6 +316,7 @@ Screens:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
+                  DropShadow: =DropShadow.None
                   FillPortions: =0
                   Height: =Max(conMyTContent.Height + 56, MyTicketsScreen.Height - 172)
                   LayoutAlignItems: =LayoutAlignItems.Center
@@ -323,6 +332,7 @@ Screens:
                       Variant: AutoLayout
                       Properties:
                         AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
                         FillPortions: =0
                         Height: =htmMyTBanner.Height + 24 + conMyTToolbar.Height + 24 + conMyTPanes.Height
                         LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -390,6 +400,7 @@ Screens:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
+                                    DropShadow: =DropShadow.None
                                     FillPortions: =0
                                     Height: =If(MyTicketsScreen.Width >= 760, 44, 3 * 44 + 2 * 8)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -455,6 +466,7 @@ Screens:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
+                                    DropShadow: =DropShadow.None
                                     FillPortions: =0
                                     Height: =If(MyTicketsScreen.Width >= 760, 68, 68 + If(Len(inpMyTSearch.Text) > 0, 8 + 44, 0))
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -467,6 +479,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           FillPortions: =If(MyTicketsScreen.Width >= 760, 1, 0)
                                           Height: =20 + 4 + 44
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -540,6 +553,7 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
+                              DropShadow: =DropShadow.None
                               FillPortions: =0
                               Height: =If(MyTicketsScreen.Width >= 960, Max(conMyTListCard.Height, conMyTDetailCard.Height), If(locMyTShowDetail, conMyTDetailCard.Height, conMyTListCard.Height))
                               LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -578,6 +592,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           FillPortions: =0
                                           Height: =32
                                           LayoutAlignItems: =LayoutAlignItems.Center
@@ -591,6 +606,7 @@ Screens:
                                               Variant: AutoLayout
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorPurpleBg
                                                 FillPortions: =0
                                                 Height: =32
@@ -668,6 +684,7 @@ Screens:
                                               Properties:
                                                 BorderColor: =If(ThisItem.'Ticket Number' = locMyTSelected, nfColorSky, nfColorBorder)
                                                 BorderThickness: =If(ThisItem.'Ticket Number' = locMyTSelected, 2, 1)
+                                                DropShadow: =DropShadow.None
                                                 Fill: =If(ThisItem.'Ticket Number' = locMyTSelected, nfColorInfoBg, nfColorSurface)
                                                 Height: =Parent.TemplateHeight
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -682,6 +699,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       Fill: |-
                                                         =Switch(ThisItem.'Ticket Status',
                                                           'Ticket Status (IT Tickets)'.New, nfColorInfoFg,
@@ -699,6 +717,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
                                                       LayoutDirection: =LayoutDirection.Vertical
                                                       LayoutGap: =6
@@ -741,6 +760,7 @@ Screens:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
+                                                            DropShadow: =DropShadow.None
                                                             FillPortions: =0
                                                             Height: =24
                                                             LayoutAlignItems: =LayoutAlignItems.Center
@@ -827,6 +847,7 @@ Screens:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
+                                                            DropShadow: =DropShadow.None
                                                             FillPortions: =0
                                                             Height: =44
                                                             LayoutAlignItems: =LayoutAlignItems.Center
@@ -868,6 +889,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           Fill: =nfColorPage
                                           FillPortions: =0
                                           Height: =24 + 48 + 8 + txtMyTEmptyTitle.Height + 8 + txtMyTEmptyMessage.Height + 8 + 44 + 24
@@ -892,6 +914,7 @@ Screens:
                                               Variant: AutoLayout
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorInfoBg
                                                 FillPortions: =0
                                                 Height: =48
@@ -1024,6 +1047,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           Fill: =nfColorPage
                                           FillPortions: =0
                                           Height: =24 + 48 + 8 + txtMyTDetailEmptyTitle.Height + 8 + txtMyTDetailEmptyMessage.Height + 24
@@ -1048,6 +1072,7 @@ Screens:
                                               Variant: AutoLayout
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorPurpleBg
                                                 FillPortions: =0
                                                 Height: =48
@@ -1107,6 +1132,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           FillPortions: =0
                                           Height: |-
                                             =conMyTDetailHead.Height +
@@ -1129,6 +1155,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 FillPortions: =0
                                                 Height: =18 + 8 + txtMyTDetailTitle.Height + 8 + 24
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1170,6 +1197,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       FillPortions: =0
                                                       Height: =24
                                                       LayoutAlignItems: =LayoutAlignItems.Center
@@ -1258,6 +1286,7 @@ Screens:
                                               Properties:
                                                 BorderColor: =nfColorSuccessFg
                                                 BorderThickness: =1
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorSuccessBg
                                                 FillPortions: =0
                                                 Height: =16 + 44 + 6 + txtMyTReceiptOp.Height + 6 + txtMyTReceiptNumber.Height + 6 + txtMyTReceiptTitle.Height + 6 + txtMyTReceiptOld.Height + 6 + txtMyTReceiptRequested.Height + 6 + txtMyTReceiptSaved.Height + 16
@@ -1280,6 +1309,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       FillPortions: =0
                                                       Height: =44
                                                       LayoutAlignItems: =LayoutAlignItems.Center
@@ -1420,6 +1450,7 @@ Screens:
                                               Properties:
                                                 BorderColor: =nfColorDangerFg
                                                 BorderThickness: =1
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorDangerBg
                                                 FillPortions: =0
                                                 Height: =12 + txtMyTError.Height + 12
@@ -1455,6 +1486,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 Fill: =If(IsBlank(LookUp('IT Tickets', 'Ticket Number' = locMyTSelected && 'Requester Email' = nfMyEmail).Resolution), nfColorPage, nfColorSuccessBg)
                                                 FillPortions: =0
                                                 Height: =16 + 18 + 6 + txtMyTResolution.Height + 16
@@ -1506,6 +1538,7 @@ Screens:
                                               Properties:
                                                 BorderColor: =nfColorBorder
                                                 BorderThickness: =1
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorPage
                                                 FillPortions: =0
                                                 Height: =16 + txtMyTActionsCaption.Height + 12 + If(MyTicketsScreen.Width >= 480, 44, 44 + 8 + 44) + 16
@@ -1543,6 +1576,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       FillPortions: =0
                                                       Height: =If(MyTicketsScreen.Width >= 480, 44, 44 + 8 + 44)
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1622,6 +1656,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorBorder
                                                 FillPortions: =0
                                                 Height: =1
@@ -1632,6 +1667,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 FillPortions: =0
                                                 Height: =If(MyTicketsScreen.Width >= 480, Max(conMyTFieldCategory.Height, conMyTFieldRequester.Height), conMyTFieldCategory.Height + 12 + conMyTFieldRequester.Height)
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1645,6 +1681,7 @@ Screens:
                                                     Variant: AutoLayout
                                                     Properties:
                                                       AlignInContainer: =If(MyTicketsScreen.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                      DropShadow: =DropShadow.None
                                                       FillPortions: =If(MyTicketsScreen.Width >= 480, 1, 0)
                                                       Height: =18 + 4 + txtMyTCategory.Height
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1686,6 +1723,7 @@ Screens:
                                                     Variant: AutoLayout
                                                     Properties:
                                                       AlignInContainer: =If(MyTicketsScreen.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                      DropShadow: =DropShadow.None
                                                       FillPortions: =If(MyTicketsScreen.Width >= 480, 1, 0)
                                                       Height: =18 + 4 + txtMyTRequesterName.Height + 4 + txtMyTRequesterEmail.Height
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1739,6 +1777,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 FillPortions: =0
                                                 Height: =If(MyTicketsScreen.Width >= 480, Max(conMyTFieldCreated.Height, conMyTFieldModified.Height), conMyTFieldCreated.Height + 12 + conMyTFieldModified.Height)
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1752,6 +1791,7 @@ Screens:
                                                     Variant: AutoLayout
                                                     Properties:
                                                       AlignInContainer: =If(MyTicketsScreen.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                      DropShadow: =DropShadow.None
                                                       FillPortions: =If(MyTicketsScreen.Width >= 480, 1, 0)
                                                       Height: =18 + 4 + txtMyTCreated.Height
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1793,6 +1833,7 @@ Screens:
                                                     Variant: AutoLayout
                                                     Properties:
                                                       AlignInContainer: =If(MyTicketsScreen.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                      DropShadow: =DropShadow.None
                                                       FillPortions: =If(MyTicketsScreen.Width >= 480, 1, 0)
                                                       Height: =18 + 4 + txtMyTModified.Height
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1833,6 +1874,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 FillPortions: =0
                                                 Height: =18 + 6 + txtMyTDescription.Height
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1873,6 +1915,7 @@ Screens:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
+                  DropShadow: =DropShadow.None
                   FillPortions: =0
                   Height: =Max(320, MyTicketsScreen.Height - 172)
                   LayoutAlignItems: =LayoutAlignItems.Center
@@ -1917,6 +1960,7 @@ Screens:
                             Variant: AutoLayout
                             Properties:
                               AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
                               Fill: =nfColorInfoBg
                               FillPortions: =0
                               Height: =48
@@ -1986,6 +2030,7 @@ Screens:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
+                  DropShadow: =DropShadow.None
                   Fill: =nfColorNavy
                   FillPortions: =0
                   Height: =56

@@ -19,6 +19,7 @@ Screens:
           Control: GroupContainer
           Variant: AutoLayout
           Properties:
+            DropShadow: =DropShadow.None
             Fill: =nfColorPage
             Height: =Parent.Height
             LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -30,6 +31,7 @@ Screens:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
+                  DropShadow: =DropShadow.None
                   Fill: =nfColorNavy
                   FillPortions: =0
                   Height: =116
@@ -42,6 +44,7 @@ Screens:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
+                        DropShadow: =DropShadow.None
                         Fill: =nfColorNavy
                         FillPortions: =0
                         Height: =64
@@ -58,6 +61,7 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
+                              DropShadow: =DropShadow.None
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =12
@@ -69,6 +73,7 @@ Screens:
                                   Variant: AutoLayout
                                   Properties:
                                     AlignInContainer: =AlignInContainer.Center
+                                    DropShadow: =DropShadow.None
                                     Fill: =nfColorSky
                                     FillPortions: =0
                                     Height: =40
@@ -114,6 +119,7 @@ Screens:
                             Variant: AutoLayout
                             Properties:
                               AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
                               FillPortions: =0
                               Height: =44
                               LayoutAlignItems: =LayoutAlignItems.Center
@@ -194,6 +200,7 @@ Screens:
                       Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
+                        DropShadow: =DropShadow.None
                         Fill: =nfColorNavy2
                         FillPortions: =0
                         Height: =52
@@ -209,6 +216,7 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
+                              DropShadow: =DropShadow.None
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =4
@@ -305,6 +313,7 @@ Screens:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
+                  DropShadow: =DropShadow.None
                   FillPortions: =0
                   Height: =Max(conStatContent.Height + 56, ServiceStatusScreen.Height - 172)
                   LayoutAlignItems: =LayoutAlignItems.Center
@@ -319,6 +328,7 @@ Screens:
                       Variant: AutoLayout
                       Properties:
                         AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
                         FillPortions: =0
                         Height: =conStatHealthBand.Height + 24 + conStatMain.Height
                         LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -333,6 +343,7 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               AlignInContainer: =AlignInContainer.Stretch
+                              DropShadow: =DropShadow.None
                               FillPortions: =0
                               Height: =htmStatHealth.Height
                               LayoutMinHeight: =0
@@ -432,6 +443,7 @@ Screens:
                             Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
+                              DropShadow: =DropShadow.None
                               FillPortions: =0
                               Height: =If(ServiceStatusScreen.Width >= 960, Max(540, ServiceStatusScreen.Height - 228), 2 * Max(540, ServiceStatusScreen.Height - 228) + 24)
                               LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -468,6 +480,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           FillPortions: =0
                                           Height: =50
                                           LayoutAlignItems: =LayoutAlignItems.Center
@@ -481,6 +494,7 @@ Screens:
                                               Variant: AutoLayout
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorInfoBg
                                                 FillPortions: =0
                                                 Height: =40
@@ -508,6 +522,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutGap: =2
@@ -560,6 +575,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorSurface
                                                 Height: =Parent.TemplateHeight
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -570,6 +586,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
                                                       LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =12
@@ -580,6 +597,7 @@ Screens:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
+                                                            DropShadow: =DropShadow.None
                                                             Fill: |-
                                                               =Switch(ThisItem.'Service State',
                                                                 'Service State (IT Services)'.Operational, nfColorSuccessFg,
@@ -597,6 +615,7 @@ Screens:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
+                                                            DropShadow: =DropShadow.None
                                                             LayoutAlignItems: =LayoutAlignItems.Stretch
                                                             LayoutDirection: =LayoutDirection.Vertical
                                                             LayoutGap: =6
@@ -610,6 +629,7 @@ Screens:
                                                                 Control: GroupContainer
                                                                 Variant: AutoLayout
                                                                 Properties:
+                                                                  DropShadow: =DropShadow.None
                                                                   FillPortions: =0
                                                                   Height: =If(ServiceStatusScreen.Width >= 760, 44, 74)
                                                                   LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -727,6 +747,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       Fill: =nfColorBorder
                                                       FillPortions: =0
                                                       Height: =1
@@ -737,6 +758,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           FillPortions: =0
                                           Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -756,6 +778,7 @@ Screens:
                                               Variant: AutoLayout
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorNeutralBg
                                                 FillPortions: =0
                                                 Height: =48
@@ -838,6 +861,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           FillPortions: =0
                                           Height: =50
                                           LayoutAlignItems: =LayoutAlignItems.Center
@@ -851,6 +875,7 @@ Screens:
                                               Variant: AutoLayout
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorInfoBg
                                                 FillPortions: =0
                                                 Height: =40
@@ -878,6 +903,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutGap: =2
@@ -930,6 +956,7 @@ Screens:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorSurface
                                                 Height: =Parent.TemplateHeight
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -940,6 +967,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       LayoutAlignItems: =LayoutAlignItems.Stretch
                                                       LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =12
@@ -950,6 +978,7 @@ Screens:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
+                                                            DropShadow: =DropShadow.None
                                                             Fill: |-
                                                               =Switch(ThisItem.Severity.Value,
                                                                 "Critical", nfColorDangerFg,
@@ -965,6 +994,7 @@ Screens:
                                                           Control: GroupContainer
                                                           Variant: AutoLayout
                                                           Properties:
+                                                            DropShadow: =DropShadow.None
                                                             LayoutAlignItems: =LayoutAlignItems.Stretch
                                                             LayoutDirection: =LayoutDirection.Vertical
                                                             LayoutGap: =6
@@ -978,6 +1008,7 @@ Screens:
                                                                 Control: GroupContainer
                                                                 Variant: AutoLayout
                                                                 Properties:
+                                                                  DropShadow: =DropShadow.None
                                                                   FillPortions: =0
                                                                   Height: =24
                                                                   LayoutAlignItems: =LayoutAlignItems.Center
@@ -1094,6 +1125,7 @@ Screens:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
+                                                      DropShadow: =DropShadow.None
                                                       Fill: =nfColorBorder
                                                       FillPortions: =0
                                                       Height: =1
@@ -1104,6 +1136,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          DropShadow: =DropShadow.None
                                           FillPortions: =0
                                           Height: =Max(540, ServiceStatusScreen.Height - 228) - 2 * If(ServiceStatusScreen.Width >= 760, 20, 16) - 62
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1123,6 +1156,7 @@ Screens:
                                               Variant: AutoLayout
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
+                                                DropShadow: =DropShadow.None
                                                 Fill: =nfColorNeutralBg
                                                 FillPortions: =0
                                                 Height: =48
@@ -1181,6 +1215,7 @@ Screens:
                 Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
+                  DropShadow: =DropShadow.None
                   Fill: =nfColorNavy
                   FillPortions: =0
                   Height: =56
