@@ -413,7 +413,7 @@ Screens:
                                         Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Show open tickets, " & Self.Text & If(Coalesce(locMyTTab, "Open") = "Open", ", selected", "")
-                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AlignInContainer: =If(App.Width >= 760, AlignInContainer.Start, AlignInContainer.Stretch)
                                           Appearance: =If(Coalesce(locMyTTab, "Open") = "Open", ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(Coalesce(locMyTTab, "Open") = "Open", RGBA(255, 255, 255, 1), nfColorSky)
@@ -431,7 +431,7 @@ Screens:
                                         Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Show resolved and closed tickets, " & Self.Text & If(locMyTTab = "Closed", ", selected", "")
-                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AlignInContainer: =If(App.Width >= 760, AlignInContainer.Start, AlignInContainer.Stretch)
                                           Appearance: =If(locMyTTab = "Closed", ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locMyTTab = "Closed", RGBA(255, 255, 255, 1), nfColorSky)
@@ -449,7 +449,7 @@ Screens:
                                         Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Show all tickets, " & Self.Text & If(locMyTTab = "All", ", selected", "")
-                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AlignInContainer: =If(App.Width >= 760, AlignInContainer.Start, AlignInContainer.Stretch)
                                           Appearance: =If(locMyTTab = "All", ButtonAppearance.Primary, ButtonAppearance.Outline)
                                           BasePaletteColor: =nfColorSky
                                           Color: =If(locMyTTab = "All", RGBA(255, 255, 255, 1), nfColorSky)
@@ -479,6 +479,7 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          AlignInContainer: =If(App.Width >= 760, AlignInContainer.Start, AlignInContainer.Stretch)
                                           DropShadow: =DropShadow.None
                                           FillPortions: =If(MyTicketsScreen.Width >= 760, 1, 0)
                                           Height: =20 + 4 + 44
@@ -1589,7 +1590,7 @@ Screens:
                                                           Control: ModernButton
                                                           Properties:
                                                             AccessibleLabel: ="Close ticket " & locMyTSelected
-                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            AlignInContainer: =If(App.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
                                                             BasePaletteColor: =nfColorSky
                                                             Color: =RGBA(255, 255, 255, 1)
                                                             DisplayMode: =If(locMyTBusy || IsBlank(locMyTSelected), DisplayMode.Disabled, DisplayMode.Edit)
@@ -1622,7 +1623,7 @@ Screens:
                                                           Control: ModernButton
                                                           Properties:
                                                             AccessibleLabel: ="Reopen ticket " & locMyTSelected
-                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            AlignInContainer: =If(App.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
                                                             Appearance: =ButtonAppearance.Outline
                                                             BasePaletteColor: =nfColorSky
                                                             Color: =nfColorSky

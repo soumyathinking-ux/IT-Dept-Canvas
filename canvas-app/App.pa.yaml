@@ -55,7 +55,7 @@ App:
       nfCssWarningBg = "background-color:#92400E;background-image:radial-gradient(circle at 88% 12%,rgba(253,230,138,0.35) 0%,rgba(253,230,138,0) 45%),linear-gradient(135deg,#451A03 0%,#92400E 55%,#B45309 100%);";
       nfCssDangerBg = "background-color:#991B1B;background-image:radial-gradient(circle at 88% 12%,rgba(252,165,165,0.35) 0%,rgba(252,165,165,0) 45%),linear-gradient(135deg,#450A0A 0%,#991B1B 55%,#B91C1C 100%);";
       nfCssAccentBg = "background-color:#2563EB;background-image:linear-gradient(90deg,#2563EB 0%,#06B6D4 100%);";
-      nfCssPanel = "border-radius:16px;box-shadow:0 12px 32px rgba(30,27,75,0.22);overflow:hidden;";
+      nfCssPanel = "border-radius:16px;box-shadow:0 4px 8px rgba(30,27,75,0.14);overflow:hidden;";
       nfCssEyebrow = "font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#67E8F9;margin:0;";
       nfCssHeadline = "font-size:32px;line-height:40px;font-weight:700;color:#FFFFFF;margin:0;";
       nfCssHeroBody = "font-size:15px;line-height:22px;color:#E0E7FF;margin:0;";

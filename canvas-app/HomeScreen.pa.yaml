@@ -47,8 +47,8 @@ Screens:
                         LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
                         LayoutMinHeight: =0
                         LayoutMinWidth: =0
-                        PaddingLeft: =If(HomeScreen.Width >= 960, 40, 16)
-                        PaddingRight: =If(HomeScreen.Width >= 960, 40, 16)
+                        PaddingLeft: =If(App.Width >= 960, 40, 16)
+                        PaddingRight: =If(App.Width >= 960, 40, 16)
                       Children:
                         - conHomeBrand:
                             Control: GroupContainer
@@ -104,7 +104,7 @@ Screens:
                                     PaddingTop: =0
                                     Size: =19
                                     Text: ="IT Service Desk"
-                                    Visible: =HomeScreen.Width >= 480
+                                    Visible: =App.Width >= 480
                                     Width: =180
                                     Wrap: =false
                         - conHomeUserArea:
@@ -121,7 +121,7 @@ Screens:
                               LayoutJustifyContent: =LayoutJustifyContent.End
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
-                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(HomeScreen.Width >= 760, 220 + 12, 0) + If(HomeScreen.Width >= 480, 120, 44))
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(App.Width >= 760, 220 + 12, 0) + If(App.Width >= 480, 120, 44))
                             Children:
                               - avtHomeUser:
                                   Control: ModernAvatar
@@ -151,7 +151,7 @@ Screens:
                                     PaddingTop: =0
                                     Size: =14
                                     Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
-                                    Visible: =!IsBlank(gblPortalUser) && HomeScreen.Width >= 760
+                                    Visible: =!IsBlank(gblPortalUser) && App.Width >= 760
                                     Width: =220
                                     Wrap: =false
                               - btnHomeSignOut:
@@ -173,9 +173,9 @@ Screens:
                                       Set(gblFocusTicketNumber, Blank());
                                       Set(gblKbFocusArticle, Blank());
                                       Navigate(LoginScreen, ScreenTransition.Fade)
-                                    Text: =If(HomeScreen.Width >= 480, "Sign out", "")
+                                    Text: =If(App.Width >= 480, "Sign out", "")
                                     Visible: =!IsBlank(gblPortalUser)
-                                    Width: =If(HomeScreen.Width >= 480, 120, 44)
+                                    Width: =If(App.Width >= 480, 120, 44)
                               - btnHomeSignIn:
                                   Control: ModernButton
                                   Properties:
@@ -202,8 +202,8 @@ Screens:
                         LayoutGap: =4
                         LayoutMinHeight: =0
                         LayoutMinWidth: =0
-                        PaddingLeft: =If(HomeScreen.Width >= 960, 40, 16)
-                        PaddingRight: =If(HomeScreen.Width >= 960, 40, 16)
+                        PaddingLeft: =If(App.Width >= 960, 40, 16)
+                        PaddingRight: =If(App.Width >= 960, 40, 16)
                       Children:
                         - conHomeNavLinks:
                             Control: GroupContainer
@@ -225,12 +225,12 @@ Screens:
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
                                     Height: =44
-                                    Icon: =If(HomeScreen.Width >= 960, "", "Home")
-                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Icon: =If(App.Width >= 960, "", "Home")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
-                                    Text: =If(HomeScreen.Width >= 960, "Home", "")
+                                    Text: =If(App.Width >= 960, "Home", "")
                                     Visible: =!IsBlank(gblPortalUser)
-                                    Width: =If(HomeScreen.Width >= 960, 88, 44)
+                                    Width: =If(App.Width >= 960, 88, 44)
                               - btnHomeNavMyTickets:
                                   Control: ModernButton
                                   Properties:
@@ -239,12 +239,12 @@ Screens:
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     Height: =44
-                                    Icon: =If(HomeScreen.Width >= 960, "", "TextBulletListSquare")
-                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Icon: =If(App.Width >= 960, "", "TextBulletListSquare")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
-                                    Text: =If(HomeScreen.Width >= 960, "My Tickets", "")
+                                    Text: =If(App.Width >= 960, "My Tickets", "")
                                     Visible: =!IsBlank(gblPortalUser)
-                                    Width: =If(HomeScreen.Width >= 960, 112, 44)
+                                    Width: =If(App.Width >= 960, 112, 44)
                               - btnHomeNavKb:
                                   Control: ModernButton
                                   Properties:
@@ -253,11 +253,11 @@ Screens:
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     Height: =44
-                                    Icon: =If(HomeScreen.Width >= 960, "", "Library")
-                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Icon: =If(App.Width >= 960, "", "Library")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
-                                    Text: =If(HomeScreen.Width >= 960, "Knowledge Base", "")
-                                    Width: =If(HomeScreen.Width >= 960, 136, 44)
+                                    Text: =If(App.Width >= 960, "Knowledge Base", "")
+                                    Width: =If(App.Width >= 960, 136, 44)
                               - btnHomeNavStatus:
                                   Control: ModernButton
                                   Properties:
@@ -266,11 +266,11 @@ Screens:
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     Height: =44
-                                    Icon: =If(HomeScreen.Width >= 960, "", "PulseSquare")
-                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Icon: =If(App.Width >= 960, "", "PulseSquare")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
-                                    Text: =If(HomeScreen.Width >= 960, "Service Status", "")
-                                    Width: =If(HomeScreen.Width >= 960, 132, 44)
+                                    Text: =If(App.Width >= 960, "Service Status", "")
+                                    Width: =If(App.Width >= 960, 132, 44)
                               - btnHomeNavDevices:
                                   Control: ModernButton
                                   Properties:
@@ -279,12 +279,12 @@ Screens:
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     Height: =44
-                                    Icon: =If(HomeScreen.Width >= 960, "", "Laptop")
-                                    Layout: =If(HomeScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    Icon: =If(App.Width >= 960, "", "Laptop")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
-                                    Text: =If(HomeScreen.Width >= 960, "My Devices", "")
+                                    Text: =If(App.Width >= 960, "My Devices", "")
                                     Visible: =!IsBlank(gblPortalUser)
-                                    Width: =If(HomeScreen.Width >= 960, 116, 44)
+                                    Width: =If(App.Width >= 960, 116, 44)
                         - btnHomeNavNewTicket:
                             Control: ModernButton
                             Properties:
@@ -299,9 +299,9 @@ Screens:
                               OnSelect: |-
                                 =Set(gblTicketPrefill, Blank());
                                 Navigate(NewTicketScreen, ScreenTransition.None)
-                              Text: =If(HomeScreen.Width >= 960, "New ticket", "")
+                              Text: =If(App.Width >= 960, "New ticket", "")
                               Visible: =!IsBlank(gblPortalUser)
-                              Width: =If(HomeScreen.Width >= 960, 132, 44)
+                              Width: =If(App.Width >= 960, 132, 44)
             - conHomeBody:
                 Control: GroupContainer
                 Variant: AutoLayout
@@ -330,16 +330,16 @@ Screens:
                         LayoutGap: =24
                         LayoutMinHeight: =0
                         LayoutMinWidth: =0
-                        Width: =Min(nfContentMaxWidth, HomeScreen.Width - 2 * If(HomeScreen.Width >= 960, 40, 16))
+                        Width: =Min(nfContentMaxWidth, App.Width - 2 * If(App.Width >= 960, 40, 16))
                       Children:
                         - conHomeBanner:
                             Control: GroupContainer
                             Variant: ManualLayout
                             Properties:
-                              DropShadow: =DropShadow.Regular
-                              Fill: =nfColorNavy
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(0, 0, 0, 0)
                               FillPortions: =0
-                              Height: =If(HomeScreen.Width >= 760, 284, HomeScreen.Width >= 480, 404, 456)
+                              Height: =If(App.Width >= 760, 284, App.Width >= 480, 404, 456)
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
                               RadiusBottomLeft: =nfRadiusCard
@@ -360,9 +360,9 @@ Screens:
                                           openT: Substitute(Substitute(Substitute(txtHomeTileOpenValue.Text, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"),
                                           svcT: Substitute(Substitute(Substitute(txtHomeTileSvcValue.Text, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"),
                                           devT: Substitute(Substitute(Substitute(txtHomeTileDevValue.Text, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"),
-                                          isWide: HomeScreen.Width >= 760,
-                                          padX: If(HomeScreen.Width >= 760, 32, 20),
-                                          padTop: If(HomeScreen.Width >= 760, 28, HomeScreen.Width >= 480, 24, 20)
+                                          isWide: App.Width >= 760,
+                                          padX: If(App.Width >= 760, 32, 20),
+                                          padTop: If(App.Width >= 760, 28, App.Width >= 480, 24, 20)
                                         },
                                         "<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
                                           "box-sizing:border-box;width:100%;min-height:" & (Self.Height - 12) & "px;" &
@@ -396,9 +396,9 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =8
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    PaddingBottom: =If(HomeScreen.Width >= 480, 24, 20)
-                                    PaddingLeft: =If(HomeScreen.Width >= 760, 32, 20)
-                                    PaddingRight: =If(HomeScreen.Width >= 760, 32, 20)
+                                    PaddingBottom: =If(App.Width >= 480, 24, 20)
+                                    PaddingLeft: =If(App.Width >= 760, 32, 20)
+                                    PaddingRight: =If(App.Width >= 760, 32, 20)
                                     PaddingTop: =0
                                     RadiusBottomLeft: =nfRadiusCard
                                     RadiusBottomRight: =nfRadiusCard
@@ -406,7 +406,7 @@ Screens:
                                     RadiusTopRight: =0
                                     Width: =Parent.Width
                                     X: =0
-                                    Y: =If(HomeScreen.Width >= 760, 152, HomeScreen.Width >= 480, 216, 272)
+                                    Y: =If(App.Width >= 760, 152, App.Width >= 480, 216, 272)
                                   Children:
                                     - conHomeRoleRow:
                                         Control: GroupContainer
@@ -414,7 +414,7 @@ Screens:
                                         Properties:
                                           DropShadow: =DropShadow.None
                                           FillPortions: =0
-                                          Height: =If(HomeScreen.Width >= 760, 56, 76)
+                                          Height: =If(App.Width >= 760, 56, 76)
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutGap: =8
@@ -457,7 +457,7 @@ Screens:
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =nfColorHeroText
                                                 FillPortions: =0
-                                                Height: =If(HomeScreen.Width >= 760, 24, 44)
+                                                Height: =If(App.Width >= 760, 24, 44)
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
@@ -466,7 +466,7 @@ Screens:
                                                 Text: |-
                                                   =With({jobTitle: gblPortalUser.'Job Title', dept: gblPortalUser.Department},
                                                     If(!IsBlank(jobTitle) && !IsBlank(dept), jobTitle & " · " & dept, Coalesce(jobTitle, dept, "")))
-                                                Wrap: =HomeScreen.Width < 760
+                                                Wrap: =App.Width < 760
                                     - txtHomeAccess:
                                         Control: ModernText
                                         Properties:
@@ -516,17 +516,17 @@ Screens:
                               Fill: =nfColorSurface
                               FillPortions: =0
                               Height: |-
-                                =With({annCount: CountRows(colAnnouncements), cardPad: If(HomeScreen.Width >= 760, 20, 16), rowSize: If(HomeScreen.Width >= 760, 168, 192)},
+                                =With({annCount: CountRows(colAnnouncements), cardPad: If(App.Width >= 760, 20, 16), rowSize: If(App.Width >= 760, 168, 192)},
                                   2 * cardPad + 32 + 12 + If(annCount = 0, 136,Min(2, annCount) * (rowSize + 6) + 6))
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =12
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
-                              PaddingBottom: =If(HomeScreen.Width >= 760, 20, 16)
-                              PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
-                              PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
-                              PaddingTop: =If(HomeScreen.Width >= 760, 20, 16)
+                              PaddingBottom: =If(App.Width >= 760, 20, 16)
+                              PaddingLeft: =If(App.Width >= 760, 20, 16)
+                              PaddingRight: =If(App.Width >= 760, 20, 16)
+                              PaddingTop: =If(App.Width >= 760, 20, 16)
                               RadiusBottomLeft: =nfRadiusCard
                               RadiusBottomRight: =nfRadiusCard
                               RadiusTopLeft: =nfRadiusCard
@@ -610,7 +610,7 @@ Screens:
                                           RadiusTopRight: =12
                                           Size: =12
                                           Text: =CountRows(colAnnouncements) & " active"
-                                          Visible: =CountRows(colAnnouncements) > 0 && HomeScreen.Width >= 480
+                                          Visible: =CountRows(colAnnouncements) > 0 && App.Width >= 480
                                           Width: =96
                                           Wrap: =false
                               - galHomeAnn:
@@ -619,11 +619,11 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Active IT announcements, pinned first then newest"
                                     FillPortions: =0
-                                    Height: =Min(2, CountRows(colAnnouncements)) * (If(HomeScreen.Width >= 760, 168, 192) + 6) + 6
+                                    Height: =Min(2, CountRows(colAnnouncements)) * (If(App.Width >= 760, 168, 192) + 6) + 6
                                     Items: =colAnnouncements
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =If(HomeScreen.Width >= 760, 168, 192)
+                                    TemplateSize: =If(App.Width >= 760, 168, 192)
                                     Visible: =CountRows(colAnnouncements) > 0
                                   Children:
                                     - conHomeAnnRow:
@@ -670,8 +670,8 @@ Screens:
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
                                                 PaddingBottom: =12
-                                                PaddingLeft: =If(HomeScreen.Width >= 760, 16, 12)
-                                                PaddingRight: =If(HomeScreen.Width >= 760, 16, 12)
+                                                PaddingLeft: =If(App.Width >= 760, 16, 12)
+                                                PaddingRight: =If(App.Width >= 760, 16, 12)
                                                 PaddingTop: =12
                                               Children:
                                                 - conHomeAnnMeta:
@@ -739,7 +739,7 @@ Screens:
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             Size: =12
-                                                            Text: =If(ThisItem.IsPinned && HomeScreen.Width >= 480, "Pinned · ", "") & If(HomeScreen.Width >= 480, "Published ", "") & Text(ThisItem.PublishOn, "mmm d, yyyy")
+                                                            Text: =If(ThisItem.IsPinned && App.Width >= 480, "Pinned · ", "") & If(App.Width >= 480, "Published ", "") & Text(ThisItem.PublishOn, "mmm d, yyyy")
                                                             Wrap: =false
                                                 - txtHomeAnnTitle:
                                                     Control: ModernText
@@ -748,14 +748,14 @@ Screens:
                                                       AlignInContainer: =AlignInContainer.Stretch
                                                       Color: =nfColorText
                                                       FontWeight: =FontWeight.Semibold
-                                                      Height: =If(HomeScreen.Width >= 760, 24, 48)
+                                                      Height: =If(App.Width >= 760, 24, 48)
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
                                                       Size: =16
                                                       Text: =ThisItem.Title
-                                                      Wrap: =HomeScreen.Width < 760
+                                                      Wrap: =App.Width < 760
                                                 - txtHomeAnnBody:
                                                     Control: ModernText
                                                     Properties:
@@ -769,6 +769,7 @@ Screens:
                                                       PaddingTop: =0
                                                       Size: =14
                                                       Text: =PlainText(ThisItem.Body)
+                                                      VerticalAlign: =VerticalAlign.Top
                               - conHomeAnnEmpty:
                                   Control: GroupContainer
                                   Variant: AutoLayout
@@ -870,9 +871,9 @@ Screens:
                             Properties:
                               DropShadow: =DropShadow.None
                               FillPortions: =0
-                              Height: =If(HomeScreen.Width >= 960, 184, HomeScreen.Width >= 480, 384, 784)
+                              Height: =If(App.Width >= 960, 184, App.Width >= 480, 384, 784)
                               LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutDirection: =If(HomeScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutDirection: =If(App.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
                               LayoutGap: =16
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
@@ -881,11 +882,12 @@ Screens:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
+                                    AlignInContainer: =If(App.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
                                     DropShadow: =DropShadow.None
-                                    FillPortions: =If(HomeScreen.Width >= 960, 1, 0)
-                                    Height: =If(HomeScreen.Width >= 480, 184, 384)
+                                    FillPortions: =If(App.Width >= 960, 1, 0)
+                                    Height: =If(App.Width >= 480, 184, 384)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutDirection: =If(HomeScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                    LayoutDirection: =If(App.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
                                     LayoutGap: =16
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
@@ -894,11 +896,12 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          AlignInContainer: =If(App.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
                                           BorderColor: =nfColorBorder
                                           BorderThickness: =1
                                           DropShadow: =DropShadow.Semilight
                                           Fill: =nfColorSurface
-                                          FillPortions: =If(HomeScreen.Width >= 480, 1, 0)
+                                          FillPortions: =If(App.Width >= 480, 1, 0)
                                           Height: =184
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -906,8 +909,8 @@ Screens:
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
                                           PaddingBottom: =12
-                                          PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
-                                          PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                          PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                          PaddingRight: =If(App.Width >= 760, 20, 16)
                                           PaddingTop: =12
                                           RadiusBottomLeft: =nfRadiusCard
                                           RadiusBottomRight: =nfRadiusCard
@@ -972,7 +975,7 @@ Screens:
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =32
+                                                      Size: =28
                                                       Text: |-
                                                         =Text(CountRows(Filter('IT Tickets',
                                                           'Requester Email' = nfMyEmail &&
@@ -1013,11 +1016,12 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          AlignInContainer: =If(App.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
                                           BorderColor: =nfColorBorder
                                           BorderThickness: =1
                                           DropShadow: =DropShadow.Semilight
                                           Fill: =nfColorSurface
-                                          FillPortions: =If(HomeScreen.Width >= 480, 1, 0)
+                                          FillPortions: =If(App.Width >= 480, 1, 0)
                                           Height: =184
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1025,8 +1029,8 @@ Screens:
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
                                           PaddingBottom: =12
-                                          PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
-                                          PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                          PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                          PaddingRight: =If(App.Width >= 760, 20, 16)
                                           PaddingTop: =12
                                           RadiusBottomLeft: =nfRadiusCard
                                           RadiusBottomRight: =nfRadiusCard
@@ -1091,7 +1095,7 @@ Screens:
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =32
+                                                      Size: =28
                                                       Text: |-
                                                         =Text(CountRows(Filter('IT Tickets',
                                                           'Requester Email' = nfMyEmail &&
@@ -1127,16 +1131,17 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 Size: =12
-                                                Text: ="Resolved or closed in the last 30 days"
+                                                Text: ="Includes closed tickets"
                               - conHomeMetricPairB:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
+                                    AlignInContainer: =If(App.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
                                     DropShadow: =DropShadow.None
-                                    FillPortions: =If(HomeScreen.Width >= 960, 1, 0)
-                                    Height: =If(HomeScreen.Width >= 480, 184, 384)
+                                    FillPortions: =If(App.Width >= 960, 1, 0)
+                                    Height: =If(App.Width >= 480, 184, 384)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
-                                    LayoutDirection: =If(HomeScreen.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                                    LayoutDirection: =If(App.Width >= 480, LayoutDirection.Horizontal, LayoutDirection.Vertical)
                                     LayoutGap: =16
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
@@ -1145,11 +1150,12 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          AlignInContainer: =If(App.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
                                           BorderColor: =nfColorBorder
                                           BorderThickness: =1
                                           DropShadow: =DropShadow.Semilight
                                           Fill: =nfColorSurface
-                                          FillPortions: =If(HomeScreen.Width >= 480, 1, 0)
+                                          FillPortions: =If(App.Width >= 480, 1, 0)
                                           Height: =184
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1157,8 +1163,8 @@ Screens:
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
                                           PaddingBottom: =12
-                                          PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
-                                          PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                          PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                          PaddingRight: =If(App.Width >= 760, 20, 16)
                                           PaddingTop: =12
                                           RadiusBottomLeft: =nfRadiusCard
                                           RadiusBottomRight: =nfRadiusCard
@@ -1223,7 +1229,7 @@ Screens:
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =32
+                                                      Size: =28
                                                       Text: =Text(CountIf(nfServicesWithIssues, true))
                                                       Wrap: =false
                                           - txtHomeTileSvcLabel:
@@ -1259,11 +1265,12 @@ Screens:
                                         Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
+                                          AlignInContainer: =If(App.Width >= 480, AlignInContainer.Start, AlignInContainer.Stretch)
                                           BorderColor: =nfColorBorder
                                           BorderThickness: =1
                                           DropShadow: =DropShadow.Semilight
                                           Fill: =nfColorSurface
-                                          FillPortions: =If(HomeScreen.Width >= 480, 1, 0)
+                                          FillPortions: =If(App.Width >= 480, 1, 0)
                                           Height: =184
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1271,8 +1278,8 @@ Screens:
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
                                           PaddingBottom: =12
-                                          PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
-                                          PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
+                                          PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                          PaddingRight: =If(App.Width >= 760, 20, 16)
                                           PaddingTop: =12
                                           RadiusBottomLeft: =nfRadiusCard
                                           RadiusBottomRight: =nfRadiusCard
@@ -1337,7 +1344,7 @@ Screens:
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =32
+                                                      Size: =28
                                                       Text: =Text(CountRows(colMyAssets))
                                                       Wrap: =false
                                           - txtHomeTileDevLabel:
@@ -1375,7 +1382,7 @@ Screens:
                             Properties:
                               DropShadow: =DropShadow.None
                               FillPortions: =0
-                              Height: =30 + 12 + If(HomeScreen.Width >= 1200, 1, HomeScreen.Width >= 760, 2, HomeScreen.Width >= 480, 3, 5) * (190 + 8) + 8
+                              Height: =30 + 12 + If(App.Width >= 1200, 1, App.Width >= 760, 2, App.Width >= 480, 3, 5) * (190 + 8) + 8
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =12
@@ -1403,7 +1410,7 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Quick actions"
                                     FillPortions: =0
-                                    Height: =If(HomeScreen.Width >= 1200, 1, HomeScreen.Width >= 760, 2, HomeScreen.Width >= 480, 3, 5) * (190 + 8) + 8
+                                    Height: =If(App.Width >= 1200, 1, App.Width >= 760, 2, App.Width >= 480, 3, 5) * (190 + 8) + 8
                                     Items: |-
                                       =Table(
                                         {Key: "new", Title: "New ticket", Description: "Report an issue or request help", IconName: "Add", ActionText: "Create ticket"},
@@ -1416,7 +1423,7 @@ Screens:
                                     TabIndex: =0
                                     TemplatePadding: =8
                                     TemplateSize: =190
-                                    WrapCount: =If(HomeScreen.Width >= 1200, 5, HomeScreen.Width >= 760, 3, HomeScreen.Width >= 480, 2, 1)
+                                    WrapCount: =If(App.Width >= 1200, 5, App.Width >= 760, 3, App.Width >= 480, 2, 1)
                                   Children:
                                     - conHomeQuickCard:
                                         Control: GroupContainer
@@ -1550,9 +1557,9 @@ Screens:
                             Properties:
                               DropShadow: =DropShadow.None
                               FillPortions: =0
-                              Height: =If(HomeScreen.Width >= 960, Max(conHomeTicketsPanel.Height, conHomeHealthPanel.Height), conHomeTicketsPanel.Height + 24 + conHomeHealthPanel.Height)
+                              Height: =If(App.Width >= 960, Max(conHomeTicketsPanel.Height, conHomeHealthPanel.Height), conHomeTicketsPanel.Height + 24 + conHomeHealthPanel.Height)
                               LayoutAlignItems: =LayoutAlignItems.Stretch
-                              LayoutDirection: =If(HomeScreen.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutDirection: =If(App.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
                               LayoutGap: =24
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
@@ -1561,24 +1568,24 @@ Screens:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    AlignInContainer: =If(HomeScreen.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
+                                    AlignInContainer: =If(App.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
-                                    FillPortions: =If(HomeScreen.Width >= 960, 3, 0)
+                                    FillPortions: =If(App.Width >= 960, 3, 0)
                                     Height: |-
-                                      =With({ticketCount: CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail)), cardPad: If(HomeScreen.Width >= 760, 20, 16)},
-                                        2 * cardPad + If(HomeScreen.Width >= 480, 44, 60) + 12 + If(ticketCount = 0, 240, Min(5, ticketCount) * 124))
+                                      =With({ticketCount: CountRows(Filter('IT Tickets', 'Requester Email' = nfMyEmail)), cardPad: If(App.Width >= 760, 20, 16)},
+                                        2 * cardPad + If(App.Width >= 480, 44, 60) + 12 + If(ticketCount = 0, 240, Min(5, ticketCount) * 124))
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =12
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
-                                    PaddingBottom: =If(HomeScreen.Width >= 760, 20, 16)
-                                    PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
-                                    PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
-                                    PaddingTop: =If(HomeScreen.Width >= 760, 20, 16)
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
                                     RadiusBottomLeft: =nfRadiusCard
                                     RadiusBottomRight: =nfRadiusCard
                                     RadiusTopLeft: =nfRadiusCard
@@ -1590,7 +1597,7 @@ Screens:
                                         Properties:
                                           DropShadow: =DropShadow.None
                                           FillPortions: =0
-                                          Height: =If(HomeScreen.Width >= 480, 44, 60)
+                                          Height: =If(App.Width >= 480, 44, 60)
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutGap: =12
@@ -1615,7 +1622,7 @@ Screens:
                                                 RadiusBottomRight: =8
                                                 RadiusTopLeft: =8
                                                 RadiusTopRight: =8
-                                                Visible: =HomeScreen.Width >= 480
+                                                Visible: =App.Width >= 480
                                                 Width: =32
                                               Children:
                                                 - icoHomeTickets:
@@ -1635,7 +1642,7 @@ Screens:
                                                 Color: =nfColorText
                                                 FillPortions: =1
                                                 FontWeight: =FontWeight.Semibold
-                                                Height: =If(HomeScreen.Width >= 480, 30, 60)
+                                                Height: =If(App.Width >= 480, 30, 60)
                                                 LayoutMinWidth: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
@@ -1643,7 +1650,7 @@ Screens:
                                                 PaddingTop: =0
                                                 Size: =20
                                                 Text: ="My latest tickets"
-                                                Wrap: =HomeScreen.Width < 480
+                                                Wrap: =App.Width < 480
                                           - btnHomeViewAllTickets:
                                               Control: ModernButton
                                               Properties:
@@ -1892,25 +1899,25 @@ Screens:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
-                                    AlignInContainer: =If(HomeScreen.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
+                                    AlignInContainer: =If(App.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
-                                    FillPortions: =If(HomeScreen.Width >= 960, 2, 0)
+                                    FillPortions: =If(App.Width >= 960, 2, 0)
                                     Height: |-
-                                      =With({svcCount: CountIf('IT Services', true), cardPad: If(HomeScreen.Width >= 760, 20, 16), chipCols: If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1)},
-                                        2 * cardPad + 32 + 12 + If(HomeScreen.Width >= 480, 60, 80) + 12 +
+                                      =With({svcCount: CountIf('IT Services', true), cardPad: If(App.Width >= 760, 20, 16), chipCols: If(App.Width >= 1200, 2, App.Width >= 960, 1, App.Width >= 480, 2, 1)},
+                                        2 * cardPad + 32 + 12 + If(App.Width >= 480, 60, 80) + 12 +
                                         If(svcCount = 0, 0, Min(4, RoundUp(svcCount / chipCols, 0)) * 76 + 4 + 12) + 44)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =12
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
-                                    PaddingBottom: =If(HomeScreen.Width >= 760, 20, 16)
-                                    PaddingLeft: =If(HomeScreen.Width >= 760, 20, 16)
-                                    PaddingRight: =If(HomeScreen.Width >= 760, 20, 16)
-                                    PaddingTop: =If(HomeScreen.Width >= 760, 20, 16)
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
                                     RadiusBottomLeft: =nfRadiusCard
                                     RadiusBottomRight: =nfRadiusCard
                                     RadiusTopLeft: =nfRadiusCard
@@ -1984,7 +1991,7 @@ Screens:
                                             =With({issueCount: CountIf(nfServicesWithIssues, true), majorCount: CountIf(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')},
                                               If(issueCount = 0, nfColorSuccessBg, majorCount > 0, nfColorDangerBg, nfColorWarningBg))
                                           FillPortions: =0
-                                          Height: =If(HomeScreen.Width >= 480, 60, 80)
+                                          Height: =If(App.Width >= 480, 60, 80)
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutGap: =12
@@ -2031,7 +2038,7 @@ Screens:
                                                         =With({issueCount: CountIf(nfServicesWithIssues, true), majorCount: CountIf(nfServicesWithIssues, 'Service State' = 'Service State (IT Services)'.'Major Outage')},
                                                           If(issueCount = 0, nfColorSuccessFg, majorCount > 0, nfColorDangerFg, nfColorWarningFg))
                                                       FontWeight: =FontWeight.Semibold
-                                                      Height: =If(HomeScreen.Width >= 480, 21, 42)
+                                                      Height: =If(App.Width >= 480, 21, 42)
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
@@ -2041,7 +2048,7 @@ Screens:
                                                         =With({issueCount: CountIf(nfServicesWithIssues, true)},
                                                           If(issueCount = 0, "All systems operational",
                                                             issueCount & If(issueCount = 1, " service needs attention", " services need attention")))
-                                                      Wrap: =HomeScreen.Width < 480
+                                                      Wrap: =App.Width < 480
                                                 - txtHomeHealthSummaryCaption:
                                                     Control: ModernText
                                                     Properties:
@@ -2064,13 +2071,13 @@ Screens:
                                         Properties:
                                           AccessibleLabel: ="IT service health, in service order"
                                           FillPortions: =0
-                                          Height: =Min(4, RoundUp(CountIf('IT Services', true) / If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1), 0)) * 76 + 4
+                                          Height: =Min(4, RoundUp(CountIf('IT Services', true) / If(App.Width >= 1200, 2, App.Width >= 960, 1, App.Width >= 480, 2, 1), 0)) * 76 + 4
                                           Items: =Sort('IT Services', 'Sort Order', SortOrder.Ascending)
                                           TabIndex: =0
                                           TemplatePadding: =4
                                           TemplateSize: =72
                                           Visible: =CountIf('IT Services', true) > 0
-                                          WrapCount: =If(HomeScreen.Width >= 1200, 2, HomeScreen.Width >= 960, 1, HomeScreen.Width >= 480, 2, 1)
+                                          WrapCount: =If(App.Width >= 1200, 2, App.Width >= 960, 1, App.Width >= 480, 2, 1)
                                         Children:
                                           - conHomeHealthChip:
                                               Control: GroupContainer
@@ -2196,7 +2203,7 @@ Screens:
                         RadiusBottomRight: =nfRadiusCard
                         RadiusTopLeft: =nfRadiusCard
                         RadiusTopRight: =nfRadiusCard
-                        Width: =Min(440, HomeScreen.Width - 32)
+                        Width: =Min(440, App.Width - 32)
                       Children:
                         - conHomeGateIcon:
                             Control: GroupContainer
@@ -2283,8 +2290,8 @@ Screens:
                   LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
                   LayoutMinHeight: =0
                   LayoutMinWidth: =0
-                  PaddingLeft: =If(HomeScreen.Width >= 960, 40, 16)
-                  PaddingRight: =If(HomeScreen.Width >= 960, 40, 16)
+                  PaddingLeft: =If(App.Width >= 960, 40, 16)
+                  PaddingRight: =If(App.Width >= 960, 40, 16)
                 Children:
                   - txtHomeCopyright:
                       Control: ModernText
@@ -2318,6 +2325,6 @@ Screens:
                         Text: |-
                           =If(IsBlank(nfPrimaryContact), "",
                             "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
-                        Visible: =HomeScreen.Width >= 760 && !IsBlank(nfPrimaryContact)
+                        Visible: =App.Width >= 760 && !IsBlank(nfPrimaryContact)
                         Width: =380
                         Wrap: =false
