@@ -174,7 +174,7 @@ Screens:
                       Properties:
                         DropShadow: =DropShadow.Regular
                         Fill: =nfColorIndigo
-                        FillPortions: =If(LoginScreen.Width >= 760, 1, 0)
+                        FillPortions: =0
                         Height: =If(LoginScreen.Width >= 760, 280, 200)
                         LayoutMinHeight: =0
                         LayoutMinWidth: =0
@@ -182,14 +182,15 @@ Screens:
                         RadiusBottomRight: =nfRadiusCard
                         RadiusTopLeft: =nfRadiusCard
                         RadiusTopRight: =nfRadiusCard
+                        Width: =If(LoginScreen.Width >= 760, conS1Main.Width - conS1Main.PaddingLeft - conS1Main.PaddingRight - conS1Main.LayoutGap - conS1LoginPane.Width, Parent.Width)
                       Children:
                         - htmS1Hero:
                             Control: HtmlViewer
                             Properties:
                               Height: =Parent.Height
                               HtmlText: |-
-                                ="<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
-                                "box-sizing:border-box;width:100%;height:" & Self.Height & "px;min-height:" & Self.Height & "px;padding:" &
+                                ="<div style=""" & nfCssFont & nfCssHeroBg &
+                                "border-radius:16px;overflow:hidden;box-sizing:border-box;width:100%;height:" & (Self.Height - 12) & "px;padding:" &
                                 If(LoginScreen.Width >= 760, "32px", "20px") &
                                 ";display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;"">" &
                                 "<p style=""" & nfCssEyebrow & """>INFORMATION TECHNOLOGY DEPARTMENT</p>" &
