@@ -65,7 +65,7 @@ Screens:
                                     AlignInContainer: =AlignInContainer.Center
                                     Fill: =nfColorSky
                                     Height: =40
-                                    Icon: ="Shield"
+                                    Icon: ="Toolbox"
                                     IconColor: =RGBA(255, 255, 255, 1)
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
@@ -1326,7 +1326,7 @@ Screens:
                                           AlignInContainer: =AlignInContainer.Center
                                           Fill: =nfColorInfoBg
                                           Height: =44
-                                          Icon: ="Headset"
+                                          Icon: ="PersonSupport"
                                           IconColor: =nfColorBrand
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
