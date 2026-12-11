@@ -64,7 +64,7 @@ Screens:
                               AccessibleLabel: ="IT Service Desk logo"
                               Fill: =nfColorSky
                               Height: =40
-                              Icon: ="Shield"
+                              Icon: ="Toolbox"
                               IconColor: =RGBA(255, 255, 255, 1)
                               IconStyle: =IconStyle.Filled
                               LayoutMinHeight: =40

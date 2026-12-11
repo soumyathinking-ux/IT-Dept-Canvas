@@ -89,7 +89,7 @@ Screens:
                                           AccessibleLabel: ="IT Service Desk logo"
                                           AlignInContainer: =AlignInContainer.Center
                                           Height: =24
-                                          Icon: ="Shield"
+                                          Icon: ="Toolbox"
                                           IconColor: =RGBA(255, 255, 255, 1)
                                           Width: =24
                               - txtStatBrand:
@@ -165,7 +165,7 @@ Screens:
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
                                     Height: =44
-                                    Icon: ="SignOut"
+                                    Icon: ="ArrowExit"
                                     OnSelect: |-
                                       =Set(gblPortalUser, Blank());
                                       Set(gblDenyReason, Blank());
@@ -237,7 +237,7 @@ Screens:
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     Height: =44
-                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "TicketDiagonal")
+                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "TextBulletListSquare")
                                     Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
                                     Text: =If(ServiceStatusScreen.Width >= 960, "My Tickets", "")
@@ -251,7 +251,7 @@ Screens:
                                     Appearance: =ButtonAppearance.Transparent
                                     Color: =nfColorNavText
                                     Height: =44
-                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "BookOpen")
+                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "Library")
                                     Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
                                     Text: =If(ServiceStatusScreen.Width >= 960, "Knowledge Base", "")
@@ -265,7 +265,7 @@ Screens:
                                     Color: =RGBA(255, 255, 255, 1)
                                     FontWeight: =FontWeight.Semibold
                                     Height: =44
-                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "Pulse")
+                                    Icon: =If(ServiceStatusScreen.Width >= 960, "", "PulseSquare")
                                     Layout: =If(ServiceStatusScreen.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
                                     Text: =If(ServiceStatusScreen.Width >= 960, "Service Status", "")
@@ -501,7 +501,7 @@ Screens:
                                                       AccessibleLabel: ="Services"
                                                       AlignInContainer: =AlignInContainer.Center
                                                       Height: =22
-                                                      Icon: ="Pulse"
+                                                      Icon: ="PulseSquare"
                                                       IconColor: =nfColorSky
                                                       Width: =22
                                           - conStatSvcHeadText:
@@ -776,7 +776,7 @@ Screens:
                                                       AccessibleLabel: ="No services"
                                                       AlignInContainer: =AlignInContainer.Center
                                                       Height: =24
-                                                      Icon: ="Pulse"
+                                                      Icon: ="PulseSquare"
                                                       IconColor: =nfColorMuted
                                                       Width: =24
                                           - txtStatSvcEmptyTitle:
@@ -871,7 +871,7 @@ Screens:
                                                       AccessibleLabel: ="Announcements"
                                                       AlignInContainer: =AlignInContainer.Center
                                                       Height: =22
-                                                      Icon: ="Megaphone"
+                                                      Icon: ="News"
                                                       IconColor: =nfColorSky
                                                       Width: =22
                                           - conStatAnnHeadText:
@@ -1143,7 +1143,7 @@ Screens:
                                                       AccessibleLabel: ="No announcements"
                                                       AlignInContainer: =AlignInContainer.Center
                                                       Height: =24
-                                                      Icon: ="Megaphone"
+                                                      Icon: ="News"
                                                       IconColor: =nfColorMuted
                                                       Width: =24
                                           - txtStatAnnEmptyTitle:
