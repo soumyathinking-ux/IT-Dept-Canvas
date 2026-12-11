@@ -1,21 +1,20 @@
-MIT License
+Copyright (c) 2026 Soumyadeep Sarkar. All rights reserved.
 
-Copyright (c) 2026 soumyathinking-ux
+This repository and everything in it, including the Power Apps canvas app source, the
+Dataverse and SharePoint scripts, the Power Automate flow definitions, the Power BI
+semantic model and report, the Copilot Studio agent, documentation and images (the
+"Work"), is published for viewing and portfolio purposes only.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+No licence is granted. You may not use, copy, modify, merge, publish, distribute,
+sublicense, sell, deploy or create derivative works from the Work, in whole or in part,
+without the prior explicit written permission of the copyright holder.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Unauthorised use, copying or distribution of the Work infringes the copyright holder's
+rights and may lead to legal action.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Permission, or a paid licence, is available on request. To ask, contact the author
+through the GitHub profile https://github.com/soumyathinking-ux.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO
+EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM
+OR IN CONNECTION WITH THE WORK.
