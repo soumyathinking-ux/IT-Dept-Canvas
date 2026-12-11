@@ -1,0 +1,38 @@
+relationship 70debc27-d739-58f5-8057-3e381ca50caf
+	fromColumn: Tickets.'Created Date'
+	toColumn: Date.Date
+
+relationship 17edde0f-b2e7-59ed-9404-09d7c6b6ff92
+	isActive: false
+	fromColumn: Tickets.'SLA Due Date'
+	toColumn: Date.Date
+
+relationship 537ae09f-f0fe-5197-8a25-bf9977106ec0
+	isActive: false
+	fromColumn: Tickets.'Resolved Date'
+	toColumn: Date.Date
+
+relationship b419b2b7-1551-50c0-b648-ecce36ff0d91
+	fromColumn: Tickets.'Priority Key'
+	toColumn: Priority.'Priority Key'
+
+relationship 8dd84bfd-9645-52d4-829a-e0cf0a0921d8
+	fromColumn: Tickets.'Status Key'
+	toColumn: Status.'Status Key'
+
+relationship 753ba27c-5550-5c98-b8ac-a01c9e181f04
+	fromColumn: Tickets.'Category Key'
+	toColumn: Category.'Category Key'
+
+relationship 88a68b3c-f3d8-5a18-98fd-0e757f434a36
+	fromColumn: 'Sign-ins'.'Sign-in Date'
+	toColumn: Date.Date
+
+relationship c54051ba-5a08-565d-b649-adb4568fb208
+	fromColumn: 'Audit Log'.'Logged Date'
+	toColumn: Date.Date
+
+relationship cbd94c22-bd47-53e5-8a12-add6a8363e73
+	isActive: false
+	fromColumn: Assets.'Warranty Ends On'
+	toColumn: Date.Date

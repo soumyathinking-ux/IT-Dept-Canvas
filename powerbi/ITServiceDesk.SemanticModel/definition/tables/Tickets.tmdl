@@ -1,0 +1,211 @@
+table Tickets
+	lineageTag: 4aff6a37-cb4a-5e8c-b7a5-a662009e7714
+
+	column 'Ticket Id'
+		dataType: string
+		isHidden
+		lineageTag: 87c05867-377a-5c0f-be06-4af12875de3f
+		summarizeBy: none
+		sourceColumn: Ticket Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ticket Number'
+		dataType: string
+		lineageTag: a83ebdf8-22e4-59ce-9798-37c1b389151c
+		summarizeBy: none
+		sourceColumn: Ticket Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: c2c4f55d-1d78-5901-a4f9-c75071fd1678
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Priority Key'
+		dataType: int64
+		isHidden
+		lineageTag: 7137757b-7d55-55ad-85e8-b2cc7a169eec
+		summarizeBy: none
+		sourceColumn: Priority Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Key'
+		dataType: int64
+		isHidden
+		lineageTag: ddc5ef47-4d5f-5f3f-b6e1-8c135a20f0e1
+		summarizeBy: none
+		sourceColumn: Status Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Key'
+		dataType: int64
+		isHidden
+		lineageTag: 1b7c5d4b-9588-55d4-a3b1-35a65940d1d8
+		summarizeBy: none
+		sourceColumn: Category Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Requester
+		dataType: string
+		lineageTag: 07d447a5-4001-5528-8dc6-98e15757531f
+		summarizeBy: none
+		sourceColumn: Requester
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: f0623725-8e02-5236-abfa-807ca88f7024
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 9f6bb3e4-9e6d-5854-b689-b62724e243bd
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Updated On'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: d75821ae-819b-5aad-b489-6e644375301e
+		summarizeBy: none
+		sourceColumn: Last Updated On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SLA Due On'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 079f4395-ccbe-5069-81d5-f42324f8d4d5
+		summarizeBy: none
+		sourceColumn: SLA Due On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date' = DATEVALUE(Tickets[Created On])
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 2bb2fb47-8a4f-53ea-8d98-8350924ecbfc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SLA Due Date' = IF(NOT ISBLANK(Tickets[SLA Due On]), DATEVALUE(Tickets[SLA Due On]))
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 6c0aca41-3729-50cd-8539-d0b49b114846
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Done' = RELATED(Status[Stage]) = "Done"
+		dataType: boolean
+		displayFolder: Flags
+		lineageTag: e769ce97-20d6-5d46-9232-0aefe9837a4f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved On' = IF(Tickets[Is Done], Tickets[Last Updated On])
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: fb7bff10-e766-56d0-9336-7c62d6791879
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved Date' = IF(Tickets[Is Done], DATEVALUE(Tickets[Last Updated On]))
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: ea9cdd00-434e-5bbb-844d-298e9cd6a2ba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolution Hours' = IF(Tickets[Is Done], DATEDIFF(Tickets[Created On], Tickets[Resolved On], MINUTE) / 60.0)
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d6b8e551-8d1a-540f-bff5-b06446d9be7c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Hours' = DATEDIFF(Tickets[Created On], IF(Tickets[Is Done], Tickets[Resolved On], NOW()), MINUTE) / 60.0
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 78c59c1a-e521-5d53-9b20-812d689bcb3f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Met SLA' =
+			VAR _due = COALESCE(Tickets[SLA Due On], Tickets[Created On] + RELATED(Priority[Target Hours]) / 24.0)
+			RETURN IF(Tickets[Is Done], Tickets[Resolved On] <= _due, NOW() <= _due)
+		dataType: boolean
+		displayFolder: Flags
+		lineageTag: afea4619-edd8-5258-94e0-c99f50dfd0a0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Breached' = NOT Tickets[Met SLA]
+		dataType: boolean
+		displayFolder: Flags
+		lineageTag: b84ef0c5-7b50-5d2a-a5dc-f886884de6a9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Band' =
+			SWITCH(TRUE(),
+			Tickets[Age Hours] < 4, "0-4 h",
+			Tickets[Age Hours] < 24, "4-24 h",
+			Tickets[Age Hours] < 72, "1-3 days",
+			Tickets[Age Hours] < 168, "3-7 days",
+			"7+ days")
+		dataType: string
+		lineageTag: ac6c0952-ac7d-5a33-b6a7-8749f7c22ce5
+		summarizeBy: none
+		sortByColumn: 'Age Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Band Sort' =             SWITCH(TRUE(), Tickets[Age Hours] < 4, 1, Tickets[Age Hours] < 24, 2, Tickets[Age Hours] < 72, 3, Tickets[Age Hours] < 168, 4, 5)
+		dataType: int64
+		isHidden
+		lineageTag: 93c2fc31-4eb8-570a-b7c6-688cdddadf3d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tickets = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(DataverseUrl),
+				    Data = Source{[Schema = "dbo", Item = "itd_ticket"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"itd_ticketid", "itd_ticketnumber", "itd_name", "itd_priority", "itd_ticketstatus", "itd_category", "itd_requestername", "owneridname", "createdon", "modifiedon", "itd_sladueon"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Kept, {{"itd_ticketid", "Ticket Id"}, {"itd_ticketnumber", "Ticket Number"}, {"itd_name", "Title"}, {"itd_priority", "Priority Key"}, {"itd_ticketstatus", "Status Key"}, {"itd_category", "Category Key"}, {"itd_requestername", "Requester"}, {"owneridname", "Owner"}, {"createdon", "Created On"}, {"modifiedon", "Last Updated On"}, {"itd_sladueon", "SLA Due On"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Ticket Id", type text}, {"Priority Key", Int64.Type}, {"Status Key", Int64.Type}, {"Category Key", Int64.Type}, {"Created On", type datetime}, {"Last Updated On", type datetime}, {"SLA Due On", type datetime}}),
+				    ToIST = Table.TransformColumns(Typed, {{"Created On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}, {"Last Updated On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}, {"SLA Due On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}})
+				in
+				    ToIST
+
+	annotation PBI_ResultType = Table
