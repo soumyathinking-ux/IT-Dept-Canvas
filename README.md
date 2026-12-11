@@ -128,6 +128,10 @@ The zip is written to `solution/`. Import it in the target environment, then run
 - **Passwords:** the portal never stores them. Identity comes from Microsoft Entra ID (`User().Email`). The Dataverse access list controls who gets in.
 - **Starter data:** the support contact's phone number and hours, the knowledge articles and the sample devices (serials prefixed `SAMPLE-`) are starter content. Replace them with your organisation's real details before go-live.
 
+## Author
+
+Built by **Soumyadeep Sarkar**. Connect on [LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6) or [GitHub](https://github.com/soumyathinking-ux).
+
 ## License
 
 All rights reserved. See [LICENSE](LICENSE) for terms.
