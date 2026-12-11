@@ -1,0 +1,25 @@
+kind: AdaptiveDialog
+modelDescription: "Lists what the agent can do."
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: "What can you do"
+    triggerQueries:
+      - "help"
+      - "what can you do"
+      - "what are your commands"
+      - "menu"
+
+  actions:
+    - kind: SendActivity
+      id: sayHelp
+      activity: |-
+        I'm the IT Admin Agent for the service desk portal. I can:
+        - Tickets: change priority or status, reassign, or close all resolved tickets
+        - Services: flag an outage or clear it, which updates the portal banner
+        - Knowledge base: publish, update or retire articles
+        - Devices: assign or return hardware
+        - Settings: change SLA hours, auto-close days, lockout rules or the escalation contact
+        - Summaries: open tickets, SLA breaches, workload or settings
+        I check you're an IT Administrator, read every change back for a yes, and log it in the Audit Log.

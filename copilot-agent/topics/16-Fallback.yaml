@@ -1,0 +1,9 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnUnknownIntent
+  id: main
+  priority: -1
+  actions:
+    - kind: SendActivity
+      id: sayUnknown
+      activity: I didn't catch that. Say "what can you do" to see the changes and summaries I handle.

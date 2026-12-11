@@ -1,0 +1,76 @@
+kind: AdaptiveDialog
+modelDescription: "Read-only summaries: open tickets by priority, current SLA breaches, workload per owner or the portal settings."
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: "Service desk summary"
+    triggerQueries:
+      - "show open tickets"
+      - "how many tickets are open"
+      - "sla breaches"
+      - "who has the most tickets"
+      - "team workload"
+      - "show settings"
+      - "give me a summary"
+
+  actions:
+    - kind: InvokeFlowAction
+      id: verifyAdmin
+      input:
+        binding:
+          actorEmail: =System.User.Email
+      output:
+        binding:
+          isAdmin: Topic.IsAdmin
+      flowId: 71de4f45-d804-53e3-ada7-2f0677002229
+
+    - kind: ConditionGroup
+      id: adminGate
+      conditions:
+        - id: notAdmin
+          condition: =Topic.IsAdmin <> "true"
+          actions:
+            - kind: SendActivity
+              id: sayNotAdmin
+              activity: Only active IT Administrators can see admin summaries. If that should be you, ask another administrator to check your role in the portal's Users screen.
+            - kind: EndDialog
+              id: endNotAdmin
+
+    - kind: Question
+      id: askSummary
+      alwaysPrompt: false
+      variable: init:Topic.SummaryType
+      prompt: Which summary would you like?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: open
+              displayName: Open tickets
+              synonyms: [open, backlog, open tickets]
+            - id: breaches
+              displayName: SLA breaches
+              synonyms: [breaches, breached, overdue, late]
+            - id: workload
+              displayName: Workload by owner
+              synonyms: [workload, owners, who has the most]
+            - id: settings
+              displayName: Portal settings
+              synonyms: [settings, config, configuration]
+
+    - kind: InvokeFlowAction
+      id: getSummary
+      input:
+        binding:
+          actorEmail: =System.User.Email
+          summaryType: =Topic.SummaryType.Id
+      output:
+        binding:
+          summary: Topic.Summary
+      flowId: d6e95f7d-01c6-50b4-8413-adfdabd4ef72
+
+    - kind: SendActivity
+      id: saySummary
+      activity: "{Topic.Summary}"

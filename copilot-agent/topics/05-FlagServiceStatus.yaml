@@ -1,0 +1,99 @@
+kind: AdaptiveDialog
+modelDescription: "Sets a service's state and message. The outage sync flow then posts or clears the banner on the portal."
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: "Flag service status"
+    triggerQueries:
+      - "flag an outage"
+      - "report an outage"
+      - "set service status"
+      - "email is down"
+      - "mark a service degraded"
+      - "service is back up"
+
+  actions:
+    - kind: InvokeFlowAction
+      id: verifyAdmin
+      input:
+        binding:
+          actorEmail: =System.User.Email
+      output:
+        binding:
+          isAdmin: Topic.IsAdmin
+      flowId: 71de4f45-d804-53e3-ada7-2f0677002229
+
+    - kind: ConditionGroup
+      id: adminGate
+      conditions:
+        - id: notAdmin
+          condition: =Topic.IsAdmin <> "true"
+          actions:
+            - kind: SendActivity
+              id: sayNotAdmin
+              activity: Only active IT Administrators can make changes through me. If that should be you, ask another administrator to check your role in the portal's Users screen.
+            - kind: EndDialog
+              id: endNotAdmin
+
+    - kind: Question
+      id: askTarget
+      alwaysPrompt: true
+      variable: init:Topic.Target
+      prompt: "Which service? For example Email, VPN or Wi-Fi."
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askValue
+      alwaysPrompt: true
+      variable: init:Topic.Value
+      prompt: "What is its state: Operational, Degraded, Partial Outage, Major Outage or Under Maintenance?"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askNote
+      alwaysPrompt: true
+      variable: init:Topic.Note
+      prompt: "What message should users see? Keep it to one sentence."
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: confirmChange
+      alwaysPrompt: true
+      variable: init:Topic.Confirmed
+      prompt: "=\"Set \" & Topic.Target & \" to \" & Topic.Value & \"? The portal banner updates within a minute.\""
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: confirmGate
+      conditions:
+        - id: declined
+          condition: =Topic.Confirmed = false
+          actions:
+            - kind: SendActivity
+              id: sayCancelled
+              activity: Okay, I've changed nothing.
+            - kind: EndDialog
+              id: endCancelled
+
+    - kind: InvokeFlowAction
+      id: applyChange
+      input:
+        binding:
+          actorEmail: =System.User.Email
+          action: ServiceState
+          target: =Topic.Target
+          value: =Topic.Value
+          note: =Topic.Note
+      output:
+        binding:
+          outcome: Topic.Outcome
+          result: Topic.Result
+      flowId: df846fb0-0ea1-5474-8de1-2786e001bd03
+
+    - kind: SendActivity
+      id: sayResult
+      activity: "{Topic.Result}"
+
+    - kind: EndDialog
+      id: endDone

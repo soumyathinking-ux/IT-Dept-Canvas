@@ -1,0 +1,8 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: SendActivity
+      id: greet
+      activity: Hi {System.User.DisplayName}, I'm the IT Admin Agent. Tell me what you'd like to change, or say "what can you do".
