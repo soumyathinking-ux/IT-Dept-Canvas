@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.2.0"
+VERSION = "1.0.3.0"
 NS = uuid.UUID("6f2b1d5e-3c4a-4b8e-9a77-1e2d3c4b5a69")
 
 def q(s):

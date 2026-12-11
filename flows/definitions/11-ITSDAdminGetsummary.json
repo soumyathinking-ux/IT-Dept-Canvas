@@ -296,13 +296,22 @@
                       }
                     },
                     "Workload_header": {
+                      "type": "Compose",
+                      "inputs": "@{concat('Workload across ', string(length(outputs('Owners'))), ' owner(s):\n', variables('Summary'))}",
+                      "runAfter": {
+                        "Each_owner": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Workload_text": {
                       "type": "SetVariable",
                       "inputs": {
                         "name": "Summary",
-                        "value": "@{concat('Workload across ', string(length(outputs('Owners'))), ' owner(s):\n', variables('Summary'))}"
+                        "value": "@outputs('Workload_header')"
                       },
                       "runAfter": {
-                        "Each_owner": [
+                        "Workload_header": [
                           "Succeeded"
                         ]
                       }

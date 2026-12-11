@@ -133,7 +133,7 @@ a = try_catch("Try", {
             "$filter": "IsPinned eq 1 and startswith(Title, '@{replace(" + T.format("itd_name") + ", '''', '''''')}')", "$top": 50}),
         "Expire_each_banner": foreach("@outputs('Find_open_banners')?['body/value']", {
             "Unpin_and_expire": op(SP, "PatchItem", {"dataset": env("site"), "table": env("ann"), "id": "@items('Expire_each_banner')?['ID']",
-                "item/IsPinned": False, "item/ExpiresOn": "@utcNow()"})}, ok("Find_open_banners")),
+                "item/Title": "@items('Expire_each_banner')?['Title']", "item/IsPinned": False, "item/ExpiresOn": "@utcNow()"})}, ok("Find_open_banners")),
         "Post_restored_notice": op(SP, "PostItem", {"dataset": env("site"), "table": env("ann"),
             "item/Title": "@{" + T.format("itd_name") + "} is back to normal", "item/Body": "@{coalesce(" + T.format("itd_statusmessage") + ", 'The service is fully operational again.')}",
             "item/Severity/Value": "Info", "item/PublishOn": "@utcNow()", "item/ExpiresOn": "@addDays(utcNow(), 1)", "item/IsPinned": False}, ok("Expire_each_banner")),

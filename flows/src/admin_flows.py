@@ -189,7 +189,8 @@ def build():
                     "workload": {"case": "workload", "actions": {"Each_owner": foreach("@outputs('Owners')", {
                         "Owner_tickets": {"type": "Query", "inputs": {"from": f"@{o}", "where": "@equals(item()?['_ownerid_value@OData.Community.Display.V1.FormattedValue'], items('Each_owner'))"}},
                         "Add_owner_line": append_var("Summary", "@{items('Each_owner')}: @{length(body('Owner_tickets'))} open\n", ok("Owner_tickets"))}, concurrency=1),
-                        "Workload_header": setvar("Summary", "@{concat('Workload across ', string(length(outputs('Owners'))), ' owner(s):\n', variables('Summary'))}", ok("Each_owner"))}},
+                        "Workload_header": compose("@{concat('Workload across ', string(length(outputs('Owners'))), ' owner(s):\n', variables('Summary'))}", ok("Each_owner")),
+                        "Workload_text": setvar("Summary", "@outputs('Workload_header')", ok("Workload_header"))}},
                     "settings": {"case": "settings", "actions": {"List_settings": dv_list("itd_portalsettings", "itd_name,itd_value", "statecode eq 0", "itd_name asc", 200),
                         "Setting_lines": {"type": "Select", "inputs": {"from": "@outputs('List_settings')?['body/value']", "select": "@concat(item()?['itd_name'], ' = ', coalesce(item()?['itd_value'], '(empty)'))"},
                                           "runAfter": ok("List_settings")},

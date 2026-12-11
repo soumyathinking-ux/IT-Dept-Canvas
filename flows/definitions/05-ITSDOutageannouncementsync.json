@@ -118,6 +118,7 @@
                           "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
                           "table": "@parameters('Announcements List (itd_AnnouncementsListId)')",
                           "id": "@items('Expire_each_banner')?['ID']",
+                          "item/Title": "@items('Expire_each_banner')?['Title']",
                           "item/IsPinned": false,
                           "item/ExpiresOn": "@utcNow()"
                         },
