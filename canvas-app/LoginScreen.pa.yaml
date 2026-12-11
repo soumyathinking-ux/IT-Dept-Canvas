@@ -3,6 +3,8 @@ Screens:
     Properties:
       Fill: =nfColorPage
       LoadingSpinnerColor: =nfColorSky
+      OnVisible: |-
+        =UpdateContext({locS1Relayout: true})
     Children:
       - conS1Root:
           Control: GroupContainer
@@ -176,20 +178,22 @@ Screens:
                         Fill: =nfColorIndigo
                         FillPortions: =If(LoginScreen.Width >= 760, 1, 0)
                         Height: =If(LoginScreen.Width >= 760, 280, 200)
+                        LayoutMaxWidth: =If(LoginScreen.Width >= 760, Max(200, conS1Main.Width - 464), 0)
                         LayoutMinHeight: =0
                         LayoutMinWidth: =0
                         RadiusBottomLeft: =nfRadiusCard
                         RadiusBottomRight: =nfRadiusCard
                         RadiusTopLeft: =nfRadiusCard
                         RadiusTopRight: =nfRadiusCard
+                        Width: =400
                       Children:
                         - htmS1Hero:
                             Control: HtmlViewer
                             Properties:
                               Height: =Parent.Height
                               HtmlText: |-
-                                ="<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
-                                "box-sizing:border-box;width:100%;height:" & Self.Height & "px;min-height:" & Self.Height & "px;padding:" &
+                                ="<div style=""" & nfCssFont & nfCssHeroBg &
+                                "border-radius:16px;overflow:hidden;box-sizing:border-box;width:100%;height:" & (Self.Height - 12) & "px;padding:" &
                                 If(LoginScreen.Width >= 760, "32px", "20px") &
                                 ";display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;"">" &
                                 "<p style=""" & nfCssEyebrow & """>INFORMATION TECHNOLOGY DEPARTMENT</p>" &
@@ -226,19 +230,19 @@ Screens:
                         DropShadow: =DropShadow.None
                         Fill: =nfColorPage
                         FillPortions: =0
-                        Height: =If(LoginScreen.Width >= 760, Max(680, conS1LoginCard.Height + 64), conS1LoginCard.Height)
+                        Height: =If(LoginScreen.Width >= 760, Max(680, conS1LoginCard.Height + 64), conS1LoginCard.Height) + If(locS1Relayout, 0, 1)
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutJustifyContent: =LayoutJustifyContent.Center
                         LayoutMinHeight: =0
-                        LayoutMinWidth: =If(LoginScreen.Width >= 960, 440, LoginScreen.Width >= 760, 380, 0)
+                        LayoutMinWidth: =If(LoginScreen.Width >= 760, 440, 0)
                         PaddingBottom: =If(LoginScreen.Width >= 760, 32, 0)
                         PaddingTop: =If(LoginScreen.Width >= 760, 32, 0)
                         RadiusBottomLeft: =0
                         RadiusBottomRight: =0
                         RadiusTopLeft: =0
                         RadiusTopRight: =0
-                        Width: =If(LoginScreen.Width >= 960, 440, LoginScreen.Width >= 760, 380, Parent.Width)
+                        Width: =If(locS1Relayout, 440, 441)
                       Children:
                         - conS1LoginCard:
                             Control: GroupContainer
