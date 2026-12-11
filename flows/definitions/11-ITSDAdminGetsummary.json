@@ -1,0 +1,427 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "actorEmail": {
+                  "title": "Actor email",
+                  "type": "string",
+                  "description": "Signed-in user's email",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "summaryType": {
+                  "title": "Summary type",
+                  "type": "string",
+                  "description": "open, breaches, workload or settings",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "actorEmail",
+                "summaryType"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Find_admin": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalusers",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_email eq '@{replace(toLower(trim(triggerBody()?['actorEmail'])), '''', '''''')}' and itd_portalrole eq 174400002 and itd_accessstatus eq 174400000",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Init_summary": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Summary",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Find_admin": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Is_admin": {
+          "type": "If",
+          "expression": {
+            "greater": [
+              "@length(outputs('Find_admin')?['body/value'])",
+              0
+            ]
+          },
+          "actions": {
+            "List_open": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "itd_tickets",
+                  "$select": "itd_ticketnumber,itd_name,itd_priority,itd_sladueon,createdon,_ownerid_value",
+                  "$filter": "itd_ticketstatus eq 174400000 or itd_ticketstatus eq 174400001 or itd_ticketstatus eq 174400002",
+                  "$orderby": "createdon asc",
+                  "$top": 500
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Filter_Low": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('List_open')?['body/value']",
+                "where": "@equals(item()?['itd_priority'], 174400000)"
+              },
+              "runAfter": {
+                "List_open": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Filter_Medium": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('List_open')?['body/value']",
+                "where": "@equals(item()?['itd_priority'], 174400001)"
+              },
+              "runAfter": {
+                "List_open": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Filter_High": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('List_open')?['body/value']",
+                "where": "@equals(item()?['itd_priority'], 174400002)"
+              },
+              "runAfter": {
+                "List_open": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Filter_Critical": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('List_open')?['body/value']",
+                "where": "@equals(item()?['itd_priority'], 174400003)"
+              },
+              "runAfter": {
+                "List_open": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Filter_breached": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('List_open')?['body/value']",
+                "where": "@and(not(empty(item()?['itd_sladueon'])), less(item()?['itd_sladueon'], utcNow()))"
+              },
+              "runAfter": {
+                "List_open": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Owners": {
+              "type": "Compose",
+              "inputs": "@union(body('Select_owners'), body('Select_owners'))",
+              "runAfter": {
+                "Select_owners": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Select_owners": {
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('List_open')?['body/value']",
+                "select": "@item()?['_ownerid_value@OData.Community.Display.V1.FormattedValue']"
+              },
+              "runAfter": {
+                "List_open": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Pick_summary": {
+              "type": "Switch",
+              "expression": "@toLower(triggerBody()?['summaryType'])",
+              "runAfter": {
+                "Filter_Low": [
+                  "Succeeded"
+                ],
+                "Filter_Medium": [
+                  "Succeeded"
+                ],
+                "Filter_High": [
+                  "Succeeded"
+                ],
+                "Filter_Critical": [
+                  "Succeeded"
+                ],
+                "Filter_breached": [
+                  "Succeeded"
+                ],
+                "Owners": [
+                  "Succeeded"
+                ]
+              },
+              "cases": {
+                "open": {
+                  "case": "open",
+                  "actions": {
+                    "Open_text": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Summary",
+                        "value": "@{concat('Open tickets: ', string(length(outputs('List_open')?['body/value'])), ' (Critical ', string(length(body('Filter_Critical'))), ', High ', string(length(body('Filter_High'))), ', Medium ', string(length(body('Filter_Medium'))), ', Low ', string(length(body('Filter_Low'))), '). Oldest: ', if(empty(outputs('List_open')?['body/value']), 'none', concat(first(outputs('List_open')?['body/value'])?['itd_ticketnumber'], ' ', first(outputs('List_open')?['body/value'])?['itd_name'])), '.')}"
+                      },
+                      "runAfter": {}
+                    }
+                  }
+                },
+                "breaches": {
+                  "case": "breaches",
+                  "actions": {
+                    "Breach_numbers": {
+                      "type": "Select",
+                      "inputs": {
+                        "from": "@body('Filter_breached')",
+                        "select": "@concat(item()?['itd_ticketnumber'], ' (', item()?['itd_priority@OData.Community.Display.V1.FormattedValue'], ')')"
+                      }
+                    },
+                    "Breach_text": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Summary",
+                        "value": "@{concat('SLA breaches: ', string(length(body('Filter_breached'))), if(empty(body('Filter_breached')), '. Nothing is overdue.', concat('. ', join(take(body('Breach_numbers'), 10), ', '), '.')))}"
+                      },
+                      "runAfter": {
+                        "Breach_numbers": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "workload": {
+                  "case": "workload",
+                  "actions": {
+                    "Each_owner": {
+                      "type": "Foreach",
+                      "foreach": "@outputs('Owners')",
+                      "actions": {
+                        "Owner_tickets": {
+                          "type": "Query",
+                          "inputs": {
+                            "from": "@outputs('List_open')?['body/value']",
+                            "where": "@equals(item()?['_ownerid_value@OData.Community.Display.V1.FormattedValue'], items('Each_owner'))"
+                          }
+                        },
+                        "Add_owner_line": {
+                          "type": "AppendToStringVariable",
+                          "inputs": {
+                            "name": "Summary",
+                            "value": "@{items('Each_owner')}: @{length(body('Owner_tickets'))} open\n"
+                          },
+                          "runAfter": {
+                            "Owner_tickets": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "runtimeConfiguration": {
+                        "concurrency": {
+                          "repetitions": 1
+                        }
+                      }
+                    },
+                    "Workload_header": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Summary",
+                        "value": "@{concat('Workload across ', string(length(outputs('Owners'))), ' owner(s):\n', variables('Summary'))}"
+                      },
+                      "runAfter": {
+                        "Each_owner": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "settings": {
+                  "case": "settings",
+                  "actions": {
+                    "List_settings": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_portalsettings",
+                          "$select": "itd_name,itd_value",
+                          "$filter": "statecode eq 0",
+                          "$orderby": "itd_name asc",
+                          "$top": 200
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Setting_lines": {
+                      "type": "Select",
+                      "inputs": {
+                        "from": "@outputs('List_settings')?['body/value']",
+                        "select": "@concat(item()?['itd_name'], ' = ', coalesce(item()?['itd_value'], '(empty)'))"
+                      },
+                      "runAfter": {
+                        "List_settings": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Settings_text": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Summary",
+                        "value": "@{join(body('Setting_lines'), '\n')}"
+                      },
+                      "runAfter": {
+                        "Setting_lines": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "default": {
+                "actions": {
+                  "Unknown_text": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Summary",
+                      "value": "Ask for open tickets, SLA breaches, workload or settings."
+                    },
+                    "runAfter": {}
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Not_admin_text": {
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "Summary",
+                  "value": "Only active IT Administrators can use admin summaries."
+                },
+                "runAfter": {}
+              }
+            }
+          },
+          "runAfter": {
+            "Init_summary": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Respond": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "summary": "@{variables('Summary')}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "summary": {
+                  "title": "summary",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Is_admin": [
+              "Succeeded",
+              "Failed"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD Admin - Get summary",
+  "_state": "on",
+  "_description": "Called by the IT admin agent: returns a plain-text snapshot of open tickets by priority, current SLA breaches, workload per owner or the portal settings. Read-only."
+}

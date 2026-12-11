@@ -1,0 +1,108 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "actorEmail": {
+                  "title": "Actor email",
+                  "type": "string",
+                  "description": "Email of the signed-in agent user",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "actorEmail"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Find_admin": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalusers",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_email eq '@{replace(toLower(trim(triggerBody()?['actorEmail'])), '''', '''''')}' and itd_portalrole eq 174400002 and itd_accessstatus eq 174400000",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Respond": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "isAdmin": "@{if(greater(length(outputs('Find_admin')?['body/value']), 0), 'true', 'false')}",
+              "displayName": "@{coalesce(first(outputs('Find_admin')?['body/value'])?['itd_name'], '')}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "isAdmin": {
+                  "title": "isAdmin",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                },
+                "displayName": {
+                  "title": "displayName",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Find_admin": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD Admin - Verify administrator",
+  "_state": "on",
+  "_description": "Called by the IT admin agent at the start of every admin conversation: returns whether the signed-in user is an active IT Administrator in Portal Users."
+}

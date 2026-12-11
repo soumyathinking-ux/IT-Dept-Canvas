@@ -1,0 +1,283 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_sharepointconnection"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "SharePoint Site URL (itd_SharePointSiteUrl)": {
+          "defaultValue": "https://0p1k4.sharepoint.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_SharePointSiteUrl"
+          }
+        },
+        "Announcements List (itd_AnnouncementsListId)": {
+          "defaultValue": "e6bf5a88-6995-41d0-b2b1-373805b9a5c9",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_AnnouncementsListId"
+          }
+        }
+      },
+      "triggers": {
+        "When_service_state_changes": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "itd_itservice",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "itd_servicestate"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "State_label": {
+              "type": "Compose",
+              "inputs": "@{triggerOutputs()?['body/_itd_servicestate_label']}",
+              "runAfter": {}
+            },
+            "Back_to_operational": {
+              "type": "If",
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/itd_servicestate']",
+                  174400000
+                ]
+              },
+              "actions": {
+                "Find_open_banners": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "GetItems"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                      "table": "@parameters('Announcements List (itd_AnnouncementsListId)')",
+                      "$filter": "IsPinned eq 1 and startswith(Title, '@{replace(triggerOutputs()?['body/itd_name'], '''', '''''')}')",
+                      "$top": 50
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                },
+                "Expire_each_banner": {
+                  "type": "Foreach",
+                  "foreach": "@outputs('Find_open_banners')?['body/value']",
+                  "actions": {
+                    "Unpin_and_expire": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "PatchItem"
+                        },
+                        "parameters": {
+                          "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                          "table": "@parameters('Announcements List (itd_AnnouncementsListId)')",
+                          "id": "@items('Expire_each_banner')?['ID']",
+                          "item/IsPinned": false,
+                          "item/ExpiresOn": "@utcNow()"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    }
+                  },
+                  "runAfter": {
+                    "Find_open_banners": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Post_restored_notice": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PostItem"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                      "table": "@parameters('Announcements List (itd_AnnouncementsListId)')",
+                      "item/Title": "@{triggerOutputs()?['body/itd_name']} is back to normal",
+                      "item/Body": "@{coalesce(triggerOutputs()?['body/itd_statusmessage'], 'The service is fully operational again.')}",
+                      "item/Severity/Value": "Info",
+                      "item/PublishOn": "@utcNow()",
+                      "item/ExpiresOn": "@addDays(utcNow(), 1)",
+                      "item/IsPinned": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {
+                    "Expire_each_banner": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Post_outage_banner": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                        "connectionName": "shared_sharepointonline",
+                        "operationId": "PostItem"
+                      },
+                      "parameters": {
+                        "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                        "table": "@parameters('Announcements List (itd_AnnouncementsListId)')",
+                        "item/Title": "@{triggerOutputs()?['body/itd_name']}: @{outputs('State_label')}",
+                        "item/Body": "@{coalesce(triggerOutputs()?['body/itd_statusmessage'], 'We are aware of the issue and working on it. Updates will follow here.')}",
+                        "item/Severity/Value": "@if(equals(triggerOutputs()?['body/itd_servicestate'], 174400003), 'Critical', if(equals(triggerOutputs()?['body/itd_servicestate'], 174400002), 'Critical', 'Advisory'))",
+                        "item/PublishOn": "@utcNow()",
+                        "item/ExpiresOn": "@addDays(utcNow(), 3)",
+                        "item/IsPinned": true
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    },
+                    "runAfter": {}
+                  }
+                }
+              },
+              "runAfter": {
+                "State_label": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Audit_service": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "@{triggerOutputs()?['body/itd_name']} set to @{outputs('State_label')}; announcement synced",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Service.AnnouncementSync",
+                  "item/itd_targettable": "itd_itservice",
+                  "item/itd_targetrecord": "@{triggerOutputs()?['body/itd_name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{outputs('State_label')}",
+                  "item/itd_source": "Flow: Outage announcement sync",
+                  "item/itd_outcome": "Succeeded"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Back_to_operational": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {}
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Log_failure_to_audit": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "Outage announcement sync failed: @{workflow()?['run']?['name']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Flow.Error",
+                  "item/itd_targettable": "flow",
+                  "item/itd_targetrecord": "@{workflow()?['run']?['name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{string(result('Try'))}",
+                  "item/itd_source": "Outage announcement sync",
+                  "item/itd_outcome": "Failed"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Fail_run": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "TryScopeFailed",
+                  "message": "Outage announcement sync failed; see the Audit Log table."
+                }
+              },
+              "runAfter": {
+                "Log_failure_to_audit": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD - Outage announcement sync",
+  "_description": "When a service's state changes on the status board: posts a pinned banner to the IT Announcements list for an outage, degradation or maintenance, and expires it with an all-clear when the service is Operational again.",
+  "_state": "on"
+}

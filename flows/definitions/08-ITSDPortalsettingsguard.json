@@ -1,0 +1,271 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Daily_0100_IST": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "India Standard Time"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "Defaults": {
+              "type": "Compose",
+              "inputs": [
+                {
+                  "key": "SLA.Critical.Hours",
+                  "value": "4",
+                  "type": "Number",
+                  "desc": "Hours to resolve a Critical ticket."
+                },
+                {
+                  "key": "SLA.High.Hours",
+                  "value": "8",
+                  "type": "Number",
+                  "desc": "Hours to resolve a High ticket."
+                },
+                {
+                  "key": "SLA.Medium.Hours",
+                  "value": "24",
+                  "type": "Number",
+                  "desc": "Hours to resolve a Medium ticket."
+                },
+                {
+                  "key": "SLA.Low.Hours",
+                  "value": "72",
+                  "type": "Number",
+                  "desc": "Hours to resolve a Low ticket."
+                },
+                {
+                  "key": "AutoClose.Days",
+                  "value": "5",
+                  "type": "Number",
+                  "desc": "Days a Resolved ticket waits for the requester before it closes automatically."
+                },
+                {
+                  "key": "Warranty.WarningDays",
+                  "value": "45",
+                  "type": "Number",
+                  "desc": "How far ahead the warranty watch looks."
+                },
+                {
+                  "key": "Lockout.Threshold",
+                  "value": "5",
+                  "type": "Number",
+                  "desc": "Denied sign-ins that lock a portal account."
+                },
+                {
+                  "key": "Lockout.WindowMinutes",
+                  "value": "15",
+                  "type": "Number",
+                  "desc": "Window for counting denied sign-ins."
+                },
+                {
+                  "key": "Notifications.AllowedDomain",
+                  "value": "0p1k4.onmicrosoft.com",
+                  "type": "Text",
+                  "desc": "Flows only email addresses in this domain, so test data never mails outsiders."
+                },
+                {
+                  "key": "Escalation.Contact",
+                  "value": "",
+                  "type": "Email",
+                  "desc": "Who gets SLA and security alerts. Empty means the primary support contact."
+                }
+              ],
+              "runAfter": {}
+            },
+            "List_existing_settings": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "itd_portalsettings",
+                  "$select": "itd_name",
+                  "$top": 500
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Defaults": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Existing_keys": {
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('List_existing_settings')?['body/value']",
+                "select": "@item()?['itd_name']"
+              },
+              "runAfter": {
+                "List_existing_settings": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Missing_settings": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Defaults')",
+                "where": "@not(contains(body('Existing_keys'), item()?['key']))"
+              },
+              "runAfter": {
+                "Existing_keys": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Create_missing": {
+              "type": "Foreach",
+              "foreach": "@body('Missing_settings')",
+              "actions": {
+                "Create_setting": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "itd_portalsettings",
+                      "item/itd_name": "@items('Create_missing')?['key']",
+                      "item/itd_value": "@items('Create_missing')?['value']",
+                      "item/itd_valuetype": "@items('Create_missing')?['type']",
+                      "item/itd_description": "@items('Create_missing')?['desc']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                },
+                "Audit_setting": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "itd_auditlogs",
+                      "item/itd_name": "Default setting restored: @{items('Create_missing')?['key']}",
+                      "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                      "item/itd_action": "Setting.Restore",
+                      "item/itd_targettable": "itd_portalsetting",
+                      "item/itd_targetrecord": "@{items('Create_missing')?['key']}",
+                      "item/itd_oldvalue": "",
+                      "item/itd_newvalue": "@{items('Create_missing')?['value']}",
+                      "item/itd_source": "Flow: Portal settings guard",
+                      "item/itd_outcome": "Succeeded"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {
+                    "Create_setting": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {
+                "Missing_settings": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {}
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Log_failure_to_audit": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "Portal settings guard failed: @{workflow()?['run']?['name']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Flow.Error",
+                  "item/itd_targettable": "flow",
+                  "item/itd_targetrecord": "@{workflow()?['run']?['name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{string(result('Try'))}",
+                  "item/itd_source": "Portal settings guard",
+                  "item/itd_outcome": "Failed"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Fail_run": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "TryScopeFailed",
+                  "message": "Portal settings guard failed; see the Audit Log table."
+                }
+              },
+              "runAfter": {
+                "Log_failure_to_audit": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD - Portal settings guard",
+  "_description": "Daily at 01:00 IST (and once when turned on): makes sure every configuration key the flows and admin agent rely on exists, restoring any missing default and auditing it.",
+  "_state": "on"
+}

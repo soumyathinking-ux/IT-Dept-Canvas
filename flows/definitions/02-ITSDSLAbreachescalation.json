@@ -1,0 +1,386 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_office365outlookconnection"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Portal App URL (itd_PortalAppUrl)": {
+          "defaultValue": "https://apps.powerapps.com/",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_PortalAppUrl"
+          }
+        }
+      },
+      "triggers": {
+        "Every_hour": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Hour",
+            "interval": 1,
+            "timeZone": "India Standard Time"
+          }
+        }
+      },
+      "actions": {
+        "List_portal_settings": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalsettings",
+              "$select": "itd_name,itd_value",
+              "$filter": "statecode eq 0",
+              "$top": 200
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Select_settings_as_pairs": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('List_portal_settings')?['body/value']",
+            "select": "@concat('\"', item()?['itd_name'], '\":\"', replace(coalesce(item()?['itd_value'], ''), '\"', ''''), '\"')"
+          },
+          "runAfter": {
+            "List_portal_settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Settings": {
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('Select_settings_as_pairs'), ','), '}'))",
+          "runAfter": {
+            "Select_settings_as_pairs": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_primary_support_contact": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_supportcontacts",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_isprimary eq true and statecode eq 0",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Support_mailbox": {
+          "type": "Compose",
+          "inputs": "@coalesce(outputs('Settings')?['Escalation.Contact'], first(outputs('Get_primary_support_contact')?['body/value'])?['itd_email'])",
+          "runAfter": {
+            "Get_primary_support_contact": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Init_rows": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Rows",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Support_mailbox": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Init_count": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Breaches",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          },
+          "runAfter": {
+            "Init_rows": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "List_breached_tickets": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "itd_tickets",
+                  "$select": "itd_ticketid,itd_ticketnumber,itd_name,itd_priority,itd_sladueon,itd_requesteremail",
+                  "$filter": "(itd_ticketstatus eq 174400000 or itd_ticketstatus eq 174400001) and itd_sladueon ne null and itd_sladueon lt @{utcNow()}",
+                  "$orderby": "itd_sladueon asc",
+                  "$top": 250
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "For_each_breached_ticket": {
+              "type": "Foreach",
+              "foreach": "@outputs('List_breached_tickets')?['body/value']",
+              "actions": {
+                "Bumped_priority": {
+                  "type": "Compose",
+                  "inputs": "@if(less(items('For_each_breached_ticket')?['itd_priority'], 174400003), add(items('For_each_breached_ticket')?['itd_priority'], 1), 174400003)",
+                  "runAfter": {}
+                },
+                "New_SLA_hours": {
+                  "type": "Compose",
+                  "inputs": "@int(if(equals(outputs('Bumped_priority'), 174400003), coalesce(outputs('Settings')?['SLA.Critical.Hours'], '4'), if(equals(outputs('Bumped_priority'), 174400002), coalesce(outputs('Settings')?['SLA.High.Hours'], '8'), coalesce(outputs('Settings')?['SLA.Medium.Hours'], '24'))))",
+                  "runAfter": {
+                    "Bumped_priority": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Escalate_and_rebaseline": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "itd_tickets",
+                      "recordId": "@items('For_each_breached_ticket')?['itd_ticketid']",
+                      "item/itd_priority": "@outputs('Bumped_priority')",
+                      "item/itd_sladueon": "@addHours(utcNow(), outputs('New_SLA_hours'))"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {
+                    "New_SLA_hours": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Add_row": {
+                  "type": "AppendToStringVariable",
+                  "inputs": {
+                    "name": "Rows",
+                    "value": "<tr><td>@{items('For_each_breached_ticket')?['itd_ticketnumber']}</td><td>@{items('For_each_breached_ticket')?['itd_name']}</td><td>@{items('For_each_breached_ticket')?['itd_priority@OData.Community.Display.V1.FormattedValue']}</td><td>@{convertFromUtc(items('For_each_breached_ticket')?['itd_sladueon'], 'India Standard Time', 'dd MMM, hh:mm tt')}</td><td>@{div(sub(ticks(utcNow()), ticks(items('For_each_breached_ticket')?['itd_sladueon'])), 36000000000)} h</td></tr>"
+                  },
+                  "runAfter": {
+                    "Escalate_and_rebaseline": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Count_breach": {
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "Breaches",
+                    "value": 1
+                  },
+                  "runAfter": {
+                    "Add_row": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Audit_escalation": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "itd_auditlogs",
+                      "item/itd_name": "SLA breached: @{items('For_each_breached_ticket')?['itd_ticketnumber']} escalated",
+                      "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                      "item/itd_action": "Ticket.Escalate",
+                      "item/itd_targettable": "itd_ticket",
+                      "item/itd_targetrecord": "@{items('For_each_breached_ticket')?['itd_ticketnumber']}",
+                      "item/itd_oldvalue": "@{items('For_each_breached_ticket')?['itd_priority']}",
+                      "item/itd_newvalue": "@{outputs('Bumped_priority')}",
+                      "item/itd_source": "Flow: SLA breach escalation",
+                      "item/itd_outcome": "Succeeded"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {
+                    "Count_breach": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {
+                "List_breached_tickets": [
+                  "Succeeded"
+                ]
+              },
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              }
+            },
+            "Any_breaches": {
+              "type": "If",
+              "expression": {
+                "greater": [
+                  "@variables('Breaches')",
+                  0
+                ]
+              },
+              "actions": {
+                "Send_breach_digest": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@{outputs('Support_mailbox')}",
+                      "emailMessage/Subject": "SLA breach digest: @{variables('Breaches')} ticket(s) escalated",
+                      "emailMessage/Body": "<p>These open tickets passed their SLA due time. Each one moved up one priority level and got a fresh SLA window.</p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse;font-family:Segoe UI\"><tr style=\"background:#1E1B4B;color:#fff\"><th>Ticket</th><th>Title</th><th>Was</th><th>Was due (IST)</th><th>Overdue</th></tr>@{variables('Rows')}</table><p><a href=\"@{parameters('Portal App URL (itd_PortalAppUrl)')}\">Open the IT Service Desk portal</a></p>",
+                      "emailMessage/Importance": "High"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "For_each_breached_ticket": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Init_count": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Log_failure_to_audit": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "SLA breach escalation failed: @{workflow()?['run']?['name']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Flow.Error",
+                  "item/itd_targettable": "flow",
+                  "item/itd_targetrecord": "@{workflow()?['run']?['name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{string(result('Try'))}",
+                  "item/itd_source": "SLA breach escalation",
+                  "item/itd_outcome": "Failed"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Fail_run": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "TryScopeFailed",
+                  "message": "SLA breach escalation failed; see the Audit Log table."
+                }
+              },
+              "runAfter": {
+                "Log_failure_to_audit": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD - SLA breach escalation",
+  "_description": "Hourly: finds open tickets past their SLA due time, raises each one priority level (up to Critical), starts a new SLA window and sends the service desk one digest.",
+  "_state": "on"
+}

@@ -1,0 +1,341 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_office365outlookconnection"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Portal App URL (itd_PortalAppUrl)": {
+          "defaultValue": "https://apps.powerapps.com/",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_PortalAppUrl"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_ticket_is_added": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "itd_ticket",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_portal_settings": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalsettings",
+              "$select": "itd_name,itd_value",
+              "$filter": "statecode eq 0",
+              "$top": 200
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Select_settings_as_pairs": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('List_portal_settings')?['body/value']",
+            "select": "@concat('\"', item()?['itd_name'], '\":\"', replace(coalesce(item()?['itd_value'], ''), '\"', ''''), '\"')"
+          },
+          "runAfter": {
+            "List_portal_settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Settings": {
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('Select_settings_as_pairs'), ','), '}'))",
+          "runAfter": {
+            "Select_settings_as_pairs": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_primary_support_contact": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_supportcontacts",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_isprimary eq true and statecode eq 0",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Support_mailbox": {
+          "type": "Compose",
+          "inputs": "@coalesce(outputs('Settings')?['Escalation.Contact'], first(outputs('Get_primary_support_contact')?['body/value'])?['itd_email'])",
+          "runAfter": {
+            "Get_primary_support_contact": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "SLA_hours": {
+              "type": "Compose",
+              "inputs": "@int(if(equals(triggerOutputs()?['body/itd_priority'], 174400003), coalesce(outputs('Settings')?['SLA.Critical.Hours'], '4'), if(equals(triggerOutputs()?['body/itd_priority'], 174400002), coalesce(outputs('Settings')?['SLA.High.Hours'], '8'), if(equals(triggerOutputs()?['body/itd_priority'], 174400001), coalesce(outputs('Settings')?['SLA.Medium.Hours'], '24'), coalesce(outputs('Settings')?['SLA.Low.Hours'], '72')))))",
+              "runAfter": {}
+            },
+            "SLA_due_on": {
+              "type": "Compose",
+              "inputs": "@addHours(utcNow(), outputs('SLA_hours'))",
+              "runAfter": {
+                "SLA_hours": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Stamp_SLA_due_date": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_tickets",
+                  "recordId": "@triggerOutputs()?['body/itd_ticketid']",
+                  "item/itd_sladueon": "@outputs('SLA_due_on')"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "SLA_due_on": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Requester_is_internal": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "endsWith": [
+                      "@toLower(coalesce(triggerOutputs()?['body/itd_requesteremail'], ''))",
+                      "@toLower(concat('@', coalesce(outputs('Settings')?['Notifications.AllowedDomain'], '')))"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Send_acknowledgement": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@{triggerOutputs()?['body/itd_requesteremail']}",
+                      "emailMessage/Subject": "We received your ticket @{triggerOutputs()?['body/itd_ticketnumber']}: @{triggerOutputs()?['body/itd_name']}",
+                      "emailMessage/Body": "<p>Hi @{triggerOutputs()?['body/itd_requestername']},</p><p>Your request <b>@{triggerOutputs()?['body/itd_ticketnumber']}</b> is logged with priority <b>@{triggerOutputs()?['body/_itd_priority_label']}</b>. Our target is to resolve it by <b>@{convertFromUtc(outputs('SLA_due_on'), 'India Standard Time', 'dd MMM yyyy, hh:mm tt')} IST</b>.</p><p><a href=\"@{parameters('Portal App URL (itd_PortalAppUrl)')}\">Open the IT Service Desk portal</a></p>",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Stamp_SLA_due_date": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "High_or_critical": {
+              "type": "If",
+              "expression": {
+                "greaterOrEquals": [
+                  "@triggerOutputs()?['body/itd_priority']",
+                  174400002
+                ]
+              },
+              "actions": {
+                "Alert_service_desk": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@{outputs('Support_mailbox')}",
+                      "emailMessage/Subject": "[@{triggerOutputs()?['body/_itd_priority_label']}] @{triggerOutputs()?['body/itd_ticketnumber']} needs attention",
+                      "emailMessage/Body": "<p><b>@{triggerOutputs()?['body/itd_name']}</b></p><p>@{triggerOutputs()?['body/itd_description']}</p><p>Requester: @{triggerOutputs()?['body/itd_requestername']} (@{triggerOutputs()?['body/itd_requesteremail']})<br>SLA due: @{convertFromUtc(outputs('SLA_due_on'), 'India Standard Time', 'dd MMM yyyy, hh:mm tt')} IST</p><p><a href=\"@{parameters('Portal App URL (itd_PortalAppUrl)')}\">Open the IT Service Desk portal</a></p>",
+                      "emailMessage/Importance": "High"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Requester_is_internal": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Audit_triage": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "SLA set for @{triggerOutputs()?['body/itd_ticketnumber']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Ticket.SetSLA",
+                  "item/itd_targettable": "itd_ticket",
+                  "item/itd_targetrecord": "@{triggerOutputs()?['body/itd_ticketnumber']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{outputs('SLA_due_on')}",
+                  "item/itd_source": "Flow: Ticket triage and SLA",
+                  "item/itd_outcome": "Succeeded"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "High_or_critical": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Support_mailbox": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Log_failure_to_audit": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "Ticket triage and SLA failed: @{workflow()?['run']?['name']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Flow.Error",
+                  "item/itd_targettable": "flow",
+                  "item/itd_targetrecord": "@{workflow()?['run']?['name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{string(result('Try'))}",
+                  "item/itd_source": "Ticket triage and SLA",
+                  "item/itd_outcome": "Failed"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Fail_run": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "TryScopeFailed",
+                  "message": "Ticket triage and SLA failed; see the Audit Log table."
+                }
+              },
+              "runAfter": {
+                "Log_failure_to_audit": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD - Ticket triage and SLA",
+  "_description": "When a ticket is logged: stamps the SLA due date from its priority (hours come from Portal Settings), acknowledges the requester and alerts the service desk on High or Critical tickets.",
+  "_state": "on"
+}
