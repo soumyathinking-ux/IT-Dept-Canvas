@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.3.0"
+VERSION = "1.0.4.0"
 NS = uuid.UUID("6f2b1d5e-3c4a-4b8e-9a77-1e2d3c4b5a69")
 
 def q(s):
@@ -111,6 +111,8 @@ ENV_VARS = [
     ("itd_SharePointSiteUrl", "IT Portal - SharePoint Site URL", "SharePoint site that holds the IT lists.", "https://0p1k4.sharepoint.com"),
     ("itd_AnnouncementsListId", "IT Portal - Announcements List", "GUID of the IT Announcements list.", "e6bf5a88-6995-41d0-b2b1-373805b9a5c9"),
     ("itd_HardwareAssetsListId", "IT Portal - Hardware Assets List", "GUID of the IT Hardware Assets list.", "b86891fc-ff88-4c5d-aad4-5e3329ba75bb"),
+    ("itd_NotificationEmailDomain", "IT Portal - Notification Email Domain", "Flows only email addresses in this domain. Each customer sets their own on import.", "0p1k4.onmicrosoft.com"),
+    ("itd_EscalationContactEmail", "IT Portal - Escalation Contact Email", "Who gets SLA and security alerts. Empty means the primary support contact.", ""),
     ("itd_PortalAppUrl", "IT Portal - App URL", "Player link to the IT Dept canvas app, used in notification emails.",
      "https://apps.powerapps.com/play/e/7e80e593-4254-e2b7-8d72-e959d776cf01/a/b830b411-8df0-4d80-a244-1db7a16e4f89?tenantId=4ad5bf8f-9f5a-480b-89ee-64ee2278aaf4"),
 ]

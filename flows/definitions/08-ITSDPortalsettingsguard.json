@@ -22,6 +22,20 @@
         "$authentication": {
           "defaultValue": {},
           "type": "SecureObject"
+        },
+        "Notification Email Domain (itd_NotificationEmailDomain)": {
+          "defaultValue": "0p1k4.onmicrosoft.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_NotificationEmailDomain"
+          }
+        },
+        "Escalation Contact Email (itd_EscalationContactEmail)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_EscalationContactEmail"
+          }
         }
       },
       "triggers": {
@@ -91,13 +105,13 @@
                 },
                 {
                   "key": "Notifications.AllowedDomain",
-                  "value": "0p1k4.onmicrosoft.com",
+                  "value": "@parameters('Notification Email Domain (itd_NotificationEmailDomain)')",
                   "type": "Text",
                   "desc": "Flows only email addresses in this domain, so test data never mails outsiders."
                 },
                 {
                   "key": "Escalation.Contact",
-                  "value": "",
+                  "value": "@parameters('Escalation Contact Email (itd_EscalationContactEmail)')",
                   "type": "Email",
                   "desc": "Who gets SLA and security alerts. Empty means the primary support contact."
                 }

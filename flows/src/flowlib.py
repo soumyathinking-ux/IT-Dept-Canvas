@@ -6,6 +6,8 @@ ENV = {
     "ann": ("Announcements List (itd_AnnouncementsListId)", "itd_AnnouncementsListId", "e6bf5a88-6995-41d0-b2b1-373805b9a5c9"),
     "hw": ("Hardware Assets List (itd_HardwareAssetsListId)", "itd_HardwareAssetsListId", "b86891fc-ff88-4c5d-aad4-5e3329ba75bb"),
     "app": ("Portal App URL (itd_PortalAppUrl)", "itd_PortalAppUrl", "https://apps.powerapps.com/"),
+    "domain": ("Notification Email Domain (itd_NotificationEmailDomain)", "itd_NotificationEmailDomain", "0p1k4.onmicrosoft.com"),
+    "esc": ("Escalation Contact Email (itd_EscalationContactEmail)", "itd_EscalationContactEmail", ""),
 }
 P = {"Low": 174400000, "Medium": 174400001, "High": 174400002, "Critical": 174400003}
 S = {"New": 174400000, "In Progress": 174400001, "On Hold": 174400002, "Resolved": 174400003, "Closed": 174400004}

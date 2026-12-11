@@ -29,7 +29,7 @@ They cover both data stores the portal uses:
 - **Audit everything.** Every change a flow or the agent makes writes a row to `itd_auditlog` with who, what, old value, new value, source and outcome.
 - **Fail loudly.** Each flow wraps its work in a Try scope. The Catch scope writes a *Failed* audit row and ends the run as failed, so problems show up in run history and in the audit table.
 - **Safe mail.** `Notifications.AllowedDomain` stops any flow from mailing addresses outside the organisation.
-- **Solution-aware.** Connection references `itd_dataverseconnection`, `itd_sharepointconnection`, `itd_office365outlookconnection`; environment variables `itd_SharePointSiteUrl`, `itd_AnnouncementsListId`, `itd_HardwareAssetsListId`, `itd_PortalAppUrl`.
+- **Solution-aware.** Connection references `itd_dataverseconnection`, `itd_sharepointconnection`, `itd_office365outlookconnection`; environment variables `itd_SharePointSiteUrl`, `itd_AnnouncementsListId`, `itd_HardwareAssetsListId`, `itd_PortalAppUrl`, `itd_NotificationEmailDomain`, `itd_EscalationContactEmail`. Every value that changes per customer is an environment variable, so a buyer sets their own on import; the settings guard seeds the notification domain and escalation contact from them.
 
 ## Files
 

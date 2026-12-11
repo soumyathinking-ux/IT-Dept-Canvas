@@ -220,8 +220,8 @@ DEFAULTS = [("SLA.Critical.Hours", "4", "Number", "Hours to resolve a Critical t
             ("Warranty.WarningDays", "45", "Number", "How far ahead the warranty watch looks."),
             ("Lockout.Threshold", "5", "Number", "Denied sign-ins that lock a portal account."),
             ("Lockout.WindowMinutes", "15", "Number", "Window for counting denied sign-ins."),
-            ("Notifications.AllowedDomain", "0p1k4.onmicrosoft.com", "Text", "Flows only email addresses in this domain, so test data never mails outsiders."),
-            ("Escalation.Contact", "", "Email", "Who gets SLA and security alerts. Empty means the primary support contact.")]
+            ("Notifications.AllowedDomain", env("domain"), "Text", "Flows only email addresses in this domain, so test data never mails outsiders."),
+            ("Escalation.Contact", env("esc"), "Email", "Who gets SLA and security alerts. Empty means the primary support contact.")]
 a = try_catch("Try", {
     "Defaults": compose([{"key": k, "value": v, "type": t, "desc": d} for k, v, t, d in DEFAULTS]),
     "List_existing_settings": dv_list("itd_portalsettings", "itd_name", top=500, after=ok("Defaults")),
@@ -238,7 +238,7 @@ a = try_catch("Try", {
 }, "Portal settings guard")
 add("ITSD - Portal settings guard",
     "Daily at 01:00 IST (and once when turned on): makes sure every configuration key the flows and admin agent rely on exists, restoring any missing default and auditing it.",
-    "on", {"Daily_0100_IST": recurrence("Day", 1)}, a, connectors=(DV,))
+    "on", {"Daily_0100_IST": recurrence("Day", 1)}, a, envs=("domain", "esc"), connectors=(DV,))
 
 if __name__ == "__main__":
     import admin_flows
