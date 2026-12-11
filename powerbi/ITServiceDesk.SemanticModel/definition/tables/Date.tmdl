@@ -1,0 +1,142 @@
+table Date
+	lineageTag: 2f3f909b-4c1e-517e-a919-497aa9510971
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: ce2cd713-d803-5a5f-9868-632289b939c4
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e4afc742-70c1-5e5f-ba6b-ece1f134b16e
+		summarizeBy: none
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 4784a2d2-a42f-5597-b070-6b09ebfdc737
+		summarizeBy: none
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter'
+		dataType: string
+		lineageTag: 967541ae-4cc6-5d3c-b226-c2f794812b4d
+		summarizeBy: none
+		sourceColumn: [Year Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		lineageTag: 821a30c3-505f-5ab3-af84-9a94bce9d8ec
+		summarizeBy: none
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 01ef478d-bc1b-5ff9-8a8a-8f53f108806e
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		dataType: string
+		lineageTag: f4e0dc35-6a74-5580-803d-5536ea5a55b4
+		summarizeBy: none
+		sourceColumn: [Month Year]
+		sortByColumn: 'Year Month Key'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Key'
+		dataType: int64
+		isHidden
+		lineageTag: 7cf7a18d-c0ed-5cf1-9e88-f4ffa94abb10
+		summarizeBy: none
+		sourceColumn: [Year Month Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 7fd440cf-067c-5510-9ddb-557f35f88b81
+		summarizeBy: none
+		sourceColumn: [Week Start]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: 56430698-2d40-5071-9e09-2f01f7408c51
+		summarizeBy: none
+		sourceColumn: [Weekday]
+		sortByColumn: 'Weekday Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Number'
+		dataType: int64
+		isHidden
+		lineageTag: 1cbd3aba-881b-5339-93a9-2a5bfb8e4d3d
+		summarizeBy: none
+		sourceColumn: [Weekday Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		dataType: boolean
+		lineageTag: febc4644-adbd-57b1-a625-77dd2cce1c00
+		summarizeBy: none
+		sourceColumn: [Is Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Past'
+		dataType: boolean
+		lineageTag: 42dca439-e280-5c85-954b-43b83ac6e3c3
+		summarizeBy: none
+		sourceColumn: [Is Past]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source = ```
+				VAR _first = DATE(YEAR(MINX(Tickets, Tickets[Created Date])), 1, 1)
+				VAR _last  = DATE(YEAR(TODAY()) + 1, 12, 31)
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR(COALESCE(_first, DATE(YEAR(TODAY()), 1, 1)), _last),
+				    "Year", YEAR([Date]),
+				    "Quarter", "Q" & QUARTER([Date]),
+				    "Year Quarter", YEAR([Date]) & " Q" & QUARTER([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month", FORMAT([Date], "mmm"),
+				    "Month Year", FORMAT([Date], "mmm yyyy"),
+				    "Year Month Key", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Week Start", [Date] - WEEKDAY([Date], 2) + 1,
+				    "Weekday", FORMAT([Date], "ddd"),
+				    "Weekday Number", WEEKDAY([Date], 2),
+				    "Is Weekend", WEEKDAY([Date], 2) > 5,
+				    "Is Past", [Date] <= TODAY()
+				)
+				```
+
+	annotation PBI_ResultType = Table

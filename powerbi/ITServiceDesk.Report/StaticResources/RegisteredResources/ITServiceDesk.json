@@ -1,0 +1,52 @@
+{
+  "name": "IT Service Desk",
+  "dataColors": [
+    "#14284B",
+    "#1FA2A6",
+    "#E3A008",
+    "#D64545",
+    "#2E9E6B",
+    "#7B61FF",
+    "#8FA3BF",
+    "#F28C38"
+  ],
+  "background": "#F4F6FA",
+  "foreground": "#1B2333",
+  "tableAccent": "#1FA2A6",
+  "good": "#2E9E6B",
+  "neutral": "#E3A008",
+  "bad": "#D64545",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2333",
+      "fontSize": 12
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#6B778C",
+      "fontSize": 9
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2333",
+      "fontSize": 26
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

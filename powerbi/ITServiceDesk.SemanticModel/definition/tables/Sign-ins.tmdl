@@ -1,0 +1,51 @@
+table 'Sign-ins'
+	lineageTag: 892aa971-40da-569d-8a12-046f46438020
+
+	column User
+		dataType: string
+		lineageTag: 8ceada81-83e1-51c5-abb4-81817a022131
+		summarizeBy: none
+		sourceColumn: User
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		lineageTag: ba6c4a28-3d34-5506-96ee-77fa5d7eae66
+		summarizeBy: none
+		sourceColumn: Outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Signed In On'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: b495898f-4004-50e0-a522-78d8a29004ad
+		summarizeBy: none
+		sourceColumn: Signed In On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sign-in Date' = DATEVALUE('Sign-ins'[Signed In On])
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 2228fcf5-905a-5810-b97d-9383dcc1c1c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sign-ins' = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(DataverseUrl),
+				    Data = Source{[Schema = "dbo", Item = "itd_signinlog"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"itd_email", "itd_outcomename", "createdon"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Kept, {{"itd_email", "User"}, {"itd_outcomename", "Outcome"}, {"createdon", "Signed In On"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Signed In On", type datetime}}),
+				    ToIST = Table.TransformColumns(Typed, {{"Signed In On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}})
+				in
+				    ToIST
+
+	annotation PBI_ResultType = Table

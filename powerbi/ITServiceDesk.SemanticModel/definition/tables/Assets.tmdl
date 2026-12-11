@@ -1,0 +1,104 @@
+table Assets
+	lineageTag: 4d017e29-6d2b-5a72-a6ea-54cd3d317fb7
+
+	column Asset
+		dataType: string
+		lineageTag: 0c71b7ee-573b-59fe-9afc-09cf94031dd1
+		summarizeBy: none
+		sourceColumn: Asset
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Device Type'
+		dataType: string
+		lineageTag: 60b96967-2e7f-54a0-9d5d-6ca75081c158
+		summarizeBy: none
+		sourceColumn: Device Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: string
+		lineageTag: 5728fad5-21ba-5743-9e30-7fc058302653
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serial Number'
+		dataType: string
+		lineageTag: 4e78c582-105f-5e3a-bcf7-8ee2919e8db8
+		summarizeBy: none
+		sourceColumn: Serial Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To'
+		dataType: string
+		lineageTag: 76855668-7587-5646-bb32-eedfb0e1cbd6
+		summarizeBy: none
+		sourceColumn: Assigned To
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset Status'
+		dataType: string
+		lineageTag: 32241be8-9588-5214-be14-1baca55887a6
+		summarizeBy: none
+		sourceColumn: Asset Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchased On'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 9def4b3f-d181-557c-bcb0-7fb6dcf31985
+		summarizeBy: none
+		sourceColumn: Purchased On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warranty Ends On'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 8dc025d4-3da4-56d0-999b-5d08d2ac0244
+		summarizeBy: none
+		sourceColumn: Warranty Ends On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warranty Days Left' = IF(NOT ISBLANK(Assets[Warranty Ends On]), DATEDIFF(TODAY(), Assets[Warranty Ends On], DAY))
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3120336c-2d82-5f70-8a02-038fcafc1c5e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warranty Band' =
+			SWITCH(TRUE(),
+			ISBLANK(Assets[Warranty Days Left]), "Unknown",
+			Assets[Warranty Days Left] < 0, "Expired",
+			Assets[Warranty Days Left] <= 45, "Ends within 45 days",
+			Assets[Warranty Days Left] <= 180, "Ends within 6 months",
+			"Covered")
+		dataType: string
+		lineageTag: 5002b0ef-692e-5f72-a848-aed4840d2bc6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Assets = m
+		mode: import
+		source =
+				let
+				    Source = SharePoint.Tables(SharePointSite, [Implementation = "2.0", ViewMode = "All"]),
+				    Items = Source{[Id = HardwareAssetsListId]}[Items],
+				    Kept = Table.SelectColumns(Items, {"Title", "DeviceType", "Model", "SerialNumber", "AssignedToEmail", "AssetStatus", "PurchaseDate", "WarrantyExpires"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Kept, {{"Title", "Asset"}, {"DeviceType", "Device Type"}, {"SerialNumber", "Serial Number"}, {"AssignedToEmail", "Assigned To"}, {"AssetStatus", "Asset Status"}, {"PurchaseDate", "Purchased On"}, {"WarrantyExpires", "Warranty Ends On"}}),
+				    Flattened = Table.TransformColumns(Renamed, {{"Device Type", each if _ is record then Record.FieldOrDefault(_, "Value") else _, type text}, {"Asset Status", each if _ is record then Record.FieldOrDefault(_, "Value") else _, type text}}),
+				    Typed = Table.TransformColumnTypes(Flattened, {{"Asset", type text}, {"Model", type text}, {"Serial Number", type text}, {"Assigned To", type text}, {"Purchased On", type date}, {"Warranty Ends On", type date}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

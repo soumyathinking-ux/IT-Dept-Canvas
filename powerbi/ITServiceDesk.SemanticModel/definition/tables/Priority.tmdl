@@ -1,0 +1,55 @@
+table Priority
+	lineageTag: 73c16de8-6e62-5073-9b65-c287b07b783d
+
+	column 'Priority Key'
+		dataType: int64
+		isKey
+		isHidden
+		lineageTag: 805bce28-76b6-53a1-ab94-8e316a3ffdf9
+		summarizeBy: none
+		sourceColumn: Priority Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: 7d6a7217-1441-5920-9007-727e91ce0023
+		summarizeBy: none
+		sourceColumn: Priority
+		sortByColumn: 'Priority Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Priority Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 814ba5c9-8d80-5b0c-a24e-12887c236fb0
+		summarizeBy: none
+		sourceColumn: Priority Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Hours'
+		dataType: int64
+		lineageTag: 99db2893-f261-5549-8816-6eba9d4156c8
+		summarizeBy: none
+		sourceColumn: Target Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Priority = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Priority Key" = Int64.Type, Priority = text, #"Priority Sort" = Int64.Type, #"Target Hours" = Int64.Type],
+				        {
+				        {174400003, "Critical", 1, 4},
+				        {174400002, "High", 2, 8},
+				        {174400001, "Medium", 3, 24},
+				        {174400000, "Low", 4, 72}
+				        })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

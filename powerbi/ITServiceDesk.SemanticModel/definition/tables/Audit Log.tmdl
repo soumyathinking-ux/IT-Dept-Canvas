@@ -1,0 +1,102 @@
+table 'Audit Log'
+	lineageTag: 0e7e6ea4-c5ff-50ee-9416-1364d8a2e848
+
+	column Summary
+		dataType: string
+		lineageTag: e3c92c1f-ae39-56a4-ae5d-3d7016072e3e
+		summarizeBy: none
+		sourceColumn: Summary
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actor
+		dataType: string
+		lineageTag: e6c2be93-4ad6-51c5-aad4-e06845c77bcd
+		summarizeBy: none
+		sourceColumn: Actor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		dataType: string
+		lineageTag: 2ee1c5c5-1801-5614-b426-402056a9535c
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Table'
+		dataType: string
+		lineageTag: e9f6a506-7266-520a-875d-88367b835237
+		summarizeBy: none
+		sourceColumn: Target Table
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Record'
+		dataType: string
+		lineageTag: 9bfb9994-c28a-5421-a8b4-6fa4511d1faf
+		summarizeBy: none
+		sourceColumn: Target Record
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: d89f5fdb-01fe-519a-957a-95ea78d77e21
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		lineageTag: 3de61e42-e2dc-5735-a7e9-8b9ac0d68e32
+		summarizeBy: none
+		sourceColumn: Outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logged On'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: bd166043-6663-5687-8299-896491c9ee3e
+		summarizeBy: none
+		sourceColumn: Logged On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logged Date' = DATEVALUE('Audit Log'[Logged On])
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 5f534d66-3688-52d1-a9e2-34a01ca1c918
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel =
+			SWITCH(TRUE(),
+			CONTAINSSTRING('Audit Log'[Source], "Copilot"), "Admin agent",
+			CONTAINSSTRING('Audit Log'[Source], "Flow"), "Automation",
+			"Portal")
+		dataType: string
+		lineageTag: ffa87a29-4fbe-544f-932a-c4a5ba321c29
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Audit Log' = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(DataverseUrl),
+				    Data = Source{[Schema = "dbo", Item = "itd_auditlog"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"itd_name", "itd_actoremail", "itd_action", "itd_targettable", "itd_targetrecord", "itd_source", "itd_outcome", "createdon"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Kept, {{"itd_name", "Summary"}, {"itd_actoremail", "Actor"}, {"itd_action", "Action"}, {"itd_targettable", "Target Table"}, {"itd_targetrecord", "Target Record"}, {"itd_source", "Source"}, {"itd_outcome", "Outcome"}, {"createdon", "Logged On"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Logged On", type datetime}}),
+				    ToIST = Table.TransformColumns(Typed, {{"Logged On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}})
+				in
+				    ToIST
+
+	annotation PBI_ResultType = Table

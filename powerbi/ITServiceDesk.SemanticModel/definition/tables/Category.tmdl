@@ -1,0 +1,51 @@
+table Category
+	lineageTag: 16510a6c-5b9c-5da2-95f9-7760daf89c1d
+
+	column 'Category Key'
+		dataType: int64
+		isKey
+		isHidden
+		lineageTag: 4603a47a-42b4-5137-b32a-b62c5bdaebdc
+		summarizeBy: none
+		sourceColumn: Category Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 40468837-da69-5ddb-8eb5-7cd68dca55e2
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: 'Category Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 14fba63d-a11f-5647-a862-88d331d72da5
+		summarizeBy: none
+		sourceColumn: Category Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Category = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Category Key" = Int64.Type, Category = text, #"Category Sort" = Int64.Type],
+				        {
+				        {174400000, "Hardware", 1},
+				        {174400001, "Software", 2},
+				        {174400002, "Network & Wi-Fi", 3},
+				        {174400003, "Accounts & Access", 4},
+				        {174400004, "Email & Calendar", 5},
+				        {174400005, "Printing", 6},
+				        {174400006, "Security", 7},
+				        {174400007, "Other", 8}
+				        })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

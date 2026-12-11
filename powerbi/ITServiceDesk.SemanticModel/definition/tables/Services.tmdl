@@ -1,0 +1,67 @@
+table Services
+	lineageTag: a25f3373-cc58-50cd-a545-ba08b525cfac
+
+	column Service
+		dataType: string
+		lineageTag: 7b3e2738-39c1-5b5f-9bc0-360052f46936
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: a633303b-959e-5150-9db9-1fc3e0285c4c
+		summarizeBy: none
+		sourceColumn: State
+		sortByColumn: 'State Key'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Key'
+		dataType: int64
+		isHidden
+		lineageTag: 4374427b-59f6-5d32-a2f0-fe535049b9b2
+		summarizeBy: none
+		sourceColumn: State Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Message'
+		dataType: string
+		lineageTag: 4cdf883a-7fe4-5e4e-9836-82a5d79a3c38
+		summarizeBy: none
+		sourceColumn: Status Message
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Changed On'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 34c44c51-2b2a-5876-aa4e-e0b609fee226
+		summarizeBy: none
+		sourceColumn: Changed On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Healthy' = Services[State] = "Operational"
+		dataType: boolean
+		lineageTag: dafe78b2-8c1f-51ed-908d-6ecf33babffb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Services = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(DataverseUrl),
+				    Data = Source{[Schema = "dbo", Item = "itd_itservice"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"itd_name", "itd_servicestate", "itd_servicestatename", "itd_statusmessage", "modifiedon"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Kept, {{"itd_name", "Service"}, {"itd_servicestate", "State Key"}, {"itd_servicestatename", "State"}, {"itd_statusmessage", "Status Message"}, {"modifiedon", "Changed On"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"State Key", Int64.Type}, {"Changed On", type datetime}}),
+				    ToIST = Table.TransformColumns(Typed, {{"Changed On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}})
+				in
+				    ToIST
+
+	annotation PBI_ResultType = Table

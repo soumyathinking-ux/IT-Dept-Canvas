@@ -1,0 +1,17 @@
+/// Dataverse environment host (TDS endpoint must be on).
+expression DataverseUrl = "orgfc716184.crm.dynamics.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 7525ab7f-ba11-535e-bae2-a02e7d620e4d
+
+	annotation PBI_ResultType = Text
+
+/// SharePoint site that holds the IT lists.
+expression SharePointSite = "https://0p1k4.sharepoint.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 29804647-c017-550c-80ea-bf889c6f72fb
+
+	annotation PBI_ResultType = Text
+
+/// GUID of the IT Hardware Assets list.
+expression HardwareAssetsListId = "b86891fc-ff88-4c5d-aad4-5e3329ba75bb" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: cf5c9254-9b11-553c-8e63-3f7c535a0e5d
+
+	annotation PBI_ResultType = Text

@@ -1,0 +1,56 @@
+table Status
+	lineageTag: e2fa58ee-78a9-51cd-9097-8538cf3dd4f2
+
+	column 'Status Key'
+		dataType: int64
+		isKey
+		isHidden
+		lineageTag: e8235ac3-8013-535f-9b46-badd2d714aed
+		summarizeBy: none
+		sourceColumn: Status Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 0e9b7f04-8790-5090-932e-557d77a501d6
+		summarizeBy: none
+		sourceColumn: Status
+		sortByColumn: 'Status Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Sort'
+		dataType: int64
+		isHidden
+		lineageTag: e9dac287-901a-5ebb-a62d-5e796a1e4a77
+		summarizeBy: none
+		sourceColumn: Status Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		lineageTag: d6553765-a2f3-5d75-a180-059dd9eec630
+		summarizeBy: none
+		sourceColumn: Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Status = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Status Key" = Int64.Type, Status = text, #"Status Sort" = Int64.Type, Stage = text],
+				        {
+				        {174400000, "New", 1, "Open"},
+				        {174400001, "In Progress", 2, "Open"},
+				        {174400002, "On Hold", 3, "Open"},
+				        {174400003, "Resolved", 4, "Done"},
+				        {174400004, "Closed", 5, "Done"}
+				        })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

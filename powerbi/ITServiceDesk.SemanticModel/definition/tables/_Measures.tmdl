@@ -1,0 +1,254 @@
+table _Measures
+	lineageTag: 4f1f5abf-c73c-529c-aa0b-8f9d8ec4c260
+
+	/// Tickets created in the filter context.
+	measure Tickets = COUNTROWS(Tickets)
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: a7611795-a4f5-5a41-8b01-62d6a4458109
+
+	measure 'Open Tickets' = CALCULATE([Tickets], Status[Stage] = "Open")
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: e6d44c9f-e85b-5a30-a3cd-48a5c665bebc
+
+	measure 'Resolved Tickets' = CALCULATE([Tickets], Status[Stage] = "Done")
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 9791a5b9-a9d2-5213-bdfe-3ab6707ea209
+
+	measure 'Critical Open' = CALCULATE([Open Tickets], Priority[Priority] = "Critical")
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 00a5581e-15f8-5702-aa1a-c0dee4facc30
+
+	/// Share of tickets raised as High or Critical.
+	measure 'Critical Share %' = DIVIDE(CALCULATE([Tickets], Priority[Priority] IN {"Critical", "High"}), [Tickets])
+		formatString: 0.0%
+		displayFolder: 1 Volume
+		lineageTag: 76d379c0-5ccc-548d-b5f4-31ea8a58ed47
+
+	/// Open tickets already past their SLA due time.
+	measure 'Open Breached' = CALCULATE([Open Tickets], Tickets[Is Breached] = TRUE())
+		formatString: #,0
+		displayFolder: 2 SLA
+		lineageTag: 5e98dc44-55c8-517e-8a85-e3ff41507291
+
+	/// Open tickets that breach in the next 24 hours unless worked.
+	measure 'Due Next 24h' =
+			VAR _now = NOW()
+			RETURN
+			    CALCULATE(
+			        [Open Tickets],
+			        Tickets[SLA Due On] > _now,
+			        Tickets[SLA Due On] <= _now + 1
+			    )
+		formatString: #,0
+		displayFolder: 2 SLA
+		lineageTag: 528f84fd-d085-58d9-8ba5-9741e0d8ef9e
+
+	/// Resolved tickets closed inside their SLA.
+	measure 'SLA Met %' =
+			VAR _done = [Resolved Tickets]
+			VAR _met = CALCULATE([Resolved Tickets], Tickets[Met SLA] = TRUE())
+			RETURN DIVIDE(_met, _done)
+		formatString: 0.0%
+		displayFolder: 2 SLA
+		lineageTag: d291f868-b125-5acf-88d5-d05a7456618e
+
+	measure 'SLA Met % Target' = 0.9
+		formatString: 0%
+		displayFolder: 2 SLA
+		lineageTag: 044b314e-7762-5ac3-a2ad-cc2b7289b2e7
+
+	measure 'SLA Gap pts' = ([SLA Met %] - [SLA Met % Target]) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 SLA
+		lineageTag: c4811f95-2af2-5449-9f5f-cd639d9e5b44
+
+	measure 'SLA Met % PM' = CALCULATE([SLA Met %], DATEADD('Date'[Date], -1, MONTH))
+		formatString: 0.0%
+		displayFolder: 2 SLA
+		lineageTag: 380eaf7c-b32a-5f55-b86d-5c578c1a8b0b
+
+	measure 'Avg Resolution Hours' = AVERAGEX(FILTER(Tickets, Tickets[Is Done]), Tickets[Resolution Hours])
+		formatString: #,0.0
+		displayFolder: 3 Speed
+		lineageTag: bee6a8de-2023-58ed-b18e-91935a2d585a
+
+	measure 'Median Resolution Hours' = MEDIANX(FILTER(Tickets, Tickets[Is Done]), Tickets[Resolution Hours])
+		formatString: #,0.0
+		displayFolder: 3 Speed
+		lineageTag: ade3987b-391d-5955-a637-a04c7b742c48
+
+	/// Ninety per cent of tickets close faster than this.
+	measure 'P90 Resolution Hours' = PERCENTILEX.INC(FILTER(Tickets, Tickets[Is Done]), Tickets[Resolution Hours], 0.9)
+		formatString: #,0.0
+		displayFolder: 3 Speed
+		lineageTag: b2b5a932-3f81-554c-b10d-b7de78a42454
+
+	measure 'Avg Open Age Hours' = AVERAGEX(FILTER(Tickets, NOT Tickets[Is Done]), Tickets[Age Hours])
+		formatString: #,0.0
+		displayFolder: 3 Speed
+		lineageTag: 0a69b122-4600-543a-8f75-e83b7a2713c5
+
+	/// Tickets open at the end of each day, rebuilt from created and resolved dates.
+	measure Backlog =
+			VAR _day = MAX('Date'[Date])
+			RETURN
+			    CALCULATE(
+			        COUNTROWS(Tickets),
+			        REMOVEFILTERS('Date'),
+			        Tickets[Created Date] <= _day,
+			        OR(NOT Tickets[Is Done], Tickets[Resolved Date] > _day)
+			    )
+		formatString: #,0
+		displayFolder: 4 Trend
+		lineageTag: 72259d05-0ced-57b0-a582-060adeda0cae
+
+	measure 'Resolved In Period' =
+			CALCULATE(
+			    COUNTROWS(Tickets),
+			    USERELATIONSHIP(Tickets[Resolved Date], 'Date'[Date]),
+			    Tickets[Is Done] = TRUE()
+			)
+		formatString: #,0
+		displayFolder: 4 Trend
+		lineageTag: eb779c66-8b2a-5f48-8c39-316c4fb78c45
+
+	/// Positive means the backlog grew.
+	measure 'Net Flow' = [Tickets] - [Resolved In Period]
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Trend
+		lineageTag: fa1e931c-ac85-5f79-872a-a4fb414120cd
+
+	measure 'Tickets PM' = CALCULATE([Tickets], DATEADD('Date'[Date], -1, MONTH))
+		formatString: #,0
+		displayFolder: 4 Trend
+		lineageTag: f1b70259-9a23-5c69-9e03-4e0c9e007b20
+
+	measure 'Tickets MoM %' = DIVIDE([Tickets] - [Tickets PM], [Tickets PM])
+		formatString: +0%;-0%;0%
+		displayFolder: 4 Trend
+		lineageTag: cae4aa57-b860-5e06-a90a-c127a2df14f0
+
+	measure 'Tickets 7d Avg' =
+			DIVIDE(
+			    CALCULATE([Tickets], DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -7, DAY)),
+			    7
+			)
+		formatString: #,0.0
+		displayFolder: 4 Trend
+		lineageTag: 137ced91-d744-514e-ba1d-fed58d237de8
+
+	measure 'Tickets YTD' = TOTALYTD([Tickets], 'Date'[Date])
+		formatString: #,0
+		displayFolder: 4 Trend
+		lineageTag: b13268b1-a321-530d-88ec-e0058c2bfff9
+
+	measure Services = COUNTROWS(Services)
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: 2f89701b-754a-563d-a86e-4d9e7aa6640a
+
+	measure 'Services Degraded' = COUNTROWS(FILTER(Services, NOT Services[Is Healthy]))
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: 9e16b421-b363-5c5e-a3ba-1b9c97cff49f
+
+	measure 'Service Health %' = DIVIDE(COUNTROWS(FILTER(Services, Services[Is Healthy])), [Services])
+		formatString: 0%
+		displayFolder: 5 Platform
+		lineageTag: c2dd3f41-5865-5d0f-b198-41412c06ee06
+
+	measure 'Sign-in Attempts' = COUNTROWS('Sign-ins')
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: 6aed933c-cd74-5e78-bd79-1ee05abef6fc
+
+	measure 'Denied Sign-ins' = CALCULATE([Sign-in Attempts], 'Sign-ins'[Outcome] = "Denied")
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: a4bba014-6ff9-5650-8a46-29ca1f866f61
+
+	measure 'Denial Rate %' = DIVIDE([Denied Sign-ins], [Sign-in Attempts])
+		formatString: 0.0%
+		displayFolder: 5 Platform
+		lineageTag: 8af5ef08-fd2b-510f-aaf3-cb2743d0d53e
+
+	measure 'Admin Changes' = COUNTROWS('Audit Log')
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: 86d20dc8-8c02-5d99-8094-a1ca5ec43ef0
+
+	measure 'Agent Changes' = CALCULATE([Admin Changes], 'Audit Log'[Channel] = "Admin agent")
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: 5bef981b-df68-5731-81be-f453888c3b8d
+
+	measure 'Failed Changes' = CALCULATE([Admin Changes], 'Audit Log'[Outcome] IN {"Failed", "Denied"})
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: a70bb794-a229-52ae-ab73-e84c6f171b2c
+
+	measure Assets = COUNTROWS(Assets)
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: d4b0ba3d-2d7f-5085-a15e-cda2ce57b118
+
+	measure 'Assets Assigned %' = DIVIDE(COUNTROWS(FILTER(Assets, NOT ISBLANK(Assets[Assigned To]))), [Assets])
+		formatString: 0%
+		displayFolder: 5 Platform
+		lineageTag: 2b55c17c-a71d-5c62-984c-a0f496478308
+
+	measure 'Warranty Ending 45d' = COUNTROWS(FILTER(Assets, Assets[Warranty Band] = "Ends within 45 days"))
+		formatString: #,0
+		displayFolder: 5 Platform
+		lineageTag: 98ed3952-2136-519e-8792-14f28c5e6625
+
+	/// Traffic-light colour for SLA visuals.
+	measure 'SLA Color' =
+			SWITCH(TRUE(),
+			    ISBLANK([SLA Met %]), "#8A94A6",
+			    [SLA Met %] >= [SLA Met % Target], "#2E9E6B",
+			    [SLA Met %] >= 0.75, "#E3A008",
+			    "#D64545")
+		displayFolder: 6 Formatting
+		lineageTag: 3a7f9faf-6b54-5ab6-9a17-4e8c377e9614
+
+	measure 'Health Color' = IF([Services Degraded] = 0, "#2E9E6B", "#D64545")
+		displayFolder: 6 Formatting
+		lineageTag: d5ccfb09-5857-506f-b62a-b81bd1c92358
+
+	measure 'Header Subtitle' =
+			VAR _from = MIN('Date'[Date])
+			VAR _to = MIN(MAX('Date'[Date]), TODAY())
+			RETURN "Tickets created " & FORMAT(_from, "d mmm yyyy") & " to " & FORMAT(_to, "d mmm yyyy") & "  |  Refreshed " & FORMAT(NOW(), "d mmm yyyy hh:nn")
+		displayFolder: 6 Formatting
+		lineageTag: 295e9b08-dc05-5fdd-b90b-95c2a9b1b0aa
+
+	measure 'SLA Headline' =
+			VAR _p = [SLA Met %]
+			RETURN IF(ISBLANK(_p), "No resolved tickets yet",
+			    FORMAT(_p, "0%") & " of tickets met SLA, " & FORMAT(ABS([SLA Gap pts]), "0.0") & IF([SLA Gap pts] >= 0, " pts above", " pts below") & " the 90% target")
+		displayFolder: 6 Formatting
+		lineageTag: d6ece0a5-de90-55e6-854c-098e5e1482ee
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: bae30953-4fc9-540a-b133-195c3bacea08
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
