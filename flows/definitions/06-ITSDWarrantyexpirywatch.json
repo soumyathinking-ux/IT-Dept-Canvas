@@ -1,0 +1,464 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_sharepointconnection"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_office365outlookconnection"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "SharePoint Site URL (itd_SharePointSiteUrl)": {
+          "defaultValue": "https://0p1k4.sharepoint.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_SharePointSiteUrl"
+          }
+        },
+        "Hardware Assets List (itd_HardwareAssetsListId)": {
+          "defaultValue": "b86891fc-ff88-4c5d-aad4-5e3329ba75bb",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_HardwareAssetsListId"
+          }
+        }
+      },
+      "triggers": {
+        "Monday_0900_IST": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Week",
+            "interval": 1,
+            "timeZone": "India Standard Time",
+            "schedule": {
+              "hours": [
+                "9"
+              ],
+              "minutes": [
+                0
+              ],
+              "weekDays": [
+                "Monday"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_portal_settings": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalsettings",
+              "$select": "itd_name,itd_value",
+              "$filter": "statecode eq 0",
+              "$top": 200
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Select_settings_as_pairs": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('List_portal_settings')?['body/value']",
+            "select": "@concat('\"', item()?['itd_name'], '\":\"', replace(coalesce(item()?['itd_value'], ''), '\"', ''''), '\"')"
+          },
+          "runAfter": {
+            "List_portal_settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Settings": {
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('Select_settings_as_pairs'), ','), '}'))",
+          "runAfter": {
+            "Select_settings_as_pairs": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_primary_support_contact": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_supportcontacts",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_isprimary eq true and statecode eq 0",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Support_mailbox": {
+          "type": "Compose",
+          "inputs": "@coalesce(outputs('Settings')?['Escalation.Contact'], first(outputs('Get_primary_support_contact')?['body/value'])?['itd_email'])",
+          "runAfter": {
+            "Get_primary_support_contact": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Init_rows": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Rows",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Support_mailbox": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Init_count": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Expiring",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          },
+          "runAfter": {
+            "Init_rows": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "Horizon": {
+              "type": "Compose",
+              "inputs": "@formatDateTime(addDays(utcNow(), int(coalesce(outputs('Settings')?['Warranty.WarningDays'], '45'))), 'yyyy-MM-dd')",
+              "runAfter": {}
+            },
+            "Get_expiring_devices": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems"
+                },
+                "parameters": {
+                  "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                  "table": "@parameters('Hardware Assets List (itd_HardwareAssetsListId)')",
+                  "$filter": "WarrantyExpires le '@{outputs('Horizon')}' and WarrantyExpires ge '@{formatDateTime(utcNow(), 'yyyy-MM-dd')}' and AssetStatus ne 'Retired'",
+                  "$top": 500
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Horizon": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "For_each_expiring_device": {
+              "type": "Foreach",
+              "foreach": "@outputs('Get_expiring_devices')?['body/value']",
+              "actions": {
+                "Find_open_warranty_ticket": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords"
+                    },
+                    "parameters": {
+                      "entityName": "itd_tickets",
+                      "$select": "itd_ticketnumber",
+                      "$filter": "contains(itd_name, '@{items('For_each_expiring_device')?['SerialNumber']}') and itd_ticketstatus ne 174400004 and itd_ticketstatus ne 174400003",
+                      "$top": 1
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                },
+                "Already_tracked": {
+                  "type": "If",
+                  "expression": {
+                    "greater": [
+                      "@length(outputs('Find_open_warranty_ticket')?['body/value'])",
+                      0
+                    ]
+                  },
+                  "actions": {
+                    "Note_existing": {
+                      "type": "Compose",
+                      "inputs": "Already open: @{first(outputs('Find_open_warranty_ticket')?['body/value'])?['itd_ticketnumber']}",
+                      "runAfter": {}
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Raise_warranty_ticket": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "CreateRecord"
+                          },
+                          "parameters": {
+                            "entityName": "itd_tickets",
+                            "item/itd_name": "Warranty ending: @{items('For_each_expiring_device')?['Title']} (@{items('For_each_expiring_device')?['SerialNumber']})",
+                            "item/itd_description": "Warranty for @{items('For_each_expiring_device')?['Model']} serial @{items('For_each_expiring_device')?['SerialNumber']} ends on @{formatDateTime(items('For_each_expiring_device')?['WarrantyExpires'], 'dd MMM yyyy')}. Decide: extend cover, plan a replacement or retire the device.",
+                            "item/itd_category": 174400000,
+                            "item/itd_priority": 174400000,
+                            "item/itd_ticketstatus": 174400000,
+                            "item/itd_requestername": "IT Asset Watch",
+                            "item/itd_requesteremail": "@{coalesce(items('For_each_expiring_device')?['AssignedToEmail'], outputs('Support_mailbox'))}"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        },
+                        "runAfter": {}
+                      },
+                      "Note_created": {
+                        "type": "Compose",
+                        "inputs": "Created ticket",
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Find_open_warranty_ticket": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Ticket_action": {
+                  "type": "Compose",
+                  "inputs": "@{coalesce(outputs('Note_existing'), outputs('Note_created'))}",
+                  "runAfter": {
+                    "Already_tracked": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Add_row": {
+                  "type": "AppendToStringVariable",
+                  "inputs": {
+                    "name": "Rows",
+                    "value": "<tr><td>@{items('For_each_expiring_device')?['Title']}</td><td>@{items('For_each_expiring_device')?['SerialNumber']}</td><td>@{items('For_each_expiring_device')?['AssignedToEmail']}</td><td>@{formatDateTime(items('For_each_expiring_device')?['WarrantyExpires'], 'dd MMM yyyy')}</td><td>@{outputs('Ticket_action')}</td></tr>"
+                  },
+                  "runAfter": {
+                    "Ticket_action": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Count_device": {
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "Expiring",
+                    "value": 1
+                  },
+                  "runAfter": {
+                    "Add_row": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_expiring_devices": [
+                  "Succeeded"
+                ]
+              },
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              }
+            },
+            "Any_expiring": {
+              "type": "If",
+              "expression": {
+                "greater": [
+                  "@variables('Expiring')",
+                  0
+                ]
+              },
+              "actions": {
+                "Send_warranty_digest": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@{outputs('Support_mailbox')}",
+                      "emailMessage/Subject": "Warranty watch: @{variables('Expiring')} device(s) expire within @{coalesce(outputs('Settings')?['Warranty.WarningDays'], '45')} days",
+                      "emailMessage/Body": "<table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse;font-family:Segoe UI\"><tr style=\"background:#1E1B4B;color:#fff\"><th>Device</th><th>Serial</th><th>Assigned to</th><th>Warranty ends</th><th>Ticket</th></tr>@{variables('Rows')}</table>",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "For_each_expiring_device": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Audit_warranty": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "Warranty watch checked @{variables('Expiring')} device(s)",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Asset.WarrantyWatch",
+                  "item/itd_targettable": "IT Hardware Assets",
+                  "item/itd_targetrecord": "weekly run",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{variables('Expiring')}",
+                  "item/itd_source": "Flow: Warranty expiry watch",
+                  "item/itd_outcome": "Succeeded"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Any_expiring": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Init_count": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Log_failure_to_audit": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "Warranty expiry watch failed: @{workflow()?['run']?['name']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Flow.Error",
+                  "item/itd_targettable": "flow",
+                  "item/itd_targetrecord": "@{workflow()?['run']?['name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{string(result('Try'))}",
+                  "item/itd_source": "Warranty expiry watch",
+                  "item/itd_outcome": "Failed"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Fail_run": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "TryScopeFailed",
+                  "message": "Warranty expiry watch failed; see the Audit Log table."
+                }
+              },
+              "runAfter": {
+                "Log_failure_to_audit": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD - Warranty expiry watch",
+  "_description": "Mondays 09:00 IST: finds SharePoint hardware whose warranty ends within Warranty.WarningDays, raises one Low hardware ticket per device (no duplicates) and sends a digest.",
+  "_state": "on"
+}

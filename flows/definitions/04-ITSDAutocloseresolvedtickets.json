@@ -1,0 +1,302 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Daily_0200_IST": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "India Standard Time",
+            "schedule": {
+              "hours": [
+                "2"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_portal_settings": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalsettings",
+              "$select": "itd_name,itd_value",
+              "$filter": "statecode eq 0",
+              "$top": 200
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Select_settings_as_pairs": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('List_portal_settings')?['body/value']",
+            "select": "@concat('\"', item()?['itd_name'], '\":\"', replace(coalesce(item()?['itd_value'], ''), '\"', ''''), '\"')"
+          },
+          "runAfter": {
+            "List_portal_settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Settings": {
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('Select_settings_as_pairs'), ','), '}'))",
+          "runAfter": {
+            "Select_settings_as_pairs": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_primary_support_contact": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_supportcontacts",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_isprimary eq true and statecode eq 0",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Support_mailbox": {
+          "type": "Compose",
+          "inputs": "@coalesce(outputs('Settings')?['Escalation.Contact'], first(outputs('Get_primary_support_contact')?['body/value'])?['itd_email'])",
+          "runAfter": {
+            "Get_primary_support_contact": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Init_closed": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Closed",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          },
+          "runAfter": {
+            "Support_mailbox": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "Cutoff": {
+              "type": "Compose",
+              "inputs": "@addDays(utcNow(), mul(-1, int(coalesce(outputs('Settings')?['AutoClose.Days'], '5'))))",
+              "runAfter": {}
+            },
+            "List_stale_resolved_tickets": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "itd_tickets",
+                  "$select": "itd_ticketid,itd_ticketnumber,itd_resolution",
+                  "$filter": "itd_ticketstatus eq 174400003 and modifiedon lt @{outputs('Cutoff')}",
+                  "$top": 500
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Cutoff": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "For_each_stale_ticket": {
+              "type": "Foreach",
+              "foreach": "@outputs('List_stale_resolved_tickets')?['body/value']",
+              "actions": {
+                "Close_ticket": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "itd_tickets",
+                      "recordId": "@items('For_each_stale_ticket')?['itd_ticketid']",
+                      "item/itd_ticketstatus": 174400004,
+                      "item/itd_resolution": "@{coalesce(items('For_each_stale_ticket')?['itd_resolution'], '')}\n[Auto-closed @{formatDateTime(utcNow(), 'yyyy-MM-dd')}: no reply within @{coalesce(outputs('Settings')?['AutoClose.Days'], '5')} days of resolution]"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                },
+                "Count_closed": {
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "Closed",
+                    "value": 1
+                  },
+                  "runAfter": {
+                    "Close_ticket": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Audit_close": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "itd_auditlogs",
+                      "item/itd_name": "Auto-closed @{items('For_each_stale_ticket')?['itd_ticketnumber']}",
+                      "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                      "item/itd_action": "Ticket.AutoClose",
+                      "item/itd_targettable": "itd_ticket",
+                      "item/itd_targetrecord": "@{items('For_each_stale_ticket')?['itd_ticketnumber']}",
+                      "item/itd_oldvalue": "Resolved",
+                      "item/itd_newvalue": "Closed",
+                      "item/itd_source": "Flow: Auto-close resolved tickets",
+                      "item/itd_outcome": "Succeeded"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {
+                    "Count_closed": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {
+                "List_stale_resolved_tickets": [
+                  "Succeeded"
+                ]
+              },
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 5
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Init_closed": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Log_failure_to_audit": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "Auto-close resolved tickets failed: @{workflow()?['run']?['name']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Flow.Error",
+                  "item/itd_targettable": "flow",
+                  "item/itd_targetrecord": "@{workflow()?['run']?['name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{string(result('Try'))}",
+                  "item/itd_source": "Auto-close resolved tickets",
+                  "item/itd_outcome": "Failed"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Fail_run": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "TryScopeFailed",
+                  "message": "Auto-close resolved tickets failed; see the Audit Log table."
+                }
+              },
+              "runAfter": {
+                "Log_failure_to_audit": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD - Auto-close resolved tickets",
+  "_description": "Daily at 02:00 IST: closes tickets that stayed Resolved longer than AutoClose.Days (Portal Settings) so the backlog and SLA reports stay accurate.",
+  "_state": "on"
+}

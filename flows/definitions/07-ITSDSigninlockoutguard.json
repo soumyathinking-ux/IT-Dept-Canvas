@@ -1,0 +1,336 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_office365outlookconnection"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_denied_signin_is_logged": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "itd_signinlog",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "itd_outcome eq 174400001"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_portal_settings": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalsettings",
+              "$select": "itd_name,itd_value",
+              "$filter": "statecode eq 0",
+              "$top": 200
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Select_settings_as_pairs": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('List_portal_settings')?['body/value']",
+            "select": "@concat('\"', item()?['itd_name'], '\":\"', replace(coalesce(item()?['itd_value'], ''), '\"', ''''), '\"')"
+          },
+          "runAfter": {
+            "List_portal_settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Settings": {
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('Select_settings_as_pairs'), ','), '}'))",
+          "runAfter": {
+            "Select_settings_as_pairs": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_primary_support_contact": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_supportcontacts",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_isprimary eq true and statecode eq 0",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Support_mailbox": {
+          "type": "Compose",
+          "inputs": "@coalesce(outputs('Settings')?['Escalation.Contact'], first(outputs('Get_primary_support_contact')?['body/value'])?['itd_email'])",
+          "runAfter": {
+            "Get_primary_support_contact": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "Window_start": {
+              "type": "Compose",
+              "inputs": "@addMinutes(utcNow(), mul(-1, int(coalesce(outputs('Settings')?['Lockout.WindowMinutes'], '15'))))",
+              "runAfter": {}
+            },
+            "Count_recent_denials": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "itd_signinlogs",
+                  "$select": "itd_signinlogid",
+                  "$filter": "itd_email eq '@{replace(triggerOutputs()?['body/itd_email'], '''', '''''')}' and itd_outcome eq 174400001 and createdon ge @{outputs('Window_start')}",
+                  "$top": 50
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Window_start": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Over_threshold": {
+              "type": "If",
+              "expression": {
+                "greaterOrEquals": [
+                  "@length(outputs('Count_recent_denials')?['body/value'])",
+                  "@int(coalesce(outputs('Settings')?['Lockout.Threshold'], '5'))"
+                ]
+              },
+              "actions": {
+                "Find_portal_user": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords"
+                    },
+                    "parameters": {
+                      "entityName": "itd_portalusers",
+                      "$select": "itd_portaluserid,itd_accessstatus",
+                      "$filter": "itd_email eq '@{replace(triggerOutputs()?['body/itd_email'], '''', '''''')}' and itd_accessstatus eq 174400000",
+                      "$top": 1
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                },
+                "Lock_if_active": {
+                  "type": "Foreach",
+                  "foreach": "@outputs('Find_portal_user')?['body/value']",
+                  "actions": {
+                    "Lock_account": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateRecord"
+                        },
+                        "parameters": {
+                          "entityName": "itd_portalusers",
+                          "recordId": "@items('Lock_if_active')?['itd_portaluserid']",
+                          "item/itd_accessstatus": 174400002
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Audit_lock": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "CreateRecord"
+                        },
+                        "parameters": {
+                          "entityName": "itd_auditlogs",
+                          "item/itd_name": "Portal account locked after repeated failed sign-ins: @{triggerOutputs()?['body/itd_email']}",
+                          "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                          "item/itd_action": "PortalUser.Lock",
+                          "item/itd_targettable": "itd_portaluser",
+                          "item/itd_targetrecord": "@{triggerOutputs()?['body/itd_email']}",
+                          "item/itd_oldvalue": "Active",
+                          "item/itd_newvalue": "Locked",
+                          "item/itd_source": "Flow: Sign-in lockout guard",
+                          "item/itd_outcome": "Succeeded"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {
+                        "Lock_account": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Alert_security": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "connectionName": "shared_office365",
+                          "operationId": "SendEmailV2"
+                        },
+                        "parameters": {
+                          "emailMessage/To": "@{outputs('Support_mailbox')}",
+                          "emailMessage/Subject": "Portal account locked: @{triggerOutputs()?['body/itd_email']}",
+                          "emailMessage/Body": "<p>@{length(outputs('Count_recent_denials')?['body/value'])} denied sign-ins in the last @{coalesce(outputs('Settings')?['Lockout.WindowMinutes'], '15')} minutes. The portal account is now Locked. An IT Administrator can unlock it in the Users screen after checking with the user.</p>",
+                          "emailMessage/Importance": "High"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {
+                        "Audit_lock": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Find_portal_user": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Count_recent_denials": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Support_mailbox": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Log_failure_to_audit": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "Sign-in lockout guard failed: @{workflow()?['run']?['name']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Flow.Error",
+                  "item/itd_targettable": "flow",
+                  "item/itd_targetrecord": "@{workflow()?['run']?['name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{string(result('Try'))}",
+                  "item/itd_source": "Sign-in lockout guard",
+                  "item/itd_outcome": "Failed"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Fail_run": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "TryScopeFailed",
+                  "message": "Sign-in lockout guard failed; see the Audit Log table."
+                }
+              },
+              "runAfter": {
+                "Log_failure_to_audit": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD - Sign-in lockout guard",
+  "_description": "When a denied sign-in is logged: if the same email failed Lockout.Threshold times inside Lockout.WindowMinutes, locks the portal account, audits it and alerts the service desk.",
+  "_state": "on"
+}

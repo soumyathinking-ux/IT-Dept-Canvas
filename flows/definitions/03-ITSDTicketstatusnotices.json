@@ -1,0 +1,374 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_office365outlookconnection"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Portal App URL (itd_PortalAppUrl)": {
+          "defaultValue": "https://apps.powerapps.com/",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_PortalAppUrl"
+          }
+        }
+      },
+      "triggers": {
+        "When_ticket_status_changes": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "itd_ticket",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "itd_ticketstatus"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_portal_settings": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalsettings",
+              "$select": "itd_name,itd_value",
+              "$filter": "statecode eq 0",
+              "$top": 200
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Select_settings_as_pairs": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('List_portal_settings')?['body/value']",
+            "select": "@concat('\"', item()?['itd_name'], '\":\"', replace(coalesce(item()?['itd_value'], ''), '\"', ''''), '\"')"
+          },
+          "runAfter": {
+            "List_portal_settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Settings": {
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('Select_settings_as_pairs'), ','), '}'))",
+          "runAfter": {
+            "Select_settings_as_pairs": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_primary_support_contact": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_supportcontacts",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_isprimary eq true and statecode eq 0",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Support_mailbox": {
+          "type": "Compose",
+          "inputs": "@coalesce(outputs('Settings')?['Escalation.Contact'], first(outputs('Get_primary_support_contact')?['body/value'])?['itd_email'])",
+          "runAfter": {
+            "Get_primary_support_contact": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "Status_label": {
+              "type": "Compose",
+              "inputs": "@{triggerOutputs()?['body/_itd_ticketstatus_label']}",
+              "runAfter": {}
+            },
+            "Notify_on_status": {
+              "type": "Switch",
+              "expression": "@triggerOutputs()?['body/itd_ticketstatus']",
+              "runAfter": {
+                "Status_label": [
+                  "Succeeded"
+                ]
+              },
+              "cases": {
+                "In_progress": {
+                  "case": 174400001,
+                  "actions": {
+                    "Internal_1": {
+                      "type": "If",
+                      "expression": {
+                        "and": [
+                          {
+                            "endsWith": [
+                              "@toLower(coalesce(triggerOutputs()?['body/itd_requesteremail'], ''))",
+                              "@toLower(concat('@', coalesce(outputs('Settings')?['Notifications.AllowedDomain'], '')))"
+                            ]
+                          }
+                        ]
+                      },
+                      "actions": {
+                        "Mail_in_progress": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                              "connectionName": "shared_office365",
+                              "operationId": "SendEmailV2"
+                            },
+                            "parameters": {
+                              "emailMessage/To": "@{triggerOutputs()?['body/itd_requesteremail']}",
+                              "emailMessage/Subject": "@{triggerOutputs()?['body/itd_ticketnumber']} is being worked on",
+                              "emailMessage/Body": "<p>Hi @{triggerOutputs()?['body/itd_requestername']},</p><p>An IT agent has picked up <b>@{triggerOutputs()?['body/itd_name']}</b>.</p><p><a href=\"@{parameters('Portal App URL (itd_PortalAppUrl)')}\">Open the IT Service Desk portal</a></p>",
+                              "emailMessage/Importance": "Normal"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        }
+                      },
+                      "else": {
+                        "actions": {}
+                      },
+                      "runAfter": {}
+                    }
+                  }
+                },
+                "Resolved": {
+                  "case": 174400003,
+                  "actions": {
+                    "Internal_2": {
+                      "type": "If",
+                      "expression": {
+                        "and": [
+                          {
+                            "endsWith": [
+                              "@toLower(coalesce(triggerOutputs()?['body/itd_requesteremail'], ''))",
+                              "@toLower(concat('@', coalesce(outputs('Settings')?['Notifications.AllowedDomain'], '')))"
+                            ]
+                          }
+                        ]
+                      },
+                      "actions": {
+                        "Mail_resolved": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                              "connectionName": "shared_office365",
+                              "operationId": "SendEmailV2"
+                            },
+                            "parameters": {
+                              "emailMessage/To": "@{triggerOutputs()?['body/itd_requesteremail']}",
+                              "emailMessage/Subject": "Resolved: @{triggerOutputs()?['body/itd_ticketnumber']} @{triggerOutputs()?['body/itd_name']}",
+                              "emailMessage/Body": "<p>Hi @{triggerOutputs()?['body/itd_requestername']},</p><p>We marked your ticket as resolved.</p><blockquote>@{coalesce(triggerOutputs()?['body/itd_resolution'], 'No resolution notes were added.')}</blockquote><p>If the problem is still there, open the ticket in the portal and set it back to In Progress within @{coalesce(outputs('Settings')?['AutoClose.Days'], '5')} days; after that it closes automatically.</p><p><a href=\"@{parameters('Portal App URL (itd_PortalAppUrl)')}\">Open the IT Service Desk portal</a></p>",
+                              "emailMessage/Importance": "Normal"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        }
+                      },
+                      "else": {
+                        "actions": {}
+                      },
+                      "runAfter": {}
+                    }
+                  }
+                },
+                "Closed": {
+                  "case": 174400004,
+                  "actions": {
+                    "Internal_3": {
+                      "type": "If",
+                      "expression": {
+                        "and": [
+                          {
+                            "endsWith": [
+                              "@toLower(coalesce(triggerOutputs()?['body/itd_requesteremail'], ''))",
+                              "@toLower(concat('@', coalesce(outputs('Settings')?['Notifications.AllowedDomain'], '')))"
+                            ]
+                          }
+                        ]
+                      },
+                      "actions": {
+                        "Mail_closed": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                              "connectionName": "shared_office365",
+                              "operationId": "SendEmailV2"
+                            },
+                            "parameters": {
+                              "emailMessage/To": "@{triggerOutputs()?['body/itd_requesteremail']}",
+                              "emailMessage/Subject": "Closed: @{triggerOutputs()?['body/itd_ticketnumber']}",
+                              "emailMessage/Body": "<p>Hi @{triggerOutputs()?['body/itd_requestername']},</p><p>Ticket <b>@{triggerOutputs()?['body/itd_name']}</b> is now closed. Log a new ticket any time you need help.</p><p><a href=\"@{parameters('Portal App URL (itd_PortalAppUrl)')}\">Open the IT Service Desk portal</a></p>",
+                              "emailMessage/Importance": "Normal"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        }
+                      },
+                      "else": {
+                        "actions": {}
+                      },
+                      "runAfter": {}
+                    }
+                  }
+                }
+              },
+              "default": {
+                "actions": {}
+              }
+            },
+            "Audit_status": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "@{triggerOutputs()?['body/itd_ticketnumber']} is now @{outputs('Status_label')}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Ticket.StatusNotice",
+                  "item/itd_targettable": "itd_ticket",
+                  "item/itd_targetrecord": "@{triggerOutputs()?['body/itd_ticketnumber']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{outputs('Status_label')}",
+                  "item/itd_source": "Flow: Ticket status notices",
+                  "item/itd_outcome": "Succeeded"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Notify_on_status": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Support_mailbox": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Log_failure_to_audit": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "itd_auditlogs",
+                  "item/itd_name": "Ticket status notices failed: @{workflow()?['run']?['name']}",
+                  "item/itd_actoremail": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/itd_action": "Flow.Error",
+                  "item/itd_targettable": "flow",
+                  "item/itd_targetrecord": "@{workflow()?['run']?['name']}",
+                  "item/itd_oldvalue": "",
+                  "item/itd_newvalue": "@{string(result('Try'))}",
+                  "item/itd_source": "Ticket status notices",
+                  "item/itd_outcome": "Failed"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Fail_run": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "TryScopeFailed",
+                  "message": "Ticket status notices failed; see the Audit Log table."
+                }
+              },
+              "runAfter": {
+                "Log_failure_to_audit": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD - Ticket status notices",
+  "_description": "When a ticket's status changes: tells the requester it is in progress, resolved (with the resolution and how to reopen) or closed.",
+  "_state": "on"
+}

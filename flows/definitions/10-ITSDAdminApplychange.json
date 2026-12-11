@@ -1,0 +1,2372 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_sharepointconnection"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "SharePoint Site URL (itd_SharePointSiteUrl)": {
+          "defaultValue": "https://0p1k4.sharepoint.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_SharePointSiteUrl"
+          }
+        },
+        "Hardware Assets List (itd_HardwareAssetsListId)": {
+          "defaultValue": "b86891fc-ff88-4c5d-aad4-5e3329ba75bb",
+          "type": "String",
+          "metadata": {
+            "schemaName": "itd_HardwareAssetsListId"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "actorEmail": {
+                  "title": "Actor email",
+                  "type": "string",
+                  "description": "Signed-in user's email",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "action": {
+                  "title": "Action",
+                  "type": "string",
+                  "description": "TicketPriority, TicketStatus, TicketReassign, TicketBulkCloseResolved, ServiceState, KBPublish, KBRetire, KBUpdateSummary, DeviceAssign, DeviceReturn or SettingUpdate",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "target": {
+                  "title": "Target",
+                  "type": "string",
+                  "description": "Ticket number, service name, article title, device serial or setting key",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "value": {
+                  "title": "Value",
+                  "type": "string",
+                  "description": "New value",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "note": {
+                  "title": "Note",
+                  "type": "string",
+                  "description": "Optional reason or status message",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "actorEmail",
+                "action",
+                "target",
+                "value",
+                "note"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Init_result": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Result",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {}
+        },
+        "Init_old": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Old",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Init_result": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Init_new": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "New",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Init_old": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Init_outcome": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Outcome",
+                "type": "string",
+                "value": "Failed"
+              }
+            ]
+          },
+          "runAfter": {
+            "Init_new": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Init_table": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Table",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Init_outcome": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Find_admin": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalusers",
+              "$select": "itd_name,itd_email",
+              "$filter": "itd_email eq '@{replace(toLower(trim(triggerBody()?['actorEmail'])), '''', '''''')}' and itd_portalrole eq 174400002 and itd_accessstatus eq 174400000",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Init_table": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Caller_is_admin": {
+          "type": "If",
+          "expression": {
+            "greater": [
+              "@length(outputs('Find_admin')?['body/value'])",
+              0
+            ]
+          },
+          "actions": {
+            "Route_action": {
+              "type": "Switch",
+              "expression": "@triggerBody()?['action']",
+              "cases": {
+                "TicketPriority": {
+                  "case": "TicketPriority",
+                  "actions": {
+                    "Find_ticket_TicketPriority": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_tickets",
+                          "$select": "itd_ticketid,itd_ticketnumber,itd_priority",
+                          "$filter": "itd_ticketnumber eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_TicketPriority": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_ticket_TicketPriority')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "Map_TicketPriority": {
+                          "type": "Compose",
+                          "inputs": {
+                            "low": 174400000,
+                            "medium": 174400001,
+                            "high": 174400002,
+                            "critical": 174400003
+                          },
+                          "runAfter": {}
+                        },
+                        "Valid_TicketPriority": {
+                          "type": "If",
+                          "expression": {
+                            "not": {
+                              "equals": [
+                                "@outputs('Map_TicketPriority')?[toLower(trim(triggerBody()?['value']))]",
+                                null
+                              ]
+                            }
+                          },
+                          "actions": {
+                            "Update_TicketPriority": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "itd_tickets",
+                                  "recordId": "@first(outputs('Find_ticket_TicketPriority')?['body/value'])?['itd_ticketid']",
+                                  "item/itd_priority": "@outputs('Map_TicketPriority')?[toLower(trim(triggerBody()?['value']))]"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runAfter": {}
+                            },
+                            "TicketPriority_Set_result": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Result",
+                                "value": "@{concat('Priority for ', outputs('Find_ticket_TicketPriority')?['body/value'][0]?['itd_ticketnumber'], ' changed to ', triggerBody()?['value'], '.')}"
+                              },
+                              "runAfter": {
+                                "Update_TicketPriority": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "TicketPriority_Set_old": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Old",
+                                "value": "@{first(outputs('Find_ticket_TicketPriority')?['body/value'])?['itd_priority@OData.Community.Display.V1.FormattedValue']}"
+                              },
+                              "runAfter": {
+                                "TicketPriority_Set_result": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "TicketPriority_Set_new": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "New",
+                                "value": "@{triggerBody()?['value']}"
+                              },
+                              "runAfter": {
+                                "TicketPriority_Set_old": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "TicketPriority_Set_outcome": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Outcome",
+                                "value": "Succeeded"
+                              },
+                              "runAfter": {
+                                "TicketPriority_Set_new": [
+                                  "Succeeded"
+                                ]
+                              }
+                            }
+                          },
+                          "else": {
+                            "actions": {
+                              "TicketPriority_BAD_Set_result": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Result",
+                                  "value": "@{concat('\"', triggerBody()?['value'], '\" is not a valid priority. Use: low, medium, high, critical.')}"
+                                },
+                                "runAfter": {}
+                              },
+                              "TicketPriority_BAD_Set_old": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Old",
+                                  "value": ""
+                                },
+                                "runAfter": {
+                                  "TicketPriority_BAD_Set_result": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "TicketPriority_BAD_Set_new": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "New",
+                                  "value": ""
+                                },
+                                "runAfter": {
+                                  "TicketPriority_BAD_Set_old": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "TicketPriority_BAD_Set_outcome": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Outcome",
+                                  "value": "Failed"
+                                },
+                                "runAfter": {
+                                  "TicketPriority_BAD_Set_new": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "Map_TicketPriority": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "TicketPriorityNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No ticket numbered ', triggerBody()?['target'], ' was found.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "TicketPriorityNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "TicketPriorityNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "TicketPriorityNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "TicketPriorityNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "TicketPriorityNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "TicketPriorityNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_ticket_TicketPriority": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "TicketStatus": {
+                  "case": "TicketStatus",
+                  "actions": {
+                    "Find_ticket_TicketStatus": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_tickets",
+                          "$select": "itd_ticketid,itd_ticketnumber,itd_ticketstatus",
+                          "$filter": "itd_ticketnumber eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_TicketStatus": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_ticket_TicketStatus')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "Map_TicketStatus": {
+                          "type": "Compose",
+                          "inputs": {
+                            "new": 174400000,
+                            "in progress": 174400001,
+                            "on hold": 174400002,
+                            "resolved": 174400003,
+                            "closed": 174400004
+                          },
+                          "runAfter": {}
+                        },
+                        "Valid_TicketStatus": {
+                          "type": "If",
+                          "expression": {
+                            "not": {
+                              "equals": [
+                                "@outputs('Map_TicketStatus')?[toLower(trim(triggerBody()?['value']))]",
+                                null
+                              ]
+                            }
+                          },
+                          "actions": {
+                            "Update_TicketStatus": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "itd_tickets",
+                                  "recordId": "@first(outputs('Find_ticket_TicketStatus')?['body/value'])?['itd_ticketid']",
+                                  "item/itd_ticketstatus": "@outputs('Map_TicketStatus')?[toLower(trim(triggerBody()?['value']))]"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runAfter": {}
+                            },
+                            "TicketStatus_Set_result": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Result",
+                                "value": "@{concat('Status for ', outputs('Find_ticket_TicketStatus')?['body/value'][0]?['itd_ticketnumber'], ' changed to ', triggerBody()?['value'], '.')}"
+                              },
+                              "runAfter": {
+                                "Update_TicketStatus": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "TicketStatus_Set_old": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Old",
+                                "value": "@{first(outputs('Find_ticket_TicketStatus')?['body/value'])?['itd_ticketstatus@OData.Community.Display.V1.FormattedValue']}"
+                              },
+                              "runAfter": {
+                                "TicketStatus_Set_result": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "TicketStatus_Set_new": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "New",
+                                "value": "@{triggerBody()?['value']}"
+                              },
+                              "runAfter": {
+                                "TicketStatus_Set_old": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "TicketStatus_Set_outcome": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Outcome",
+                                "value": "Succeeded"
+                              },
+                              "runAfter": {
+                                "TicketStatus_Set_new": [
+                                  "Succeeded"
+                                ]
+                              }
+                            }
+                          },
+                          "else": {
+                            "actions": {
+                              "TicketStatus_BAD_Set_result": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Result",
+                                  "value": "@{concat('\"', triggerBody()?['value'], '\" is not a valid status. Use: new, in progress, on hold, resolved, closed.')}"
+                                },
+                                "runAfter": {}
+                              },
+                              "TicketStatus_BAD_Set_old": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Old",
+                                  "value": ""
+                                },
+                                "runAfter": {
+                                  "TicketStatus_BAD_Set_result": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "TicketStatus_BAD_Set_new": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "New",
+                                  "value": ""
+                                },
+                                "runAfter": {
+                                  "TicketStatus_BAD_Set_old": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "TicketStatus_BAD_Set_outcome": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Outcome",
+                                  "value": "Failed"
+                                },
+                                "runAfter": {
+                                  "TicketStatus_BAD_Set_new": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "Map_TicketStatus": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "TicketStatusNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No ticket numbered ', triggerBody()?['target'], ' was found.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "TicketStatusNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "TicketStatusNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "TicketStatusNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "TicketStatusNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "TicketStatusNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "TicketStatusNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_ticket_TicketStatus": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "TicketReassign": {
+                  "case": "TicketReassign",
+                  "actions": {
+                    "Find_ticket_R": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_tickets",
+                          "$select": "itd_ticketid,itd_ticketnumber,_ownerid_value",
+                          "$filter": "itd_ticketnumber eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Find_agent": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "systemusers",
+                          "$select": "systemuserid,fullname",
+                          "$filter": "internalemailaddress eq '@{replace(trim(triggerBody()?['value']), '''', '''''')}' and isdisabled eq false",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {
+                        "Find_ticket_R": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Both_found": {
+                      "type": "If",
+                      "expression": {
+                        "and": [
+                          {
+                            "greater": [
+                              "@length(outputs('Find_ticket_R')?['body/value'])",
+                              0
+                            ]
+                          },
+                          {
+                            "greater": [
+                              "@length(outputs('Find_agent')?['body/value'])",
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      "actions": {
+                        "Reassign_owner": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateRecord"
+                            },
+                            "parameters": {
+                              "entityName": "itd_tickets",
+                              "recordId": "@first(outputs('Find_ticket_R')?['body/value'])?['itd_ticketid']",
+                              "item/ownerid@odata.bind": "/systemusers(@{first(outputs('Find_agent')?['body/value'])?['systemuserid']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        },
+                        "R_Set_result": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Result",
+                            "value": "@{concat(outputs('Find_ticket_R')?['body/value'][0]?['itd_ticketnumber'], ' reassigned to ', first(outputs('Find_agent')?['body/value'])?['fullname'], '.')}"
+                          },
+                          "runAfter": {
+                            "Reassign_owner": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "R_Set_old": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Old",
+                            "value": "@{first(outputs('Find_ticket_R')?['body/value'])?['_ownerid_value@OData.Community.Display.V1.FormattedValue']}"
+                          },
+                          "runAfter": {
+                            "R_Set_result": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "R_Set_new": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "New",
+                            "value": "@{first(outputs('Find_agent')?['body/value'])?['fullname']}"
+                          },
+                          "runAfter": {
+                            "R_Set_old": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "R_Set_outcome": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Outcome",
+                            "value": "Succeeded"
+                          },
+                          "runAfter": {
+                            "R_Set_new": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "R_NF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('Could not reassign: check the ticket number ', triggerBody()?['target'], ' and that ', triggerBody()?['value'], ' is an active user.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "R_NF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "R_NF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "R_NF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "R_NF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "R_NF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "R_NF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_agent": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "TicketBulkCloseResolved": {
+                  "case": "TicketBulkCloseResolved",
+                  "actions": {
+                    "List_resolved": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_tickets",
+                          "$select": "itd_ticketid",
+                          "$filter": "itd_ticketstatus eq 174400003",
+                          "$top": 500
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Close_each": {
+                      "type": "Foreach",
+                      "foreach": "@outputs('List_resolved')?['body/value']",
+                      "actions": {
+                        "Close_one": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateRecord"
+                            },
+                            "parameters": {
+                              "entityName": "itd_tickets",
+                              "recordId": "@items('Close_each')?['itd_ticketid']",
+                              "item/itd_ticketstatus": 174400004
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        }
+                      },
+                      "runAfter": {
+                        "List_resolved": [
+                          "Succeeded"
+                        ]
+                      },
+                      "runtimeConfiguration": {
+                        "concurrency": {
+                          "repetitions": 10
+                        }
+                      }
+                    },
+                    "BC_Set_result": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Result",
+                        "value": "@{concat('Closed ', string(length(outputs('List_resolved')?['body/value'])), ' resolved ticket(s).')}"
+                      },
+                      "runAfter": {
+                        "Close_each": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "BC_Set_old": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Old",
+                        "value": "Resolved"
+                      },
+                      "runAfter": {
+                        "BC_Set_result": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "BC_Set_new": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "New",
+                        "value": "Closed"
+                      },
+                      "runAfter": {
+                        "BC_Set_old": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "BC_Set_outcome": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Outcome",
+                        "value": "Succeeded"
+                      },
+                      "runAfter": {
+                        "BC_Set_new": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "ServiceState": {
+                  "case": "ServiceState",
+                  "actions": {
+                    "Find_service": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_itservices",
+                          "$select": "itd_itserviceid,itd_name,itd_servicestate",
+                          "$filter": "itd_name eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_service": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_service')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "State_map": {
+                          "type": "Compose",
+                          "inputs": {
+                            "operational": 174400000,
+                            "degraded": 174400001,
+                            "partial outage": 174400002,
+                            "major outage": 174400003,
+                            "under maintenance": 174400004
+                          },
+                          "runAfter": {}
+                        },
+                        "Valid_state": {
+                          "type": "If",
+                          "expression": {
+                            "not": {
+                              "equals": [
+                                "@outputs('State_map')?[toLower(trim(triggerBody()?['value']))]",
+                                null
+                              ]
+                            }
+                          },
+                          "actions": {
+                            "Update_service": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "itd_itservices",
+                                  "recordId": "@first(outputs('Find_service')?['body/value'])?['itd_itserviceid']",
+                                  "item/itd_servicestate": "@outputs('State_map')?[toLower(trim(triggerBody()?['value']))]",
+                                  "item/itd_statusmessage": "@{triggerBody()?['note']}"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runAfter": {}
+                            },
+                            "SV_Set_result": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Result",
+                                "value": "@{concat(outputs('Find_service')?['body/value'][0]?['itd_name'], ' is now ', triggerBody()?['value'], '. The announcement banner updates automatically.')}"
+                              },
+                              "runAfter": {
+                                "Update_service": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "SV_Set_old": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Old",
+                                "value": "@{first(outputs('Find_service')?['body/value'])?['itd_servicestate@OData.Community.Display.V1.FormattedValue']}"
+                              },
+                              "runAfter": {
+                                "SV_Set_result": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "SV_Set_new": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "New",
+                                "value": "@{triggerBody()?['value']}"
+                              },
+                              "runAfter": {
+                                "SV_Set_old": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "SV_Set_outcome": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Outcome",
+                                "value": "Succeeded"
+                              },
+                              "runAfter": {
+                                "SV_Set_new": [
+                                  "Succeeded"
+                                ]
+                              }
+                            }
+                          },
+                          "else": {
+                            "actions": {
+                              "SV_BAD_Set_result": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Result",
+                                  "value": "@{concat('\"', triggerBody()?['value'], '\" is not a service state. Use: Operational, Degraded, Partial Outage, Major Outage, Under Maintenance.')}"
+                                },
+                                "runAfter": {}
+                              },
+                              "SV_BAD_Set_old": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Old",
+                                  "value": ""
+                                },
+                                "runAfter": {
+                                  "SV_BAD_Set_result": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "SV_BAD_Set_new": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "New",
+                                  "value": ""
+                                },
+                                "runAfter": {
+                                  "SV_BAD_Set_old": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "SV_BAD_Set_outcome": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Outcome",
+                                  "value": "Failed"
+                                },
+                                "runAfter": {
+                                  "SV_BAD_Set_new": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "State_map": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "SVNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No service named ', triggerBody()?['target'], ' is on the status board.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "SVNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "SVNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "SVNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "SVNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "SVNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "SVNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_service": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "KBPublish": {
+                  "case": "KBPublish",
+                  "actions": {
+                    "Find_article_KBPublish": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_knowledgearticles",
+                          "$select": "itd_knowledgearticleid,itd_name,itd_ispublished,itd_summary",
+                          "$filter": "itd_name eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_KBPublish": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_article_KBPublish')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "Update_KBPublish": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateRecord"
+                            },
+                            "parameters": {
+                              "entityName": "itd_knowledgearticles",
+                              "recordId": "@first(outputs('Find_article_KBPublish')?['body/value'])?['itd_knowledgearticleid']",
+                              "item/itd_ispublished": true
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        },
+                        "KBPublish_Set_result": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Result",
+                            "value": "@{concat('Article \"', outputs('Find_article_KBPublish')?['body/value'][0]?['itd_name'], '\" published.')}"
+                          },
+                          "runAfter": {
+                            "Update_KBPublish": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBPublish_Set_old": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Old",
+                            "value": "@{string(first(outputs('Find_article_KBPublish')?['body/value'])?['itd_ispublished'])}"
+                          },
+                          "runAfter": {
+                            "KBPublish_Set_result": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBPublish_Set_new": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "New",
+                            "value": "@{string(true)}"
+                          },
+                          "runAfter": {
+                            "KBPublish_Set_old": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBPublish_Set_outcome": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Outcome",
+                            "value": "Succeeded"
+                          },
+                          "runAfter": {
+                            "KBPublish_Set_new": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "KBPublishNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No knowledge article titled ', triggerBody()?['target'], ' was found.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "KBPublishNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "KBPublishNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "KBPublishNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "KBPublishNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "KBPublishNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "KBPublishNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_article_KBPublish": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "KBRetire": {
+                  "case": "KBRetire",
+                  "actions": {
+                    "Find_article_KBRetire": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_knowledgearticles",
+                          "$select": "itd_knowledgearticleid,itd_name,itd_ispublished,itd_summary",
+                          "$filter": "itd_name eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_KBRetire": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_article_KBRetire')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "Update_KBRetire": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateRecord"
+                            },
+                            "parameters": {
+                              "entityName": "itd_knowledgearticles",
+                              "recordId": "@first(outputs('Find_article_KBRetire')?['body/value'])?['itd_knowledgearticleid']",
+                              "item/itd_ispublished": false
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        },
+                        "KBRetire_Set_result": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Result",
+                            "value": "@{concat('Article \"', outputs('Find_article_KBRetire')?['body/value'][0]?['itd_name'], '\" retired (hidden from the portal, kept for history).')}"
+                          },
+                          "runAfter": {
+                            "Update_KBRetire": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBRetire_Set_old": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Old",
+                            "value": "@{string(first(outputs('Find_article_KBRetire')?['body/value'])?['itd_ispublished'])}"
+                          },
+                          "runAfter": {
+                            "KBRetire_Set_result": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBRetire_Set_new": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "New",
+                            "value": "@{string(false)}"
+                          },
+                          "runAfter": {
+                            "KBRetire_Set_old": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBRetire_Set_outcome": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Outcome",
+                            "value": "Succeeded"
+                          },
+                          "runAfter": {
+                            "KBRetire_Set_new": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "KBRetireNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No knowledge article titled ', triggerBody()?['target'], ' was found.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "KBRetireNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "KBRetireNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "KBRetireNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "KBRetireNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "KBRetireNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "KBRetireNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_article_KBRetire": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "KBUpdateSummary": {
+                  "case": "KBUpdateSummary",
+                  "actions": {
+                    "Find_article_KBUpdateSummary": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_knowledgearticles",
+                          "$select": "itd_knowledgearticleid,itd_name,itd_ispublished,itd_summary",
+                          "$filter": "itd_name eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_KBUpdateSummary": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_article_KBUpdateSummary')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "Update_KBUpdateSummary": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateRecord"
+                            },
+                            "parameters": {
+                              "entityName": "itd_knowledgearticles",
+                              "recordId": "@first(outputs('Find_article_KBUpdateSummary')?['body/value'])?['itd_knowledgearticleid']",
+                              "item/itd_summary": "@{triggerBody()?['value']}"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        },
+                        "KBUpdateSummary_Set_result": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Result",
+                            "value": "@{concat('Article \"', outputs('Find_article_KBUpdateSummary')?['body/value'][0]?['itd_name'], '\" summary updated.')}"
+                          },
+                          "runAfter": {
+                            "Update_KBUpdateSummary": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBUpdateSummary_Set_old": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Old",
+                            "value": "@{string(first(outputs('Find_article_KBUpdateSummary')?['body/value'])?['itd_summary'])}"
+                          },
+                          "runAfter": {
+                            "KBUpdateSummary_Set_result": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBUpdateSummary_Set_new": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "New",
+                            "value": "@{string(triggerBody()?['value'])}"
+                          },
+                          "runAfter": {
+                            "KBUpdateSummary_Set_old": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "KBUpdateSummary_Set_outcome": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Outcome",
+                            "value": "Succeeded"
+                          },
+                          "runAfter": {
+                            "KBUpdateSummary_Set_new": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "KBUpdateSummaryNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No knowledge article titled ', triggerBody()?['target'], ' was found.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "KBUpdateSummaryNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "KBUpdateSummaryNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "KBUpdateSummaryNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "KBUpdateSummaryNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "KBUpdateSummaryNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "KBUpdateSummaryNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_article_KBUpdateSummary": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "DeviceAssign": {
+                  "case": "DeviceAssign",
+                  "actions": {
+                    "Find_device_DeviceAssign": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "GetItems"
+                        },
+                        "parameters": {
+                          "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                          "table": "@parameters('Hardware Assets List (itd_HardwareAssetsListId)')",
+                          "$filter": "SerialNumber eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_DeviceAssign": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_device_DeviceAssign')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "Update_DeviceAssign": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "shared_sharepointonline",
+                              "operationId": "PatchItem"
+                            },
+                            "parameters": {
+                              "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                              "table": "@parameters('Hardware Assets List (itd_HardwareAssetsListId)')",
+                              "id": "@first(outputs('Find_device_DeviceAssign')?['body/value'])?['ID']",
+                              "item/Title": "@first(outputs('Find_device_DeviceAssign')?['body/value'])?['Title']",
+                              "item/AssignedToEmail": "@{trim(triggerBody()?['value'])}",
+                              "item/AssetStatus/Value": "In Use"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        },
+                        "DeviceAssign_Set_result": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Result",
+                            "value": "@{concat('Device ', triggerBody()?['target'], ' assigned to ', triggerBody()?['value'], '.')}"
+                          },
+                          "runAfter": {
+                            "Update_DeviceAssign": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "DeviceAssign_Set_old": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Old",
+                            "value": "@{first(outputs('Find_device_DeviceAssign')?['body/value'])?['AssignedToEmail']}"
+                          },
+                          "runAfter": {
+                            "DeviceAssign_Set_result": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "DeviceAssign_Set_new": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "New",
+                            "value": "@{trim(triggerBody()?['value'])}"
+                          },
+                          "runAfter": {
+                            "DeviceAssign_Set_old": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "DeviceAssign_Set_outcome": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Outcome",
+                            "value": "Succeeded"
+                          },
+                          "runAfter": {
+                            "DeviceAssign_Set_new": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "DeviceAssignNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No device with serial ', triggerBody()?['target'], ' is in IT Hardware Assets.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "DeviceAssignNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "DeviceAssignNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "DeviceAssignNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "DeviceAssignNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "DeviceAssignNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "DeviceAssignNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_device_DeviceAssign": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "DeviceReturn": {
+                  "case": "DeviceReturn",
+                  "actions": {
+                    "Find_device_DeviceReturn": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "GetItems"
+                        },
+                        "parameters": {
+                          "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                          "table": "@parameters('Hardware Assets List (itd_HardwareAssetsListId)')",
+                          "$filter": "SerialNumber eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_DeviceReturn": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_device_DeviceReturn')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "Update_DeviceReturn": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "shared_sharepointonline",
+                              "operationId": "PatchItem"
+                            },
+                            "parameters": {
+                              "dataset": "@parameters('SharePoint Site URL (itd_SharePointSiteUrl)')",
+                              "table": "@parameters('Hardware Assets List (itd_HardwareAssetsListId)')",
+                              "id": "@first(outputs('Find_device_DeviceReturn')?['body/value'])?['ID']",
+                              "item/Title": "@first(outputs('Find_device_DeviceReturn')?['body/value'])?['Title']",
+                              "item/AssignedToEmail": "",
+                              "item/AssetStatus/Value": "In Stock"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          },
+                          "runAfter": {}
+                        },
+                        "DeviceReturn_Set_result": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Result",
+                            "value": "@{concat('Device ', triggerBody()?['target'], ' returned to stock', '.')}"
+                          },
+                          "runAfter": {
+                            "Update_DeviceReturn": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "DeviceReturn_Set_old": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Old",
+                            "value": "@{first(outputs('Find_device_DeviceReturn')?['body/value'])?['AssignedToEmail']}"
+                          },
+                          "runAfter": {
+                            "DeviceReturn_Set_result": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "DeviceReturn_Set_new": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "New",
+                            "value": "In Stock"
+                          },
+                          "runAfter": {
+                            "DeviceReturn_Set_old": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "DeviceReturn_Set_outcome": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Outcome",
+                            "value": "Succeeded"
+                          },
+                          "runAfter": {
+                            "DeviceReturn_Set_new": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "DeviceReturnNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No device with serial ', triggerBody()?['target'], ' is in IT Hardware Assets.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "DeviceReturnNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "DeviceReturnNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "DeviceReturnNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "DeviceReturnNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "DeviceReturnNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "DeviceReturnNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_device_DeviceReturn": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "SettingUpdate": {
+                  "case": "SettingUpdate",
+                  "actions": {
+                    "Find_setting": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "itd_portalsettings",
+                          "$select": "itd_portalsettingid,itd_value,itd_valuetype",
+                          "$filter": "itd_name eq '@{replace(trim(triggerBody()?['target']), '''', '''''')}'",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    },
+                    "Found_setting": {
+                      "type": "If",
+                      "expression": {
+                        "greater": [
+                          "@length(outputs('Find_setting')?['body/value'])",
+                          0
+                        ]
+                      },
+                      "actions": {
+                        "Value_is_valid": {
+                          "type": "If",
+                          "expression": {
+                            "or": [
+                              {
+                                "not": {
+                                  "equals": [
+                                    "@first(outputs('Find_setting')?['body/value'])?['itd_valuetype']",
+                                    "Number"
+                                  ]
+                                }
+                              },
+                              {
+                                "and": [
+                                  {
+                                    "equals": [
+                                      "@empty(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(trim(triggerBody()?['value']), '0', ''), '1', ''), '2', ''), '3', ''), '4', ''), '5', ''), '6', ''), '7', ''), '8', ''), '9', ''), '.', ''))",
+                                      true
+                                    ]
+                                  },
+                                  {
+                                    "greater": [
+                                      "@length(trim(triggerBody()?['value']))",
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "actions": {
+                            "Update_setting": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "itd_portalsettings",
+                                  "recordId": "@first(outputs('Find_setting')?['body/value'])?['itd_portalsettingid']",
+                                  "item/itd_value": "@{trim(triggerBody()?['value'])}"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runAfter": {}
+                            },
+                            "ST_Set_result": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Result",
+                                "value": "@{concat('Setting ', triggerBody()?['target'], ' changed to ', triggerBody()?['value'], '.')}"
+                              },
+                              "runAfter": {
+                                "Update_setting": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "ST_Set_old": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Old",
+                                "value": "@{first(outputs('Find_setting')?['body/value'])?['itd_value']}"
+                              },
+                              "runAfter": {
+                                "ST_Set_result": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "ST_Set_new": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "New",
+                                "value": "@{trim(triggerBody()?['value'])}"
+                              },
+                              "runAfter": {
+                                "ST_Set_old": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "ST_Set_outcome": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "Outcome",
+                                "value": "Succeeded"
+                              },
+                              "runAfter": {
+                                "ST_Set_new": [
+                                  "Succeeded"
+                                ]
+                              }
+                            }
+                          },
+                          "else": {
+                            "actions": {
+                              "ST_BAD_Set_result": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Result",
+                                  "value": "@{concat(triggerBody()?['target'], ' needs a number.')}"
+                                },
+                                "runAfter": {}
+                              },
+                              "ST_BAD_Set_old": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Old",
+                                  "value": ""
+                                },
+                                "runAfter": {
+                                  "ST_BAD_Set_result": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "ST_BAD_Set_new": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "New",
+                                  "value": ""
+                                },
+                                "runAfter": {
+                                  "ST_BAD_Set_old": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "ST_BAD_Set_outcome": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Outcome",
+                                  "value": "Failed"
+                                },
+                                "runAfter": {
+                                  "ST_BAD_Set_new": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "runAfter": {}
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "STNF_Set_result": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Result",
+                              "value": "@{concat('No setting called ', triggerBody()?['target'], '. Ask for the settings summary to see the keys.')}"
+                            },
+                            "runAfter": {}
+                          },
+                          "STNF_Set_old": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Old",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "STNF_Set_result": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "STNF_Set_new": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "New",
+                              "value": ""
+                            },
+                            "runAfter": {
+                              "STNF_Set_old": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "STNF_Set_outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Outcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "STNF_Set_new": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_setting": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "default": {
+                "actions": {
+                  "UNK_Set_result": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Result",
+                      "value": "@{concat('Unknown action ', triggerBody()?['action'], '.')}"
+                    },
+                    "runAfter": {}
+                  },
+                  "UNK_Set_old": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Old",
+                      "value": ""
+                    },
+                    "runAfter": {
+                      "UNK_Set_result": [
+                        "Succeeded"
+                      ]
+                    }
+                  },
+                  "UNK_Set_new": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "New",
+                      "value": ""
+                    },
+                    "runAfter": {
+                      "UNK_Set_old": [
+                        "Succeeded"
+                      ]
+                    }
+                  },
+                  "UNK_Set_outcome": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Outcome",
+                      "value": "Failed"
+                    },
+                    "runAfter": {
+                      "UNK_Set_new": [
+                        "Succeeded"
+                      ]
+                    }
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          },
+          "else": {
+            "actions": {
+              "DN_Set_result": {
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "Result",
+                  "value": "Denied: only active IT Administrators can make changes through this agent."
+                },
+                "runAfter": {}
+              },
+              "DN_Set_old": {
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "Old",
+                  "value": ""
+                },
+                "runAfter": {
+                  "DN_Set_result": [
+                    "Succeeded"
+                  ]
+                }
+              },
+              "DN_Set_new": {
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "New",
+                  "value": ""
+                },
+                "runAfter": {
+                  "DN_Set_old": [
+                    "Succeeded"
+                  ]
+                }
+              },
+              "DN_Set_outcome": {
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "Outcome",
+                  "value": "Denied"
+                },
+                "runAfter": {
+                  "DN_Set_new": [
+                    "Succeeded"
+                  ]
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Find_admin": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Write_audit_record": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord"
+            },
+            "parameters": {
+              "entityName": "itd_auditlogs",
+              "item/itd_name": "@{concat(triggerBody()?['action'], ' on ', triggerBody()?['target'], ': ', variables('Outcome'))}",
+              "item/itd_actoremail": "@{triggerBody()?['actorEmail']}",
+              "item/itd_action": "@{triggerBody()?['action']}",
+              "item/itd_targettable": "@{triggerBody()?['action']}",
+              "item/itd_targetrecord": "@{triggerBody()?['target']}",
+              "item/itd_oldvalue": "@{variables('Old')}",
+              "item/itd_newvalue": "@{concat(variables('New'), if(empty(triggerBody()?['note']), '', concat(' | note: ', triggerBody()?['note'])))}",
+              "item/itd_source": "Copilot Studio: IT Admin Agent",
+              "item/itd_outcome": "@{variables('Outcome')}"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Caller_is_admin": [
+              "Succeeded",
+              "Failed"
+            ]
+          }
+        },
+        "Respond": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "result": "@{variables('Result')}",
+              "outcome": "@{variables('Outcome')}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "title": "result",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                },
+                "outcome": {
+                  "title": "outcome",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Write_audit_record": [
+              "Succeeded",
+              "Failed"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0",
+  "_name": "ITSD Admin - Apply change",
+  "_state": "on",
+  "_description": "Called by the IT admin agent after the admin confirms: re-checks the caller is an IT Administrator, applies one allowed change (tickets, service status, knowledge base, devices, settings), never deletes, and writes an Audit Log record either way."
+}
