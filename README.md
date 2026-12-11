@@ -130,4 +130,4 @@ The zip is written to `solution/`. Import it in the target environment, then run
 
 ## License
 
-Released under the [MIT License](LICENSE).
+All rights reserved. See [LICENSE](LICENSE) for terms.
