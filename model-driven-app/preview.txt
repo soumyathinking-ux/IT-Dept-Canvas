@@ -1,0 +1,219 @@
+APP: IT Service Desk Console
+Back-office console for the IT service desk: work the ticket queue, keep the knowledge base and service status current, and administer the portal.
+
+=== Data model ===
+  • Ticket [itd_ticket]
+      primary: itd_name
+      columns: itd_ticketnumber (Text), itd_category (Choice), itd_priority (Choice), itd_ticketstatus (Choice), itd_description (Memo), itd_requestername (Text), itd_requesteremail (Text), itd_sladueon (DateTime), itd_resolution (Memo), itd_holdreason (Choice), itd_triagecomplete (Boolean), itd_firstresponseon (DateTime), itd_resolvedon (DateTime), itd_requesterconfirmed (Boolean)
+  • Ticket Note [itd_ticketnote]
+      primary: itd_name
+      columns: itd_notetype (Choice), itd_body (Memo), itd_timespentminutes (Integer)
+  • Knowledge Article [itd_knowledgearticle]
+      primary: itd_name
+      columns: itd_category (Choice), itd_summary (Text), itd_content (Memo), itd_ispublished (Boolean), itd_reviewdueon (DateTime)
+  • IT Service [itd_itservice]
+      primary: itd_name
+      columns: itd_servicestate (Choice), itd_statusmessage (Text), itd_sortorder (Integer)
+  • Support Contact [itd_supportcontact]
+      primary: itd_name
+      columns: itd_email (Text), itd_phone (Text), itd_hours (Text), itd_isprimary (Boolean)
+  • Portal User [itd_portaluser]
+      primary: itd_name
+      columns: itd_email (Text), itd_department (Text), itd_jobtitle (Text), itd_portalrole (Choice), itd_accessstatus (Choice)
+  • Sign-in Log [itd_signinlog]
+      primary: itd_name
+      columns: itd_email (Text), itd_attemptedon (DateTime), itd_outcome (Choice), itd_reason (Text)
+  • Audit Log [itd_auditlog]
+      primary: itd_name
+      columns: itd_action (Text), itd_actoremail (Text), itd_targettable (Text), itd_targetrecord (Text), itd_oldvalue (Memo), itd_newvalue (Memo), itd_outcome (Text), itd_source (Text)
+  • Portal Setting [itd_portalsetting]
+      primary: itd_name
+      columns: itd_value (Text), itd_valuetype (Text), itd_description (Memo)
+  ↳ 1:N  itd_ticket  →  itd_ticketnote  (lookup itd_TicketId — "Ticket")
+  ↳ 1:N  itd_itservice  →  itd_ticket  (lookup itd_AffectedServiceId — "Affected Service")
+  ↳ 1:N  itd_knowledgearticle  →  itd_ticket  (lookup itd_ResolutionArticleId — "Resolution Article")
+
+=== Sitemap (appShell) ===
+  ▸ Service Desk
+     ▹ Overview
+        - Operations Dashboard  →  dashboard:Service Desk Operations
+     ▹ Work
+        - Tickets  →  table:itd_ticket
+        - Ticket Notes  →  table:itd_ticketnote
+  ▸ Knowledge & Services
+     ▹ Knowledge
+        - Knowledge Articles  →  table:itd_knowledgearticle
+     ▹ Services
+        - IT Services  →  table:itd_itservice
+        - Support Contacts  →  table:itd_supportcontact
+  ▸ Administration
+     ▹ Access
+        - Portal Users  →  table:itd_portaluser
+        - Sign-in Logs  →  table:itd_signinlog
+     ▹ Governance
+        - Portal Settings  →  table:itd_portalsetting
+        - Audit Log  →  table:itd_auditlog
+
+=== Views & charts ===
+  ▦ view "Open Tickets" (itd_ticket): itd_ticketnumber, itd_name, itd_priority, itd_ticketstatus, itd_category, itd_affectedserviceid, ownerid, itd_sladueon
+  ▦ view "My Open Tickets" (itd_ticket): itd_ticketnumber, itd_name, itd_priority, itd_ticketstatus, itd_requestername, itd_sladueon
+  ▦ view "SLA Breached Tickets" (itd_ticket): itd_ticketnumber, itd_name, itd_priority, itd_ticketstatus, ownerid, itd_sladueon
+  ▦ view "High and Critical Open Tickets" (itd_ticket): itd_ticketnumber, itd_name, itd_priority, itd_ticketstatus, itd_affectedserviceid, ownerid, itd_sladueon
+  ▦ view "Tickets On Hold" (itd_ticket): itd_ticketnumber, itd_name, itd_holdreason, ownerid, modifiedon
+  ▦ view "Resolved This Week" (itd_ticket): itd_ticketnumber, itd_name, itd_requesterconfirmed, itd_resolvedon, ownerid
+  ▦ view "Ticket Notes Timeline" (itd_ticketnote): itd_name, itd_notetype, itd_timespentminutes, createdby, createdon
+  ▦ view "Published Articles" (itd_knowledgearticle): itd_name, itd_category, itd_summary, itd_reviewdueon, modifiedon
+  ▦ view "Draft and Retired Articles" (itd_knowledgearticle): itd_name, itd_category, itd_summary, modifiedon
+  ▦ view "Service Status Board" (itd_itservice): itd_name, itd_servicestate, itd_statusmessage, itd_sortorder, modifiedon
+  ▦ view "Services With Issues" (itd_itservice): itd_name, itd_servicestate, itd_statusmessage, modifiedon
+  ▦ view "Support Contact Directory" (itd_supportcontact): itd_name, itd_email, itd_phone, itd_hours, itd_isprimary
+  ▦ view "Portal Users by Role" (itd_portaluser): itd_name, itd_email, itd_department, itd_portalrole, itd_accessstatus
+  ▦ view "Disabled or Locked Users" (itd_portaluser): itd_name, itd_email, itd_portalrole, itd_accessstatus, modifiedon
+  ▦ view "Denied Sign-ins (Last 7 Days)" (itd_signinlog): itd_email, itd_attemptedon, itd_reason
+  ▦ view "All Sign-in Attempts" (itd_signinlog): itd_email, itd_outcome, itd_reason, itd_attemptedon
+  ▦ view "Audit Trail" (itd_auditlog): createdon, itd_actoremail, itd_action, itd_targettable, itd_targetrecord, itd_outcome, itd_source
+  ▦ view "Portal Configuration" (itd_portalsetting): itd_name, itd_value, itd_valuetype, modifiedon, modifiedby
+  ◫ chart "Open Tickets by Priority" (Pie) on itd_ticket — count by itd_priority
+  ◫ chart "Tickets by Status" (Column) on itd_ticket — count by itd_ticketstatus
+  ◫ chart "Tickets by Category" (Bar) on itd_ticket — count by itd_category
+  ◫ chart "On Hold by Reason" (Pie) on itd_ticket — count by itd_holdreason
+  ◫ chart "Services by State" (Bar) on itd_itservice — count by itd_servicestate
+  ◫ chart "Articles by Category" (Pie) on itd_knowledgearticle — count by itd_category
+  ◫ chart "Sign-ins by Outcome" (Column) on itd_signinlog — count by itd_outcome
+  ◫ chart "Users by Portal Role" (Pie) on itd_portaluser — count by itd_portalrole
+
+=== Forms ===
+┌─ Ticket (Service Desk) ─────────────────────────────────────────┐
+│ Tabs:  ‹Summary›   Resolution   Work Notes   Audit              │
+│                                                                 │
+│ ▾ Summary                                                       │
+│   ╷ column 1 of 2  (60%)                                        │
+│  Ticket ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Title *  [____]                                               │
+│   Ticket Number  [____]         ownerid  [lookup]               │
+│   Description  [text area]                                      │
+│  Requester ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Requester Name  [____]        Requester Email  [____]         │
+│   ╷ column 2 of 2  (40%)                                        │
+│  Triage ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Category  [▼ select]                                          │
+│   Priority  [▼ select]                                          │
+│   Affected Service  [lookup]                                    │
+│   Status  [▼ select]                                            │
+│   Hold Reason  [▼ select]                                       │
+│   Triage Complete  [◯ yes/no]                                   │
+│  SLA ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   SLA Due On (read-only)  [date/time]                           │
+│   First Response On  [date/time]                                │
+│ ▾ Resolution                                                    │
+│  Resolution ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Resolution  [text area]                                       │
+│   Resolution Article  [lookup]  Resolved On  [date/time]        │
+│   Requester Confirmed Fix  [◯ yes/no]                           │
+│ ▾ Work Notes                                                    │
+│  Work Notes ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│  ▦ Work Notes ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│    (sub-grid  →  itd_ticketnote)                                │
+│ ▸ Audit   (collapsed)                                           │
+│  Record history ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   createdon  [lookup]           createdby  [lookup]             │
+│   modifiedon  [lookup]          modifiedby  [lookup]            │
+└─────────────────────────────────────────────────────────────────┘
+┌─ Ticket Note ───────────────────────────────────────────────────┐
+│  Note ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Subject *  [____]                                             │
+│   Ticket  [lookup]              Note Type  [▼ select]           │
+│   Time Spent (Minutes)  [# number]                              │
+│   Body  [text area]                                             │
+└─────────────────────────────────────────────────────────────────┘
+┌─ Knowledge Article (Editor) ────────────────────────────────────┐
+│ Tabs:  ‹Article›   Used to Resolve                              │
+│                                                                 │
+│ ▾ Article                                                       │
+│   ╷ column 1 of 2  (70%)                                        │
+│  Content ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Title *  [____]                                               │
+│   Summary  [____]                                               │
+│   Content  [text area]                                          │
+│   ╷ column 2 of 2  (30%)                                        │
+│  Publishing ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Category  [▼ select]                                          │
+│   Published  [◯ yes/no]                                         │
+│   Review Due On  [date/time]                                    │
+│ ▾ Used to Resolve                                               │
+│  Used to Resolve ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│  ▦ Tickets resolved with this article ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│    (sub-grid  →  itd_ticket)                                    │
+└─────────────────────────────────────────────────────────────────┘
+┌─ IT Service (Status) ───────────────────────────────────────────┐
+│ Tabs:  ‹Status›   Impact                                        │
+│                                                                 │
+│ ▾ Status                                                        │
+│  Current status ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Service *  [____]             Sort Order  [# number]          │
+│   Service State  [▼ select]                                     │
+│   Status Message  [____]                                        │
+│ ▾ Impact                                                        │
+│  Impact ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│  ▦ Open tickets against this service ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│    (sub-grid  →  itd_ticket)                                    │
+└─────────────────────────────────────────────────────────────────┘
+┌─ Portal User (Admin) ───────────────────────────────────────────┐
+│   ╷ column 1 of 2  (60%)                                        │
+│  Profile ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Full Name *  [____]           Email  [____]                   │
+│   Department  [____]            Job Title  [____]               │
+│   ╷ column 2 of 2  (40%)                                        │
+│  Access ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Portal Role  [▼ select]                                       │
+│   Access Status  [▼ select]                                     │
+└─────────────────────────────────────────────────────────────────┘
+┌─ Audit Entry (Read-only) ───────────────────────────────────────┐
+│  Who and what ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Name * (read-only)  [____]    createdon (read-only)           │
+│   Actor Email (read-only)       Action (read-only)  [____]      │
+│   Target Table (read-only)      Target Record (read-only)       │
+│   Outcome (read-only)  [____]   Source (read-only)  [____]      │
+│  Change ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Old Value (read-only)         New Value (read-only)           │
+└─────────────────────────────────────────────────────────────────┘
+┌─ Portal Setting ────────────────────────────────────────────────┐
+│  Setting ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
+│   Key * (read-only)  [____]     Value Type  [____]              │
+│   Value  [____]                                                 │
+│   Description  [text area]                                      │
+└─────────────────────────────────────────────────────────────────┘
+
+=== Pages (generative) ===
+  (no pages)
+
+=== Security roles (personas) ===
+  ⛊ role "ITSD Service Desk Agent"  (app opens for this persona)
+     • job: Work the ticket queue from triage to closure
+         - itd_ticket: read/create/write/append/appendTo/assign @ organization
+         - itd_itservice: read/appendTo @ organization
+         - itd_knowledgearticle: read/appendTo @ organization
+     • job: Keep work notes on tickets
+         - itd_ticketnote: read/create/write/append @ organization
+     • job: Draft knowledge articles
+         - itd_knowledgearticle: read/create/write @ organization
+     • job: Check service status and contacts
+         - itd_itservice: read @ organization
+         - itd_supportcontact: read @ organization
+         - itd_portaluser: read @ organization
+         - itd_portalsetting: read @ organization
+  ⛊ role "ITSD IT Administrator"  (app opens for this persona)
+     • job: Oversee and reassign the queue
+         - itd_ticket: read/create/write/append/appendTo/assign/share @ organization
+         - itd_ticketnote: read/create/write/append/delete @ organization
+     • job: Run the service status page
+         - itd_itservice: read/create/write/appendTo @ organization
+         - itd_supportcontact: read/create/write @ organization
+     • job: Publish and retire knowledge
+         - itd_knowledgearticle: read/create/write/appendTo @ organization
+     • job: Manage portal access
+         - itd_portaluser: read/create/write @ organization
+         - itd_signinlog: read @ organization
+     • job: Change settings and review the audit trail
+         - itd_portalsetting: read/write @ organization
+         - itd_auditlog: read @ organization

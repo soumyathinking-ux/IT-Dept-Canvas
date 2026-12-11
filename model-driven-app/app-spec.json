@@ -1,0 +1,2143 @@
+{
+  "minimumPluginVersion": "2.21.0",
+  "createIdentity": "stable-v1",
+  "solution": {
+    "uniqueName": "ITServiceDeskPortal",
+    "displayName": "IT Service Desk Portal",
+    "publisherPrefix": "itd"
+  },
+  "app": {
+    "name": "IT Service Desk Console",
+    "uniqueName": "itd_ITServiceDeskConsole",
+    "newLook": true,
+    "description": "Back-office console for the IT service desk: work the ticket queue, keep the knowledge base and service status current, and administer the portal.",
+    "aiDescription": "For IT service desk agents and IT administrators. Covers ticket triage through closure with work notes and SLA tracking, knowledge articles, IT service status, support contacts, portal users, portal settings, sign-in history and the audit log. It is the staff-facing console over the same Dataverse tables as the employee-facing IT Dept canvas app; employees raise and follow their own tickets in the canvas app, not here. Hardware devices live in SharePoint and are not managed in this app."
+  },
+  "entities": [
+    {
+      "schemaName": "itd_ticket",
+      "displayName": "Ticket",
+      "pluralName": "Tickets",
+      "existing": true,
+      "description": "An IT support request raised by an employee, from intake through triage, investigation, resolution and closure.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Title"
+      },
+      "quickFind": {
+        "findColumns": [
+          "itd_name",
+          "itd_ticketnumber",
+          "itd_requesteremail",
+          "itd_requestername"
+        ]
+      },
+      "columns": [
+        {
+          "schemaName": "itd_ticketnumber",
+          "displayName": "Ticket Number",
+          "type": "Text",
+          "description": "Human-readable reference such as TKT-0042, quoted by employees and agents."
+        },
+        {
+          "schemaName": "itd_category",
+          "displayName": "Category",
+          "type": "Choice",
+          "options": [
+            "Hardware",
+            "Software",
+            "Network",
+            "Access",
+            "Email",
+            "Printing",
+            "Security",
+            "Other"
+          ],
+          "description": "What kind of problem it is; drives routing and reporting."
+        },
+        {
+          "schemaName": "itd_priority",
+          "displayName": "Priority",
+          "type": "Choice",
+          "options": [
+            "Low",
+            "Medium",
+            "High",
+            "Critical"
+          ],
+          "description": "How urgent the ticket is; sets the SLA clock from the SLA hours portal settings."
+        },
+        {
+          "schemaName": "itd_ticketstatus",
+          "displayName": "Status",
+          "type": "Choice",
+          "options": [
+            "New",
+            "In Progress",
+            "On Hold",
+            "Resolved",
+            "Closed"
+          ],
+          "description": "Where the ticket is in its lifecycle."
+        },
+        {
+          "schemaName": "itd_description",
+          "displayName": "Description",
+          "type": "Memo",
+          "description": "The requester's own account of the problem."
+        },
+        {
+          "schemaName": "itd_requestername",
+          "displayName": "Requester Name",
+          "type": "Text",
+          "description": "Employee who raised the ticket."
+        },
+        {
+          "schemaName": "itd_requesteremail",
+          "displayName": "Requester Email",
+          "type": "Text",
+          "format": "Email",
+          "description": "Where status updates are sent."
+        },
+        {
+          "schemaName": "itd_sladueon",
+          "displayName": "SLA Due On",
+          "type": "DateTime",
+          "description": "When the ticket breaches its SLA; recalculated when priority changes."
+        },
+        {
+          "schemaName": "itd_resolution",
+          "displayName": "Resolution",
+          "type": "Memo",
+          "description": "What fixed the problem; required before a ticket is resolved or closed."
+        },
+        {
+          "schemaName": "itd_holdreason",
+          "displayName": "Hold Reason",
+          "type": "Choice",
+          "options": [
+            "Awaiting requester",
+            "Awaiting vendor",
+            "Awaiting parts",
+            "Scheduled change"
+          ],
+          "description": "Why work is paused; only shown, and required, while the ticket is On Hold."
+        },
+        {
+          "schemaName": "itd_triagecomplete",
+          "displayName": "Triage Complete",
+          "type": "Boolean",
+          "description": "Agent confirms category, priority and affected service are right; closes the Triage stage."
+        },
+        {
+          "schemaName": "itd_firstresponseon",
+          "displayName": "First Response On",
+          "type": "DateTime",
+          "description": "When an agent first replied to the requester; used for first-response SLA reporting."
+        },
+        {
+          "schemaName": "itd_resolvedon",
+          "displayName": "Resolved On",
+          "type": "DateTime",
+          "description": "When the fix was delivered; resolution time is measured to this."
+        },
+        {
+          "schemaName": "itd_requesterconfirmed",
+          "displayName": "Requester Confirmed Fix",
+          "type": "Boolean",
+          "description": "The requester agreed the problem is fixed; the last check before closing."
+        }
+      ]
+    },
+    {
+      "schemaName": "itd_ticketnote",
+      "displayName": "Ticket Note",
+      "pluralName": "Ticket Notes",
+      "description": "A work note on a ticket: internal investigation steps, updates sent to the requester, and escalations, kept as a timeline.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Subject"
+      },
+      "columns": [
+        {
+          "schemaName": "itd_notetype",
+          "displayName": "Note Type",
+          "type": "Choice",
+          "options": [
+            "Internal note",
+            "Requester update",
+            "Escalation",
+            "Vendor contact"
+          ],
+          "description": "Separates private working notes from what was told to the requester."
+        },
+        {
+          "schemaName": "itd_body",
+          "displayName": "Body",
+          "type": "Memo",
+          "maxLength": 10000,
+          "description": "The note itself."
+        },
+        {
+          "schemaName": "itd_timespentminutes",
+          "displayName": "Time Spent (Minutes)",
+          "type": "Integer",
+          "integerFormat": "Duration",
+          "minValue": 0,
+          "maxValue": 10080,
+          "description": "Effort logged against the ticket, for workload reporting."
+        }
+      ]
+    },
+    {
+      "schemaName": "itd_knowledgearticle",
+      "displayName": "Knowledge Article",
+      "pluralName": "Knowledge Articles",
+      "existing": true,
+      "description": "A self-help or agent how-to article shown in the portal's knowledge base once published.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Title"
+      },
+      "columns": [
+        {
+          "schemaName": "itd_category",
+          "displayName": "Category",
+          "type": "Choice",
+          "options": [
+            "Hardware",
+            "Software",
+            "Network",
+            "Access",
+            "Email",
+            "Printing",
+            "Security",
+            "Other"
+          ]
+        },
+        {
+          "schemaName": "itd_summary",
+          "displayName": "Summary",
+          "type": "Text",
+          "description": "One-line teaser shown in the portal's search results; required to publish."
+        },
+        {
+          "schemaName": "itd_content",
+          "displayName": "Content",
+          "type": "Memo"
+        },
+        {
+          "schemaName": "itd_ispublished",
+          "displayName": "Published",
+          "type": "Boolean",
+          "description": "Only published articles are visible to employees."
+        },
+        {
+          "schemaName": "itd_reviewdueon",
+          "displayName": "Review Due On",
+          "type": "DateTime",
+          "dateTimeBehavior": "DateOnly",
+          "description": "When the article owner should next check it is still accurate."
+        }
+      ]
+    },
+    {
+      "schemaName": "itd_itservice",
+      "displayName": "IT Service",
+      "pluralName": "IT Services",
+      "existing": true,
+      "description": "A business service the desk supports (email, VPN, Wi-Fi...). Its state drives the portal's service status page and outage banner.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Service"
+      },
+      "columns": [
+        {
+          "schemaName": "itd_servicestate",
+          "displayName": "Service State",
+          "type": "Choice",
+          "options": [
+            "Operational",
+            "Degraded",
+            "Partial Outage",
+            "Major Outage",
+            "Under Maintenance"
+          ]
+        },
+        {
+          "schemaName": "itd_statusmessage",
+          "displayName": "Status Message",
+          "type": "Text",
+          "description": "Banner text shown to employees; required whenever the service is not Operational."
+        },
+        {
+          "schemaName": "itd_sortorder",
+          "displayName": "Sort Order",
+          "type": "Integer"
+        }
+      ]
+    },
+    {
+      "schemaName": "itd_supportcontact",
+      "displayName": "Support Contact",
+      "pluralName": "Support Contacts",
+      "existing": true,
+      "description": "How employees reach the desk: phone, email and hours, with one primary contact.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "itd_email",
+          "displayName": "Email",
+          "type": "Text",
+          "format": "Email"
+        },
+        {
+          "schemaName": "itd_phone",
+          "displayName": "Phone",
+          "type": "Text",
+          "format": "Phone"
+        },
+        {
+          "schemaName": "itd_hours",
+          "displayName": "Hours",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_isprimary",
+          "displayName": "Primary Contact",
+          "type": "Boolean"
+        }
+      ]
+    },
+    {
+      "schemaName": "itd_portaluser",
+      "displayName": "Portal User",
+      "pluralName": "Portal Users",
+      "existing": true,
+      "description": "An employee allowed into the IT portal, with their portal role and whether access is active, disabled or locked.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Full Name"
+      },
+      "quickFind": {
+        "findColumns": [
+          "itd_name",
+          "itd_email",
+          "itd_department"
+        ]
+      },
+      "columns": [
+        {
+          "schemaName": "itd_email",
+          "displayName": "Email",
+          "type": "Text",
+          "format": "Email"
+        },
+        {
+          "schemaName": "itd_department",
+          "displayName": "Department",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_jobtitle",
+          "displayName": "Job Title",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_portalrole",
+          "displayName": "Portal Role",
+          "type": "Choice",
+          "options": [
+            "Employee",
+            "Service Desk Agent",
+            "IT Administrator"
+          ]
+        },
+        {
+          "schemaName": "itd_accessstatus",
+          "displayName": "Access Status",
+          "type": "Choice",
+          "options": [
+            "Active",
+            "Disabled",
+            "Locked"
+          ]
+        }
+      ]
+    },
+    {
+      "schemaName": "itd_signinlog",
+      "displayName": "Sign-in Log",
+      "pluralName": "Sign-in Logs",
+      "existing": true,
+      "description": "Every portal sign-in attempt, granted or denied, for access reviews and lock-out investigations.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "itd_email",
+          "displayName": "Email",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_attemptedon",
+          "displayName": "Attempted On",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "itd_outcome",
+          "displayName": "Outcome",
+          "type": "Choice",
+          "options": [
+            "Granted",
+            "Denied"
+          ]
+        },
+        {
+          "schemaName": "itd_reason",
+          "displayName": "Reason",
+          "type": "Text"
+        }
+      ]
+    },
+    {
+      "schemaName": "itd_auditlog",
+      "displayName": "Audit Log",
+      "pluralName": "Audit Logs",
+      "existing": true,
+      "description": "Append-only record of every administrative change made through the portal, the admin agent or the flows: who, what, old and new value.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "itd_action",
+          "displayName": "Action",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_actoremail",
+          "displayName": "Actor Email",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_targettable",
+          "displayName": "Target Table",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_targetrecord",
+          "displayName": "Target Record",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_oldvalue",
+          "displayName": "Old Value",
+          "type": "Memo"
+        },
+        {
+          "schemaName": "itd_newvalue",
+          "displayName": "New Value",
+          "type": "Memo"
+        },
+        {
+          "schemaName": "itd_outcome",
+          "displayName": "Outcome",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_source",
+          "displayName": "Source",
+          "type": "Text"
+        }
+      ]
+    },
+    {
+      "schemaName": "itd_portalsetting",
+      "displayName": "Portal Setting",
+      "pluralName": "Portal Settings",
+      "existing": true,
+      "description": "A named configuration value (SLA hours per priority, escalation contact, notification domain) read by the app and flows.",
+      "primaryAttribute": {
+        "schemaName": "itd_name",
+        "displayName": "Key"
+      },
+      "columns": [
+        {
+          "schemaName": "itd_value",
+          "displayName": "Value",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_valuetype",
+          "displayName": "Value Type",
+          "type": "Text"
+        },
+        {
+          "schemaName": "itd_description",
+          "displayName": "Description",
+          "type": "Memo"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "OneToMany",
+      "referenced": "itd_ticket",
+      "referencing": "itd_ticketnote",
+      "lookup": {
+        "schemaName": "itd_TicketId",
+        "displayName": "Ticket"
+      },
+      "description": "Work notes belong to one ticket."
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "itd_itservice",
+      "referencing": "itd_ticket",
+      "lookup": {
+        "schemaName": "itd_AffectedServiceId",
+        "displayName": "Affected Service"
+      }
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "itd_knowledgearticle",
+      "referencing": "itd_ticket",
+      "lookup": {
+        "schemaName": "itd_ResolutionArticleId",
+        "displayName": "Resolution Article"
+      }
+    }
+  ],
+  "views": [
+    {
+      "entity": "itd_ticket",
+      "name": "Open Tickets",
+      "reconcile": "declared",
+      "description": "Every ticket still being worked, soonest SLA breach first: the shared queue.",
+      "columns": [
+        "itd_ticketnumber",
+        "itd_name",
+        "itd_priority",
+        "itd_ticketstatus",
+        "itd_category",
+        "itd_affectedserviceid",
+        "ownerid",
+        "itd_sladueon"
+      ],
+      "sort": [
+        {
+          "attr": "itd_sladueon",
+          "dir": "asc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_ticketstatus",
+          "op": "not-in",
+          "values": [
+            "Resolved",
+            "Closed"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "My Open Tickets",
+      "reconcile": "declared",
+      "description": "Tickets assigned to me that are not resolved yet.",
+      "columns": [
+        "itd_ticketnumber",
+        "itd_name",
+        "itd_priority",
+        "itd_ticketstatus",
+        "itd_requestername",
+        "itd_sladueon"
+      ],
+      "sort": [
+        {
+          "attr": "itd_sladueon",
+          "dir": "asc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "ownerid",
+          "op": "eq-userid"
+        },
+        {
+          "attr": "itd_ticketstatus",
+          "op": "not-in",
+          "values": [
+            "Resolved",
+            "Closed"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "SLA Breached Tickets",
+      "reconcile": "declared",
+      "description": "Unresolved tickets whose SLA due time has already passed; the escalation list.",
+      "columns": [
+        "itd_ticketnumber",
+        "itd_name",
+        "itd_priority",
+        "itd_ticketstatus",
+        "ownerid",
+        "itd_sladueon"
+      ],
+      "sort": [
+        {
+          "attr": "itd_sladueon",
+          "dir": "asc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_sladueon",
+          "op": "last-x-years",
+          "value": "10"
+        },
+        {
+          "attr": "itd_ticketstatus",
+          "op": "not-in",
+          "values": [
+            "Resolved",
+            "Closed"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "High and Critical Open Tickets",
+      "reconcile": "declared",
+      "description": "Urgent work only, for the shift lead's stand-up.",
+      "columns": [
+        "itd_ticketnumber",
+        "itd_name",
+        "itd_priority",
+        "itd_ticketstatus",
+        "itd_affectedserviceid",
+        "ownerid",
+        "itd_sladueon"
+      ],
+      "sort": [
+        {
+          "attr": "itd_priority",
+          "dir": "desc"
+        },
+        {
+          "attr": "itd_sladueon",
+          "dir": "asc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_priority",
+          "op": "in",
+          "values": [
+            "High",
+            "Critical"
+          ]
+        },
+        {
+          "attr": "itd_ticketstatus",
+          "op": "not-in",
+          "values": [
+            "Resolved",
+            "Closed"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "Tickets On Hold",
+      "reconcile": "declared",
+      "description": "Paused tickets and why, so nothing waits forever.",
+      "columns": [
+        "itd_ticketnumber",
+        "itd_name",
+        "itd_holdreason",
+        "ownerid",
+        "modifiedon"
+      ],
+      "sort": [
+        {
+          "attr": "modifiedon",
+          "dir": "asc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_ticketstatus",
+          "op": "eq",
+          "value": "On Hold"
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "Resolved This Week",
+      "reconcile": "declared",
+      "description": "Tickets resolved since Monday, waiting for the requester to confirm before closing.",
+      "columns": [
+        "itd_ticketnumber",
+        "itd_name",
+        "itd_requesterconfirmed",
+        "itd_resolvedon",
+        "ownerid"
+      ],
+      "sort": [
+        {
+          "attr": "itd_resolvedon",
+          "dir": "desc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_ticketstatus",
+          "op": "eq",
+          "value": "Resolved"
+        },
+        {
+          "attr": "itd_resolvedon",
+          "op": "this-week"
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticketnote",
+      "name": "Ticket Notes Timeline",
+      "reconcile": "declared",
+      "description": "Notes newest first, shown on the ticket form.",
+      "columns": [
+        "itd_name",
+        "itd_notetype",
+        "itd_timespentminutes",
+        "createdby",
+        "createdon"
+      ],
+      "sort": [
+        {
+          "attr": "createdon",
+          "dir": "desc"
+        }
+      ]
+    },
+    {
+      "entity": "itd_knowledgearticle",
+      "name": "Published Articles",
+      "reconcile": "declared",
+      "columns": [
+        "itd_name",
+        "itd_category",
+        "itd_summary",
+        "itd_reviewdueon",
+        "modifiedon"
+      ],
+      "sort": [
+        {
+          "attr": "itd_name",
+          "dir": "asc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_ispublished",
+          "op": "eq",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "entity": "itd_knowledgearticle",
+      "name": "Draft and Retired Articles",
+      "reconcile": "declared",
+      "columns": [
+        "itd_name",
+        "itd_category",
+        "itd_summary",
+        "modifiedon"
+      ],
+      "sort": [
+        {
+          "attr": "modifiedon",
+          "dir": "desc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_ispublished",
+          "op": "eq",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "entity": "itd_itservice",
+      "name": "Service Status Board",
+      "reconcile": "declared",
+      "description": "All services in portal display order with their current state.",
+      "columns": [
+        "itd_name",
+        "itd_servicestate",
+        "itd_statusmessage",
+        "itd_sortorder",
+        "modifiedon"
+      ],
+      "sort": [
+        {
+          "attr": "itd_sortorder",
+          "dir": "asc"
+        }
+      ]
+    },
+    {
+      "entity": "itd_itservice",
+      "name": "Services With Issues",
+      "reconcile": "declared",
+      "columns": [
+        "itd_name",
+        "itd_servicestate",
+        "itd_statusmessage",
+        "modifiedon"
+      ],
+      "sort": [
+        {
+          "attr": "itd_servicestate",
+          "dir": "desc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_servicestate",
+          "op": "ne",
+          "value": "Operational"
+        }
+      ]
+    },
+    {
+      "entity": "itd_supportcontact",
+      "name": "Support Contact Directory",
+      "reconcile": "declared",
+      "columns": [
+        "itd_name",
+        "itd_email",
+        "itd_phone",
+        "itd_hours",
+        "itd_isprimary"
+      ],
+      "sort": [
+        {
+          "attr": "itd_isprimary",
+          "dir": "desc"
+        }
+      ]
+    },
+    {
+      "entity": "itd_portaluser",
+      "name": "Portal Users by Role",
+      "reconcile": "declared",
+      "columns": [
+        "itd_name",
+        "itd_email",
+        "itd_department",
+        "itd_portalrole",
+        "itd_accessstatus"
+      ],
+      "sort": [
+        {
+          "attr": "itd_portalrole",
+          "dir": "desc"
+        },
+        {
+          "attr": "itd_name",
+          "dir": "asc"
+        }
+      ]
+    },
+    {
+      "entity": "itd_portaluser",
+      "name": "Disabled or Locked Users",
+      "reconcile": "declared",
+      "description": "Accounts that cannot sign in, for access reviews.",
+      "columns": [
+        "itd_name",
+        "itd_email",
+        "itd_portalrole",
+        "itd_accessstatus",
+        "modifiedon"
+      ],
+      "sort": [
+        {
+          "attr": "modifiedon",
+          "dir": "desc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_accessstatus",
+          "op": "in",
+          "values": [
+            "Disabled",
+            "Locked"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "itd_signinlog",
+      "name": "Denied Sign-ins (Last 7 Days)",
+      "reconcile": "declared",
+      "columns": [
+        "itd_email",
+        "itd_attemptedon",
+        "itd_reason"
+      ],
+      "sort": [
+        {
+          "attr": "itd_attemptedon",
+          "dir": "desc"
+        }
+      ],
+      "filters": [
+        {
+          "attr": "itd_outcome",
+          "op": "eq",
+          "value": "Denied"
+        },
+        {
+          "attr": "itd_attemptedon",
+          "op": "last-seven-days"
+        }
+      ]
+    },
+    {
+      "entity": "itd_signinlog",
+      "name": "All Sign-in Attempts",
+      "reconcile": "declared",
+      "columns": [
+        "itd_email",
+        "itd_outcome",
+        "itd_reason",
+        "itd_attemptedon"
+      ],
+      "sort": [
+        {
+          "attr": "itd_attemptedon",
+          "dir": "desc"
+        }
+      ]
+    },
+    {
+      "entity": "itd_auditlog",
+      "name": "Audit Trail",
+      "reconcile": "declared",
+      "description": "Every administrative change, newest first.",
+      "columns": [
+        "createdon",
+        "itd_actoremail",
+        "itd_action",
+        "itd_targettable",
+        "itd_targetrecord",
+        "itd_outcome",
+        "itd_source"
+      ],
+      "sort": [
+        {
+          "attr": "createdon",
+          "dir": "desc"
+        }
+      ]
+    },
+    {
+      "entity": "itd_portalsetting",
+      "name": "Portal Configuration",
+      "reconcile": "declared",
+      "columns": [
+        "itd_name",
+        "itd_value",
+        "itd_valuetype",
+        "modifiedon",
+        "modifiedby"
+      ],
+      "sort": [
+        {
+          "attr": "itd_name",
+          "dir": "asc"
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "entity": "itd_ticket",
+      "name": "Open Tickets by Priority",
+      "reconcile": "declared",
+      "groupBy": "itd_priority",
+      "measure": "count",
+      "chartType": "Pie",
+      "description": "How much urgent work is in the queue."
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "Tickets by Status",
+      "reconcile": "declared",
+      "groupBy": "itd_ticketstatus",
+      "measure": "count",
+      "chartType": "Column"
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "Tickets by Category",
+      "reconcile": "declared",
+      "groupBy": "itd_category",
+      "measure": "count",
+      "chartType": "Bar",
+      "description": "Where problems come from; feeds knowledge base priorities."
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "On Hold by Reason",
+      "reconcile": "declared",
+      "groupBy": "itd_holdreason",
+      "measure": "count",
+      "chartType": "Pie"
+    },
+    {
+      "entity": "itd_itservice",
+      "name": "Services by State",
+      "reconcile": "declared",
+      "groupBy": "itd_servicestate",
+      "measure": "count",
+      "chartType": "Bar"
+    },
+    {
+      "entity": "itd_knowledgearticle",
+      "name": "Articles by Category",
+      "reconcile": "declared",
+      "groupBy": "itd_category",
+      "measure": "count",
+      "chartType": "Pie"
+    },
+    {
+      "entity": "itd_signinlog",
+      "name": "Sign-ins by Outcome",
+      "reconcile": "declared",
+      "groupBy": "itd_outcome",
+      "measure": "count",
+      "chartType": "Column"
+    },
+    {
+      "entity": "itd_portaluser",
+      "name": "Users by Portal Role",
+      "reconcile": "declared",
+      "groupBy": "itd_portalrole",
+      "measure": "count",
+      "chartType": "Pie"
+    }
+  ],
+  "forms": [
+    {
+      "entity": "itd_ticket",
+      "type": "main",
+      "name": "Ticket (Service Desk)",
+      "layout": "explicit",
+      "notes": false,
+      "description": "The agent's working form: the lifecycle stage bar on top, triage and SLA side by side, then resolution, work notes and audit.",
+      "tabs": [
+        {
+          "name": "tab_summary",
+          "label": "Summary",
+          "columns": [
+            {
+              "width": "60%",
+              "sections": [
+                {
+                  "name": "sec_ticket",
+                  "label": "Ticket",
+                  "columns": 2,
+                  "fields": [
+                    {
+                      "name": "itd_name",
+                      "colspan": 2
+                    },
+                    "itd_ticketnumber",
+                    "ownerid",
+                    {
+                      "name": "itd_description",
+                      "colspan": 2
+                    }
+                  ]
+                },
+                {
+                  "name": "sec_requester",
+                  "label": "Requester",
+                  "columns": 2,
+                  "fields": [
+                    "itd_requestername",
+                    "itd_requesteremail"
+                  ]
+                }
+              ]
+            },
+            {
+              "width": "40%",
+              "sections": [
+                {
+                  "name": "sec_triage",
+                  "label": "Triage",
+                  "columns": 1,
+                  "fields": [
+                    "itd_category",
+                    "itd_priority",
+                    "itd_affectedserviceid",
+                    "itd_ticketstatus",
+                    "itd_holdreason",
+                    "itd_triagecomplete"
+                  ]
+                },
+                {
+                  "name": "sec_sla",
+                  "label": "SLA",
+                  "columns": 1,
+                  "fields": [
+                    {
+                      "name": "itd_sladueon",
+                      "readOnly": true
+                    },
+                    "itd_firstresponseon"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tab_resolution",
+          "label": "Resolution",
+          "sections": [
+            {
+              "name": "sec_resolution",
+              "label": "Resolution",
+              "columns": 2,
+              "fields": [
+                {
+                  "name": "itd_resolution",
+                  "colspan": 2
+                },
+                "itd_resolutionarticleid",
+                "itd_resolvedon",
+                "itd_requesterconfirmed"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tab_notes",
+          "label": "Work Notes",
+          "sections": [
+            {
+              "name": "sec_notes",
+              "label": "Work Notes",
+              "columns": 1,
+              "fields": []
+            }
+          ]
+        },
+        {
+          "name": "tab_audit",
+          "label": "Audit",
+          "expanded": false,
+          "sections": [
+            {
+              "name": "sec_audit",
+              "label": "Record history",
+              "columns": 2,
+              "fields": [
+                "createdon",
+                "createdby",
+                "modifiedon",
+                "modifiedby"
+              ]
+            }
+          ]
+        }
+      ],
+      "subgrids": [
+        {
+          "childEntity": "itd_ticketnote",
+          "view": "Ticket Notes Timeline",
+          "label": "Work Notes",
+          "tab": "tab_notes"
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticketnote",
+      "type": "main",
+      "name": "Ticket Note",
+      "layout": "explicit",
+      "tabs": [
+        {
+          "name": "tab_note",
+          "label": "Note",
+          "sections": [
+            {
+              "name": "sec_note",
+              "label": "Note",
+              "columns": 2,
+              "fields": [
+                {
+                  "name": "itd_name",
+                  "colspan": 2
+                },
+                "itd_ticketid",
+                "itd_notetype",
+                "itd_timespentminutes",
+                {
+                  "name": "itd_body",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "itd_knowledgearticle",
+      "type": "main",
+      "name": "Knowledge Article (Editor)",
+      "layout": "explicit",
+      "tabs": [
+        {
+          "name": "tab_article",
+          "label": "Article",
+          "columns": [
+            {
+              "width": "70%",
+              "sections": [
+                {
+                  "name": "sec_content",
+                  "label": "Content",
+                  "columns": 1,
+                  "fields": [
+                    "itd_name",
+                    "itd_summary",
+                    "itd_content"
+                  ]
+                }
+              ]
+            },
+            {
+              "width": "30%",
+              "sections": [
+                {
+                  "name": "sec_publishing",
+                  "label": "Publishing",
+                  "columns": 1,
+                  "fields": [
+                    "itd_category",
+                    "itd_ispublished",
+                    "itd_reviewdueon"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tab_usage",
+          "label": "Used to Resolve",
+          "sections": [
+            {
+              "name": "sec_usage",
+              "label": "Used to Resolve",
+              "columns": 1,
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "subgrids": [
+        {
+          "childEntity": "itd_ticket",
+          "view": "Open Tickets",
+          "label": "Tickets resolved with this article",
+          "tab": "tab_usage"
+        }
+      ]
+    },
+    {
+      "entity": "itd_itservice",
+      "type": "main",
+      "name": "IT Service (Status)",
+      "layout": "explicit",
+      "tabs": [
+        {
+          "name": "tab_service",
+          "label": "Status",
+          "sections": [
+            {
+              "name": "sec_status",
+              "label": "Current status",
+              "columns": 2,
+              "fields": [
+                "itd_name",
+                "itd_sortorder",
+                "itd_servicestate",
+                {
+                  "name": "itd_statusmessage",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tab_impact",
+          "label": "Impact",
+          "sections": [
+            {
+              "name": "sec_impact",
+              "label": "Impact",
+              "columns": 1,
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "subgrids": [
+        {
+          "childEntity": "itd_ticket",
+          "view": "Open Tickets",
+          "label": "Open tickets against this service",
+          "tab": "tab_impact"
+        }
+      ]
+    },
+    {
+      "entity": "itd_portaluser",
+      "type": "main",
+      "name": "Portal User (Admin)",
+      "layout": "explicit",
+      "tabs": [
+        {
+          "name": "tab_user",
+          "label": "User",
+          "columns": [
+            {
+              "width": "60%",
+              "sections": [
+                {
+                  "name": "sec_profile",
+                  "label": "Profile",
+                  "columns": 2,
+                  "fields": [
+                    "itd_name",
+                    "itd_email",
+                    "itd_department",
+                    "itd_jobtitle"
+                  ]
+                }
+              ]
+            },
+            {
+              "width": "40%",
+              "sections": [
+                {
+                  "name": "sec_access",
+                  "label": "Access",
+                  "columns": 1,
+                  "fields": [
+                    "itd_portalrole",
+                    "itd_accessstatus"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "itd_auditlog",
+      "type": "main",
+      "name": "Audit Entry (Read-only)",
+      "layout": "explicit",
+      "description": "Every field is read-only: the audit log is append-only and written by flows.",
+      "tabs": [
+        {
+          "name": "tab_entry",
+          "label": "Entry",
+          "sections": [
+            {
+              "name": "sec_who",
+              "label": "Who and what",
+              "columns": 2,
+              "fields": [
+                {
+                  "name": "itd_name",
+                  "readOnly": true
+                },
+                {
+                  "name": "createdon",
+                  "readOnly": true
+                },
+                {
+                  "name": "itd_actoremail",
+                  "readOnly": true
+                },
+                {
+                  "name": "itd_action",
+                  "readOnly": true
+                },
+                {
+                  "name": "itd_targettable",
+                  "readOnly": true
+                },
+                {
+                  "name": "itd_targetrecord",
+                  "readOnly": true
+                },
+                {
+                  "name": "itd_outcome",
+                  "readOnly": true
+                },
+                {
+                  "name": "itd_source",
+                  "readOnly": true
+                }
+              ]
+            },
+            {
+              "name": "sec_change",
+              "label": "Change",
+              "columns": 2,
+              "fields": [
+                {
+                  "name": "itd_oldvalue",
+                  "readOnly": true
+                },
+                {
+                  "name": "itd_newvalue",
+                  "readOnly": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "itd_portalsetting",
+      "type": "main",
+      "name": "Portal Setting",
+      "layout": "explicit",
+      "tabs": [
+        {
+          "name": "tab_setting",
+          "label": "Setting",
+          "sections": [
+            {
+              "name": "sec_setting",
+              "label": "Setting",
+              "columns": 2,
+              "fields": [
+                {
+                  "name": "itd_name",
+                  "readOnly": true
+                },
+                "itd_valuetype",
+                {
+                  "name": "itd_value",
+                  "colspan": 2
+                },
+                {
+                  "name": "itd_description",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "businessRules": [
+    {
+      "entity": "itd_ticket",
+      "name": "Critical tickets need a description",
+      "description": "A Critical ticket pages the on-call team, so it must say what is wrong.",
+      "conditions": [
+        {
+          "field": "itd_priority",
+          "operator": "Equals",
+          "value": "174400003"
+        }
+      ],
+      "actions": [
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_description",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "Resolved tickets need a resolution",
+      "conditions": [
+        {
+          "field": "itd_ticketstatus",
+          "operator": "Equals",
+          "value": "174400003"
+        }
+      ],
+      "actions": [
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_resolution",
+          "required": true
+        },
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_resolvedon",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "Closed tickets are locked",
+      "description": "Closed is final: the resolution must exist and triage fields can no longer change.",
+      "conditions": [
+        {
+          "field": "itd_ticketstatus",
+          "operator": "Equals",
+          "value": "174400004"
+        }
+      ],
+      "actions": [
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_resolution",
+          "required": true
+        },
+        {
+          "type": "LockUnlock",
+          "field": "itd_priority",
+          "lock": true
+        },
+        {
+          "type": "LockUnlock",
+          "field": "itd_category",
+          "lock": true
+        },
+        {
+          "type": "LockUnlock",
+          "field": "itd_affectedserviceid",
+          "lock": true
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "Show hold reason when on hold",
+      "conditions": [
+        {
+          "field": "itd_ticketstatus",
+          "operator": "Equals",
+          "value": "174400002"
+        }
+      ],
+      "actions": [
+        {
+          "type": "SetVisibility",
+          "field": "itd_holdreason",
+          "visible": true
+        },
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_holdreason",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "itd_ticket",
+      "name": "Hide hold reason when not on hold",
+      "conditions": [
+        {
+          "field": "itd_ticketstatus",
+          "operator": "DoesNotEqual",
+          "value": "174400002"
+        }
+      ],
+      "actions": [
+        {
+          "type": "SetVisibility",
+          "field": "itd_holdreason",
+          "visible": false
+        },
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_holdreason",
+          "required": false
+        }
+      ]
+    },
+    {
+      "entity": "itd_itservice",
+      "name": "Explain any service issue",
+      "description": "Employees see the status message as the outage banner, so it cannot be blank during an incident.",
+      "conditions": [
+        {
+          "field": "itd_servicestate",
+          "operator": "DoesNotEqual",
+          "value": "174400000"
+        }
+      ],
+      "actions": [
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_statusmessage",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "itd_knowledgearticle",
+      "name": "Published articles need a summary",
+      "conditions": [
+        {
+          "field": "itd_ispublished",
+          "operator": "Equals",
+          "value": "1"
+        }
+      ],
+      "actions": [
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_summary",
+          "required": true
+        },
+        {
+          "type": "SetBusinessRequired",
+          "field": "itd_reviewdueon",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "businessProcessFlows": [
+    {
+      "entity": "itd_ticket",
+      "name": "IT Ticket Lifecycle",
+      "status": "Active",
+      "order": 1,
+      "description": "Triage, investigate, resolve and close an IT ticket the same way every time.",
+      "securityRoles": {
+        "personas": [
+          "ITSD Service Desk Agent",
+          "ITSD IT Administrator"
+        ]
+      },
+      "stages": [
+        {
+          "name": "Triage",
+          "steps": [
+            {
+              "name": "Category",
+              "field": "itd_category",
+              "required": true
+            },
+            {
+              "name": "Priority",
+              "field": "itd_priority",
+              "required": true
+            },
+            {
+              "name": "Affected service",
+              "field": "itd_affectedserviceid"
+            },
+            {
+              "name": "Triage complete",
+              "field": "itd_triagecomplete",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "Investigate",
+          "steps": [
+            {
+              "name": "First response sent",
+              "field": "itd_firstresponseon",
+              "required": true
+            },
+            {
+              "name": "Status",
+              "field": "itd_ticketstatus"
+            },
+            {
+              "name": "Hold reason (if paused)",
+              "field": "itd_holdreason"
+            }
+          ]
+        },
+        {
+          "name": "Resolve",
+          "steps": [
+            {
+              "name": "Resolution",
+              "field": "itd_resolution",
+              "required": true
+            },
+            {
+              "name": "Knowledge article used",
+              "field": "itd_resolutionarticleid"
+            },
+            {
+              "name": "Resolved on",
+              "field": "itd_resolvedon",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "Close",
+          "steps": [
+            {
+              "name": "Requester confirmed fix",
+              "field": "itd_requesterconfirmed",
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dashboards": [
+    {
+      "name": "Service Desk Operations",
+      "description": "The shift lead's view: queue shape, SLA breaches, service health and my work.",
+      "tiles": [
+        {
+          "type": "chart",
+          "chart": "Open Tickets by Priority",
+          "view": "Open Tickets",
+          "name": "Open tickets by priority"
+        },
+        {
+          "type": "chart",
+          "chart": "Tickets by Category",
+          "view": "Open Tickets",
+          "name": "Open tickets by category"
+        },
+        {
+          "type": "list",
+          "view": "SLA Breached Tickets",
+          "name": "SLA breached",
+          "colspan": 2
+        },
+        {
+          "type": "chart",
+          "chart": "Services by State",
+          "view": "Service Status Board",
+          "name": "Service health"
+        },
+        {
+          "type": "chart",
+          "chart": "On Hold by Reason",
+          "view": "Tickets On Hold",
+          "name": "Why tickets are on hold"
+        },
+        {
+          "type": "list",
+          "view": "My Open Tickets",
+          "name": "My open tickets",
+          "colspan": 2
+        }
+      ]
+    }
+  ],
+  "appShell": {
+    "areas": [
+      {
+        "label": "Service Desk",
+        "groups": [
+          {
+            "label": "Overview",
+            "subAreas": [
+              {
+                "dashboard": "Service Desk Operations",
+                "title": "Operations Dashboard"
+              }
+            ]
+          },
+          {
+            "label": "Work",
+            "subAreas": [
+              {
+                "entity": "itd_ticket",
+                "title": "Tickets"
+              },
+              {
+                "entity": "itd_ticketnote",
+                "title": "Ticket Notes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Knowledge & Services",
+        "groups": [
+          {
+            "label": "Knowledge",
+            "subAreas": [
+              {
+                "entity": "itd_knowledgearticle",
+                "title": "Knowledge Articles"
+              }
+            ]
+          },
+          {
+            "label": "Services",
+            "subAreas": [
+              {
+                "entity": "itd_itservice",
+                "title": "IT Services"
+              },
+              {
+                "entity": "itd_supportcontact",
+                "title": "Support Contacts"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Administration",
+        "groups": [
+          {
+            "label": "Access",
+            "subAreas": [
+              {
+                "entity": "itd_portaluser",
+                "title": "Portal Users"
+              },
+              {
+                "entity": "itd_signinlog",
+                "title": "Sign-in Logs"
+              }
+            ]
+          },
+          {
+            "label": "Governance",
+            "subAreas": [
+              {
+                "entity": "itd_portalsetting",
+                "title": "Portal Settings"
+              },
+              {
+                "entity": "itd_auditlog",
+                "title": "Audit Log"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "personas": [
+    {
+      "persona": "ITSD Service Desk Agent",
+      "jobs": [
+        {
+          "name": "Work the ticket queue from triage to closure",
+          "surfaces": [
+            "Open Tickets",
+            "My Open Tickets",
+            "SLA Breached Tickets",
+            "Ticket (Service Desk)",
+            "Service Desk Operations"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_ticket",
+              "access": [
+                "read",
+                "create",
+                "write",
+                "append",
+                "appendTo",
+                "assign"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_itservice",
+              "access": [
+                "read",
+                "appendTo"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_knowledgearticle",
+              "access": [
+                "read",
+                "appendTo"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Keep work notes on tickets",
+          "surfaces": [
+            "Ticket Notes Timeline",
+            "Ticket Note"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_ticketnote",
+              "access": [
+                "read",
+                "create",
+                "write",
+                "append"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Draft knowledge articles",
+          "surfaces": [
+            "Published Articles",
+            "Draft and Retired Articles",
+            "Knowledge Article (Editor)"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_knowledgearticle",
+              "access": [
+                "read",
+                "create",
+                "write"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Check service status and contacts",
+          "surfaces": [
+            "Service Status Board",
+            "Support Contact Directory"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_itservice",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_supportcontact",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_portaluser",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_portalsetting",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            }
+          ]
+        }
+      ],
+      "excludes": [
+        "Changing portal users, roles or settings: IT Administrators only",
+        "Reading the audit or sign-in logs",
+        "Deleting any record: tickets are closed, articles retired"
+      ]
+    },
+    {
+      "persona": "ITSD IT Administrator",
+      "jobs": [
+        {
+          "name": "Oversee and reassign the queue",
+          "surfaces": [
+            "Service Desk Operations",
+            "High and Critical Open Tickets",
+            "Tickets On Hold",
+            "Resolved This Week",
+            "Ticket (Service Desk)"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_ticket",
+              "access": [
+                "read",
+                "create",
+                "write",
+                "append",
+                "appendTo",
+                "assign",
+                "share"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_ticketnote",
+              "access": [
+                "read",
+                "create",
+                "write",
+                "append",
+                "delete"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Run the service status page",
+          "surfaces": [
+            "Service Status Board",
+            "Services With Issues",
+            "IT Service (Status)"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_itservice",
+              "access": [
+                "read",
+                "create",
+                "write",
+                "appendTo"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_supportcontact",
+              "access": [
+                "read",
+                "create",
+                "write"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Publish and retire knowledge",
+          "surfaces": [
+            "Published Articles",
+            "Draft and Retired Articles",
+            "Knowledge Article (Editor)"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_knowledgearticle",
+              "access": [
+                "read",
+                "create",
+                "write",
+                "appendTo"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Manage portal access",
+          "surfaces": [
+            "Portal Users by Role",
+            "Disabled or Locked Users",
+            "Portal User (Admin)",
+            "Denied Sign-ins (Last 7 Days)"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_portaluser",
+              "access": [
+                "read",
+                "create",
+                "write"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_signinlog",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Change settings and review the audit trail",
+          "surfaces": [
+            "Portal Configuration",
+            "Portal Setting",
+            "Audit Trail",
+            "Audit Entry (Read-only)"
+          ],
+          "privileges": [
+            {
+              "entity": "itd_portalsetting",
+              "access": [
+                "read",
+                "write"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "itd_auditlog",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            }
+          ]
+        }
+      ],
+      "excludes": [
+        "Editing or deleting audit entries: the log is append-only and written by flows",
+        "Hard-deleting tickets, articles, services or users: close, retire or disable instead",
+        "Changing Dataverse security roles or the solution itself"
+      ]
+    }
+  ]
+}
