@@ -1,8 +1,39 @@
-# IT Service Desk Portal (Power Apps canvas app)
+# IT Service Desk Portal (Power Platform solution)
 
-A responsive self-service IT portal for employees, built as a Power Apps canvas app on **Dataverse** and **SharePoint lists**. Users sign in with their Microsoft work account, are checked against a Dataverse access list, and can raise and track tickets, read knowledge articles, check service health and see the hardware assigned to them.
+A complete IT service desk built on Microsoft Power Platform, packaged as one Dataverse solution (`ITServiceDeskPortal`, publisher prefix `itd`). Employees use a responsive **canvas app** to raise tickets, read the knowledge base, check service health and see their devices. Agents and administrators work from a **model-driven console**, an **admin agent** in Copilot Studio, and a **Power BI** report, while **Power Automate flows** enforce SLAs, keep data clean and notify the right people.
 
-The app source is kept as Power Apps YAML (`.pa.yaml`). Provisioning scripts recreate every table, choice, security role and SharePoint list it uses.
+## What's in the solution
+
+| Part | Folder | What it does |
+| --- | --- | --- |
+| Canvas app (employees) | [`canvas-app/`](canvas-app) | 8-screen self-service portal on Dataverse and SharePoint, with Entra ID sign-in checked against a Dataverse access list. |
+| Model-driven app (staff) | [`model-driven-app/`](model-driven-app) | IT Service Desk Console: three-area sitemap, tailored forms, a ticket lifecycle business process flow, business rules, 18 views, 8 charts, an operations dashboard, and agent and admin security roles. |
+| Power Automate flows | [`flows/`](flows) | 11 solution-aware flows across Dataverse and SharePoint: ticket triage and SLA timers, breach escalation, status notices, auto-close of resolved tickets, outage announcement sync, warranty expiry alerts, sign-in lockout guard, a settings guard with audit, and the three flows the admin agent calls. |
+| Copilot Studio admin agent | [`copilot-agent/`](copilot-agent) | Classic, topic-based agent for IT admins. 17 hand-built topics for tickets, service status, knowledge base, devices, settings and summaries. Every change checks the admin role, asks for a yes and writes an audit record. It never deletes anything. |
+| Power BI | [`powerbi/`](powerbi) | PBIP project: a star-schema semantic model (TMDL, 39 measures) and a 5-page report covering SLA, workload, assets, services and security. |
+| Solution packages | [`solution/`](solution) | Importable solution zips: tables and environment variables, flows, and the agent. |
+| Provisioning scripts | [`dataverse/`](dataverse), [`sharepoint/`](sharepoint) | Recreate every table, choice, role and SharePoint list from scratch, and export the solution. |
+
+## How the parts fit together
+
+```mermaid
+flowchart LR
+  E[Employees] -->|canvas app| DV[(Dataverse tables)]
+  E -->|devices, announcements| SP[(SharePoint lists)]
+  A[Agents & admins] -->|model-driven console| DV
+  A -->|Teams chat| BOT[IT Admin Agent]
+  BOT -->|Verify / Apply change / Summary| FL[Power Automate flows]
+  FL --> DV
+  FL --> SP
+  FL -->|alerts| MAIL[Outlook]
+  DV --> PBI[Power BI report]
+  SP --> PBI
+  FL -->|every admin change| AUD[(Audit Log)]
+```
+
+- **One source of truth.** Both apps, the agent, the flows and the report read the same Dataverse tables and SharePoint lists, so nothing is copied or synced between them.
+- **Ready for other tenants.** Everything that changes per customer is an environment variable: SharePoint site and list IDs, portal URL, notification email domain and escalation contact. Connections go through connection references. Import the managed solution, set the variables and the connections, and it runs.
+- **Governed changes.** Settings live in a Portal Settings table guarded by a flow, and every administrative change (from the console, the agent or a flow) lands in an append-only Audit Log. No role or agent topic can hard-delete tickets, articles, services or users.
 
 ## Screenshots
 
@@ -14,7 +45,9 @@ All data shown is sample data from a development environment.
 | **Service status** | **My devices** |
 | ![Service status: overall health banner, per-service status and announcements](docs/screenshots/service-status.png) | ![My devices: device cards with status and warranty bars](docs/screenshots/my-devices.png) |
 
-## Screens
+## Canvas app (employees)
+
+### Screens
 
 | Screen | What it does |
 |--------|--------------|
@@ -27,7 +60,7 @@ All data shown is sample data from a development environment.
 | **ServiceStatusScreen** | Overall health banner, per-service status with messages, and active announcements. Refreshable. |
 | **MyDevicesScreen** | Card grid of hardware assigned to the user, with in-repair and warranty-expired filters and "report a problem" on each device. |
 
-Design ("Midnight Aurora" theme):
+#### Design ("Midnight Aurora" theme)
 
 - Every screen opens with an HTML gradient hero (deep indigo to azure, built with `HtmlViewer`), with live data in it. Examples: the "Good morning, {name}" banner with ticket, service and device counts; ticket counts on My Tickets; device and warranty counts on My Devices.
 - The Service Status banner changes gradient with overall health: green when everything is operational, amber when there are issues, red when there is a major outage.
@@ -36,7 +69,7 @@ Design ("Midnight Aurora" theme):
 - White elevated cards (16 px radius), a centred content column up to 1200 px, and centred headlines, KPIs, empty states and receipts.
 - Theme tokens are named formulas in `App.Formulas`: palette, CSS gradient strings, radii, type scale and content width.
 
-Design and quality:
+#### Design and quality
 
 - One shared colour system as named formulas in `App.Formulas`.
 - Modern (Fluent) controls and responsive auto-layout containers, at breakpoints 480, 760, 960 and 1200 px.
@@ -74,13 +107,30 @@ Security roles:
 | IT Announcements | Title, Body, Severity, PublishOn, ExpiresOn, IsPinned |
 | IT Hardware Assets | Title (asset tag), DeviceType, Model, SerialNumber, AssignedToEmail, AssetStatus, PurchaseDate, WarrantyExpires |
 
+### Added for the staff console and governance
+
+Added by the model-driven app (additive, no existing column changes):
+
+- **Ticket Notes** (`itd_ticketnote`): work-note timeline on a ticket (note type, body, time spent).
+- On **IT Tickets**: Affected Service and Resolution Article lookups, SLA Due On, Hold Reason, Triage Complete, First Response On, Resolved On, Requester Confirmed Fix.
+- On **Knowledge Articles**: Review Due On.
+
+Governance tables: **Portal Settings** (key, value, type, description) and **Audit Log** (actor, action, target, old and new value, outcome, source).
+
+Environment variables: `itd_SharePointSiteUrl`, `itd_AnnouncementsListId`, `itd_HardwareAssetsListId`, `itd_PortalAppUrl`, `itd_NotificationEmailDomain`, `itd_EscalationContactEmail`.
+
 ## Repository layout
 
 ```
-canvas-app/       Power Apps YAML source for every screen, App.pa.yaml and editor state
-dataverse/        dv_auth.py (MSAL device-code auth), provision.py, export_solution.py
-sharepoint/       provision_sp.py (Microsoft Graph)
-docs/plan/        Requirements, implementation plan and per-screen specs
+canvas-app/        Power Apps YAML source for every screen, App.pa.yaml and editor state
+model-driven-app/  App Spec (app-spec.json), generated design doc and form wireframes
+flows/             Flow definitions (JSON), the generator that builds them and the solution, README
+copilot-agent/     Topic YAML for the IT Admin Agent, its generator and import package
+powerbi/           PBIP project: semantic model (TMDL) and report (PBIR), with generators
+solution/          Importable solution zips
+dataverse/         dv_auth.py (MSAL device-code auth), provision.py, export_solution.py
+sharepoint/        provision_sp.py (Microsoft Graph)
+docs/              Plan, per-screen specs and screenshots
 ```
 
 ## Deploying to a new environment
@@ -107,21 +157,23 @@ Prerequisites: Python 3.10+, `pip install msal requests`, and a Power Platform e
 
 4. **Grant access.**
    - Give employees the **IT Portal User** and **Basic User** security roles, plus read access to both SharePoint lists.
-   - Give service desk staff **IT Portal Administrator**.
+   - Give service desk staff **IT Portal Administrator**, and the model-driven console's **ITSD Service Desk Agent** or **ITSD IT Administrator** role.
    - Add each employee to **IT Portal Users** with Access Status = Active.
 
 5. **Save, publish and share** the app.
 
-### Moving between environments
+6. **Import the rest of the solution** from [`solution/`](solution): the tables package, then the flows package, then the agent package. Set the environment variables and connection references when asked. Build the model-driven app from its spec (see [`model-driven-app/README.md`](model-driven-app/README.md)), and open the Power BI project in Desktop to publish the report (see [`powerbi/README.md`](powerbi/README.md)).
 
-After saving and publishing the app, export the solution:
+### Moving between environments and selling the solution
+
+After everything is imported and published, export the solution:
 
 ```bash
 python dataverse/export_solution.py --url https://<org>.crm.dynamics.com            # unmanaged, for dev
-python dataverse/export_solution.py --url https://<org>.crm.dynamics.com --managed  # managed, for test/prod
+python dataverse/export_solution.py --url https://<org>.crm.dynamics.com --managed  # managed, for customers
 ```
 
-The zip is written to `solution/`. Import it in the target environment, then run step 2 there and re-point the SharePoint connections to that site.
+Give customers the **managed** zip only. It locks the components so they can't be edited, and every per-customer value is an environment variable they set on import. Then run step 2 in their tenant and point the connection references at their own connections.
 
 ## Notes
 
