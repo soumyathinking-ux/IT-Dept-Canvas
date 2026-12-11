@@ -174,8 +174,8 @@ Screens:
                       Control: GroupContainer
                       Variant: ManualLayout
                       Properties:
-                        DropShadow: =DropShadow.Regular
-                        Fill: =nfColorIndigo
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(0, 0, 0, 0)
                         FillPortions: =If(LoginScreen.Width >= 760, 1, 0)
                         Height: =If(LoginScreen.Width >= 760, 280, 200)
                         LayoutMaxWidth: =If(LoginScreen.Width >= 760, Max(200, conS1Main.Width - 464), 0)

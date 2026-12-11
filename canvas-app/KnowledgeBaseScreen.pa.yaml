@@ -715,7 +715,7 @@ Screens:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
-                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AlignInContainer: =If(App.Width >= 760, AlignInContainer.Center, AlignInContainer.Stretch)
                                           Color: =nfColorMuted
                                           FillPortions: =If(KnowledgeBaseScreen.Width >= 760, 1, 0)
                                           Height: =44
@@ -783,6 +783,7 @@ Screens:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
+                                    AlignInContainer: =If(App.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
                                     DropShadow: =DropShadow.Semilight
@@ -1081,6 +1082,7 @@ Screens:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
+                                    AlignInContainer: =If(App.Width >= 960, AlignInContainer.Start, AlignInContainer.Stretch)
                                     BorderColor: =nfColorBorder
                                     BorderThickness: =1
                                     DropShadow: =DropShadow.Semilight
@@ -1243,7 +1245,7 @@ Screens:
                                               Control: ModernText
                                               Properties:
                                                 AccessibleLabel: ="Updated " & Text(locKbArticle.'Modified On', "mmm d, yyyy h:mm AM/PM")
-                                                AlignInContainer: =AlignInContainer.Stretch
+                                                AlignInContainer: =If(App.Width >= 480, AlignInContainer.Center, AlignInContainer.Stretch)
                                                 Color: =nfColorMuted
                                                 FillPortions: =If(KnowledgeBaseScreen.Width >= 480, 1, 0)
                                                 Height: =18
