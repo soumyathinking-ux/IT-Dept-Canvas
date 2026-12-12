@@ -240,7 +240,7 @@ SUMMARY_TOPIC = topic("Service desk summary",
   input:
     binding:
       actorEmail: =System.User.Email
-      summaryType: =Topic.SummaryType.Id
+      summaryType: =Switch(Lower(Text(Topic.SummaryType)), "open tickets", "open", "sla breaches", "breaches", "workload by owner", "workload", "portal settings", "settings", Lower(Text(Topic.SummaryType)))
   output:
     binding:
       summary: Topic.Summary
