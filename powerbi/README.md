@@ -49,12 +49,30 @@ About 40 measures, grouped in display folders:
 5. **Security & Governance:** portal sign-ins and denials, audited changes by channel and the full audit trail.
 6. **Ticket Detail** (hidden drill-through): right-click any category, priority or owner on another page and choose Drill through > Ticket Detail. It shows KPIs, the volume and SLA trend, status mix and every ticket behind the number, with a Back button.
 
-The drill-through page is generated from `src/report.py`. When you first open the project, check in Power BI Desktop that Ticket Detail lists Category, Priority and Owner under Drill through; if Desktop drops them, drag those three fields into the Drill through well and save.
+The drill-through page is generated from `src/report.py`, which binds Category, Priority and Owner as drill-through filters (`pageBinding.parameters`), so the service offers Drill through > Ticket Detail with no manual step.
 
-## Open, publish and pin the dashboard
+## Deploy
+
+There are two ways to get the model and report into a workspace.
+
+### From Power BI Desktop
 
 1. Turn on the TDS endpoint in the Power Platform admin center (Environment > Settings > Product > Features > TDS endpoint). The Dataverse connector needs it.
 2. Open `ITServiceDesk.pbip` in Power BI Desktop (PBIP and TMDL preview features on). Set the three parameters, sign in to Dataverse and SharePoint with an organisational account, and refresh.
 3. Publish to a workspace. A shared workspace needs Power BI Pro, Premium Per User or a Fabric capacity.
-4. In the service, open the Overview page and pin the KPI cards, the trend and the service status visuals to a new dashboard called **IT Service Desk**. Dashboards exist only in the Power BI service, so this step is done there.
-5. Set a scheduled refresh (hourly suits a service desk) with the same credentials.
+
+### From the browser, without Desktop
+
+`src/deploy_fabric.py` pushes the TMDL model and PBIR report straight from this repo through the Fabric item definition APIs. Run it once from a notebook in a workspace on a Fabric or Fabric Trial capacity; it creates the items the first time and updates them by name on later runs. Then sign in to the Dataverse and SharePoint data sources in the semantic model's settings and refresh.
+
+The notebook is only a deployment tool. Once the items exist you can delete it, empty it from the workspace recycle bin, and move the workspace back to Power BI Pro (Workspace settings > License info). Power BI will not move a workspace off Fabric capacity while it still holds any Fabric item, including one in the recycle bin.
+
+## Dashboard and refresh
+
+1. In the service, open the Overview page and pin the KPI cards, the trend and the service status visuals to a dashboard called **IT Service Desk Dashboard**. Dashboards exist only in the Power BI service, so this step is done there.
+2. Set a scheduled refresh with the same credentials. Power BI Pro allows up to 8 scheduled refreshes a day; the reference setup refreshes at 6, 8 and 10 AM and 12, 2, 4, 6 and 8 PM India Standard Time, with failure notices to the model owner. Hourly refresh needs Premium Per User or a Fabric capacity.
+
+## Fixes worth knowing
+
+- **Conditional colour rules:** in PBIR, a `FillRule` gradient takes bare `{"Literal": ...}` values. Wrapping them in an extra `expr` object makes the service hang while loading the page, with no error.
+- **Base theme:** the report uses the standard `CY24SU10` base theme and report schema 3.0.0, which the service renders without Desktop.
