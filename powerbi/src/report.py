@@ -228,11 +228,17 @@ def build(root: Path):
     w(root / "definition.pbir", {"$schema": f"{S}/definitionProperties/2.0.0/schema.json", "version": "4.0",
                                  "datasetReference": {"byPath": {"path": "../ITServiceDesk.SemanticModel"}}})
     w(D / "version.json", {"$schema": f"{S}/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
-    w(D / "report.json", {"$schema": f"{S}/report/1.2.0/schema.json",
-        "themeCollection": {"customTheme": {"name": "ITServiceDesk.json", "reportVersionAtImport": "5.59", "type": "RegisteredResources"}},
-        "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": "ITServiceDesk.json", "path": "ITServiceDesk.json", "type": "CustomTheme"}]}],
-        "layoutOptimization": "None",
+    av = {"visual": "1.8.95", "report": "2.0.95", "page": "1.3.95"}
+    w(D / "report.json", {"$schema": f"{S}/report/3.0.0/schema.json",
+        "themeCollection": {"baseTheme": {"name": "CY24SU10", "reportVersionAtImport": av, "type": "SharedResources"},
+                            "customTheme": {"name": "ITServiceDesk.json", "reportVersionAtImport": av, "type": "RegisteredResources"}},
+        "resourcePackages": [{"name": "SharedResources", "type": "SharedResources", "items": [{"name": "CY24SU10", "path": "BaseThemes/CY24SU10.json", "type": "BaseTheme"}]},
+                             {"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": "ITServiceDesk.json", "path": "ITServiceDesk.json", "type": "CustomTheme"}]}],
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True, "allowChangeFilterTypes": True, "useEnhancedTooltips": True}})
+    # Power BI's standard base theme (the one Desktop writes); the service renderer needs a complete base theme.
+    base = (Path(__file__).parent / "basetheme_CY24SU10.json").read_bytes()
+    (root / "StaticResources" / "SharedResources" / "BaseThemes").mkdir(parents=True, exist_ok=True)
+    (root / "StaticResources" / "SharedResources" / "BaseThemes" / "CY24SU10.json").write_bytes(base)
     w(root / "StaticResources" / "RegisteredResources" / "ITServiceDesk.json", THEME)
     ps = pages()
     w(D / "pages" / "pages.json", {"$schema": f"{S}/pagesMetadata/1.0.0/schema.json", "pageOrder": [p.name for p in ps], "activePageName": ps[0].name})
