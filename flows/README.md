@@ -1,6 +1,6 @@
 # Power Automate flows
 
-Eleven cloud flows that run the IT Service Desk behind the canvas app. They all live in the **IT Service Desk Portal** solution (`ITServiceDeskPortal`, publisher prefix `itd`) and use solution-aware connection references and environment variables, so the same zip moves cleanly from dev to test to prod.
+Twelve cloud flows that run the IT Service Desk behind the canvas app. They all live in the **IT Service Desk Portal** solution (`ITServiceDeskPortal`, publisher prefix `itd`) and use solution-aware connection references and environment variables, so the same zip moves cleanly from dev to test to prod.
 
 They cover both data stores the portal uses:
 
@@ -22,6 +22,7 @@ They cover both data stores the portal uses:
 | 9 | ITSD Admin - Verify administrator | Called by the Copilot Studio admin agent | Dataverse | The agent must never act for a non-admin. Confirms the caller is an active IT Administrator in the portal access list. |
 | 10 | ITSD Admin - Apply change | Called by the Copilot Studio admin agent | Dataverse + SharePoint | One audited, admin-checked door for every change the agent can make: ticket priority, status, reassignment and bulk-close; service state; knowledge article publish, update and retire; device assign and return; portal settings. No deletes. |
 | 11 | ITSD Admin - Get summary | Called by the Copilot Studio admin agent | Dataverse | Gives admins open tickets, SLA breaches, workload by owner and current settings on request. |
+| 12 | ITSD Admin - Agent chat | Called by the canvas app's Admin Assistant screen (Power Apps V2) | Dataverse + Copilot Studio | Lets admins chat with the IT Admin Agent inside the portal. Checks the caller is an active IT Administrator, sends the message to the agent with *Execute Agent and wait*, and returns the reply and conversation id to the app. |
 
 ## Design choices
 
@@ -29,14 +30,14 @@ They cover both data stores the portal uses:
 - **Audit everything.** Every change a flow or the agent makes writes a row to `itd_auditlog` with who, what, old value, new value, source and outcome.
 - **Fail loudly.** Each flow wraps its work in a Try scope. The Catch scope writes a *Failed* audit row and ends the run as failed, so problems show up in run history and in the audit table.
 - **Safe mail.** `Notifications.AllowedDomain` stops any flow from mailing addresses outside the organisation.
-- **Solution-aware.** Connection references `itd_dataverseconnection`, `itd_sharepointconnection`, `itd_office365outlookconnection`; environment variables `itd_SharePointSiteUrl`, `itd_AnnouncementsListId`, `itd_HardwareAssetsListId`, `itd_PortalAppUrl`, `itd_NotificationEmailDomain`, `itd_EscalationContactEmail`. Every value that changes per customer is an environment variable, so a buyer sets their own on import; the settings guard seeds the notification domain and escalation contact from them.
+- **Solution-aware.** Connection references `itd_dataverseconnection`, `itd_sharepointconnection`, `itd_office365outlookconnection`, `itd_copilotstudioconnection`; environment variables `itd_SharePointSiteUrl`, `itd_AnnouncementsListId`, `itd_HardwareAssetsListId`, `itd_PortalAppUrl`, `itd_NotificationEmailDomain`, `itd_EscalationContactEmail`. Every value that changes per customer is an environment variable, so a buyer sets their own on import; the settings guard seeds the notification domain and escalation contact from them.
 
 ## Files
 
 - `definitions/` holds the exported flow definitions (`NN-Name.json`).
 - `src/` holds the Python that generates them and packs the solution:
   - `flowlib.py`: shared building blocks (Dataverse, SharePoint and Outlook actions, settings lookup, audit, Try/Catch).
-  - `flows.py`: flows 1 to 8. `admin_flows.py`: flows 9 to 11.
+  - `flows.py`: flows 1 to 8. `admin_flows.py`: flows 9 to 11. Flow 12 was built in the maker portal; its exported definition is in `definitions/`.
   - `build_solution.py`: writes an unmanaged solution zip with the tables, environment variables, connection references and flows.
 
 ```bash

@@ -6,9 +6,9 @@ A complete IT service desk built on Microsoft Power Platform, packaged as one Da
 
 | Part | Folder | What it does |
 | --- | --- | --- |
-| Canvas app (employees) | [`canvas-app/`](canvas-app) | 8-screen self-service portal on Dataverse and SharePoint, with Entra ID sign-in checked against a Dataverse access list. |
+| Canvas app (employees) | [`canvas-app/`](canvas-app) | 9-screen self-service portal on Dataverse and SharePoint, with Entra ID sign-in checked against a Dataverse access list, and an admin-only Admin Assistant screen where IT administrators chat with the admin agent. |
 | Model-driven app (staff) | [`model-driven-app/`](model-driven-app) | IT Service Desk Console, built and published: three-area sitemap, 7 forms, a ticket lifecycle business process flow, 7 business rules, 18 views, 8 charts, a 6-tile operations dashboard, and agent and admin security roles. |
-| Power Automate flows | [`flows/`](flows) | 11 solution-aware flows across Dataverse and SharePoint: ticket triage and SLA timers, breach escalation, status notices, auto-close of resolved tickets, outage announcement sync, warranty expiry alerts, sign-in lockout guard, a settings guard with audit, and the three flows the admin agent calls. |
+| Power Automate flows | [`flows/`](flows) | 12 solution-aware flows across Dataverse and SharePoint: ticket triage and SLA timers, breach escalation, status notices, auto-close of resolved tickets, outage announcement sync, warranty expiry alerts, sign-in lockout guard, a settings guard with audit, the three flows the admin agent calls, and the chat flow behind the in-app Admin Assistant. |
 | Copilot Studio admin agent | [`copilot-agent/`](copilot-agent) | Classic, topic-based agent for IT admins. 17 hand-built topics for tickets, service status, knowledge base, devices, settings and summaries. Every change checks the admin role, asks for a yes and writes an audit record. It never deletes anything. |
 | Power BI | [`powerbi/`](powerbi) | PBIP project: a star-schema semantic model (TMDL, 39 measures) and a 5-page report covering SLA, workload, assets, services and security. |
 | Solution packages | [`solution/`](solution) | Importable solution zips: tables and environment variables, flows, and the agent. |
@@ -22,6 +22,8 @@ flowchart LR
   E -->|devices, announcements| SP[(SharePoint lists)]
   A[Agents & admins] -->|model-driven console| DV
   A -->|Teams chat| BOT[IT Admin Agent]
+  A -->|Admin Assistant screen| CF[Agent chat flow]
+  CF --> BOT
   BOT -->|Verify / Apply change / Summary| FL[Power Automate flows]
   FL --> DV
   FL --> SP
@@ -44,6 +46,8 @@ All data shown is sample data from a development environment.
 | ![My tickets: open, resolved and all tabs with search and a ticket list](docs/screenshots/my-tickets.png) | ![Knowledge base: search, category filters and article list](docs/screenshots/knowledge-base.png) |
 | **Service status** | **My devices** |
 | ![Service status: overall health banner, per-service status and announcements](docs/screenshots/service-status.png) | ![My devices: device cards with status and warranty bars](docs/screenshots/my-devices.png) |
+| **Admin assistant (IT administrators only)** | **Admin assistant on a phone** |
+| ![Admin assistant: an IT administrator asks the IT Admin Agent for open tickets and SLA breaches inside the portal](docs/screenshots/admin-assistant.png) | ![Admin assistant at phone width: icon menu, wrapped suggestion chips and an icon-only Send and New chat](docs/screenshots/admin-assistant-phone.png) |
 
 ## Canvas app (employees)
 
@@ -59,6 +63,7 @@ All data shown is sample data from a development environment.
 | **KnowledgeBaseScreen** | Searchable, category-filtered article library with a reading pane, numbered steps and a "still need help?" link that prefills a ticket. |
 | **ServiceStatusScreen** | Overall health banner, per-service status with messages, and active announcements. Refreshable. |
 | **MyDevicesScreen** | Card grid of hardware assigned to the user, with in-repair and warranty-expired filters and "report a problem" on each device. |
+| **AdminAssistantScreen** | IT administrators only. A chat with the IT Admin Agent inside the portal: suggestion chips, message history, Send and New chat. It calls the *ITSD Admin - Agent chat* flow, which checks the caller's admin role again before every message. The *Admin Assistant* link appears in every page's menu only for IT Administrators; anyone else who opens the screen sees an "administrators only" notice. |
 
 #### Design ("Midnight Aurora" theme)
 

@@ -1,0 +1,243 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_commondataserviceforapps": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "itd_dataverseconnection"
+    },
+    "api": {
+     "name": "shared_commondataserviceforapps"
+    }
+   },
+   "shared_microsoftcopilotstudio": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "itd_copilotstudioconnection"
+    },
+    "api": {
+     "name": "shared_microsoftcopilotstudio"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    }
+   },
+   "triggers": {
+    "manual": {
+     "type": "Request",
+     "kind": "PowerAppV2",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "title": "Message",
+         "type": "string",
+         "description": "What the administrator typed",
+         "x-ms-dynamically-added": true,
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_1": {
+         "title": "ConversationId",
+         "type": "string",
+         "description": "Conversation id from the last reply, or new",
+         "x-ms-dynamically-added": true,
+         "x-ms-content-hint": "TEXT"
+        }
+       },
+       "required": [
+        "text",
+        "text_1"
+       ]
+      }
+     }
+    }
+   },
+   "actions": {
+    "Check_caller_is_admin": {
+     "type": "OpenApiConnection",
+     "runAfter": {},
+     "inputs": {
+      "host": {
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+       "connectionName": "shared_commondataserviceforapps",
+       "operationId": "ListRecords"
+      },
+      "parameters": {
+       "entityName": "itd_portalusers",
+       "$select": "itd_name",
+       "$filter": "itd_email eq '@{replace(toLower(trim(coalesce(triggerOutputs()?['headers']?['x-ms-user-email'], ''))), '''', '''''')}' and itd_portalrole eq 174400002 and itd_accessstatus eq 174400000",
+       "$top": 1
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Is_admin": {
+     "type": "If",
+     "runAfter": {
+      "Check_caller_is_admin": [
+       "Succeeded"
+      ]
+     },
+     "expression": {
+      "and": [
+       {
+        "greater": [
+         "@length(outputs('Check_caller_is_admin')?['body/value'])",
+         0
+        ]
+       }
+      ]
+     },
+     "actions": {
+      "Ask_IT_Admin_Agent": {
+       "type": "OpenApiConnectionWebhook",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_microsoftcopilotstudio",
+         "connectionName": "shared_microsoftcopilotstudio",
+         "operationId": "ExecuteCopilotAsyncV2"
+        },
+        "parameters": {
+         "Copilot": "itd_itAdminAgent",
+         "body/message": "@triggerBody()?['text']",
+         "x-ms-conversation-id": "@{if(equals(toLower(trim(coalesce(triggerBody()?['text_1'],''))),'new'),'',triggerBody()?['text_1'])}"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Respond_with_reply": {
+       "type": "Response",
+       "kind": "PowerApp",
+       "runAfter": {
+        "Ask_IT_Admin_Agent": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "statusCode": 200,
+        "body": {
+         "reply": "@{if(greater(length(coalesce(body('Ask_IT_Admin_Agent')?['responses'], json('[]'))), 0), join(body('Ask_IT_Admin_Agent')?['responses'], decodeUriComponent('%0A%0A')), coalesce(body('Ask_IT_Admin_Agent')?['lastResponse'], 'The agent did not send a reply.'))}",
+         "conversationid": "@{coalesce(body('Ask_IT_Admin_Agent')?['conversationId'], triggerBody()?['text_1'])}",
+         "status": "ok"
+        },
+        "schema": {
+         "type": "object",
+         "properties": {
+          "reply": {
+           "title": "reply",
+           "type": "string",
+           "x-ms-dynamically-added": true
+          },
+          "conversationid": {
+           "title": "conversationid",
+           "type": "string",
+           "x-ms-dynamically-added": true
+          },
+          "status": {
+           "title": "status",
+           "type": "string",
+           "x-ms-dynamically-added": true
+          }
+         }
+        }
+       }
+      },
+      "Respond_agent_error": {
+       "type": "Response",
+       "kind": "PowerApp",
+       "runAfter": {
+        "Ask_IT_Admin_Agent": [
+         "Failed",
+         "TimedOut"
+        ]
+       },
+       "inputs": {
+        "statusCode": 200,
+        "body": {
+         "reply": "The IT Admin Agent could not answer just now. Please try again in a moment.",
+         "conversationid": "@{triggerBody()?['text_1']}",
+         "status": "error"
+        },
+        "schema": {
+         "type": "object",
+         "properties": {
+          "reply": {
+           "title": "reply",
+           "type": "string",
+           "x-ms-dynamically-added": true
+          },
+          "conversationid": {
+           "title": "conversationid",
+           "type": "string",
+           "x-ms-dynamically-added": true
+          },
+          "status": {
+           "title": "status",
+           "type": "string",
+           "x-ms-dynamically-added": true
+          }
+         }
+        }
+       }
+      }
+     },
+     "else": {
+      "actions": {
+       "Respond_not_admin": {
+        "type": "Response",
+        "kind": "PowerApp",
+        "runAfter": {},
+        "inputs": {
+         "statusCode": 200,
+         "body": {
+          "reply": "Only active IT administrators can use the admin assistant.",
+          "conversationid": "new",
+          "status": "denied"
+         },
+         "schema": {
+          "type": "object",
+          "properties": {
+           "reply": {
+            "title": "reply",
+            "type": "string",
+            "x-ms-dynamically-added": true
+           },
+           "conversationid": {
+            "title": "conversationid",
+            "type": "string",
+            "x-ms-dynamically-added": true
+           },
+           "status": {
+            "title": "status",
+            "type": "string",
+            "x-ms-dynamically-added": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "templateName": null
+ },
+ "schemaVersion": "1.0.0.0",
+ "_name": "ITSD Admin - Agent chat",
+ "_state": "on",
+ "_description": "Called by the IT Dept canvas app's Admin Assistant screen: checks the signed-in user is an active IT Administrator, then sends the message to the IT Admin Agent and returns its reply and conversation id."
+}
