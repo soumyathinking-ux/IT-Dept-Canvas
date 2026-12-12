@@ -49,16 +49,16 @@ beginDialog:
           items:
             - id: open
               displayName: Open tickets
-              synonyms: [open, backlog, open tickets]
+              synonyms: [open, backlog, open tickets, show open tickets, how many tickets are open, ticket summary]
             - id: breaches
               displayName: SLA breaches
-              synonyms: [breaches, breached, overdue, late]
+              synonyms: [breaches, breached, overdue, late, sla breaches, show sla breaches, overdue tickets, late tickets]
             - id: workload
               displayName: Workload by owner
-              synonyms: [workload, owners, who has the most]
+              synonyms: [workload, owners, who has the most, team workload, show workload, who has the most tickets, workload by owner]
             - id: settings
               displayName: Portal settings
-              synonyms: [settings, config, configuration]
+              synonyms: [settings, config, configuration, show settings, portal settings, show portal settings, current settings]
 
     - kind: InvokeFlowAction
       id: getSummary
