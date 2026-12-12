@@ -4,6 +4,21 @@ The staff-facing half of the IT Service Desk solution. Employees use the **IT De
 
 The whole app is defined in [`app-spec.json`](app-spec.json) and built by Microsoft's model-apps builder, so it can be rebuilt identically in any environment. [`model-app-plan.md`](model-app-plan.md) is the generated design document (jobs, surfaces, data model, access model) and [`preview.txt`](preview.txt) shows every form as a wireframe.
 
+## Status
+
+Built and published in the development environment on 13 December 2026. The builder reported 0 errors and verified 246 of 246 items; the 7 business rules were then created with [`create-business-rules.js`](create-business-rules.js) and are all active. The full solution, console included, is exported to [`../solution/ITServiceDeskPortal.zip`](../solution/ITServiceDeskPortal.zip). The new forms are the default main form on six tables, and new knowledge articles default to Published = Yes in this environment.
+
+| | |
+| --- | --- |
+| ![Operations dashboard](../docs/console/mdc-01-dashboard.jpg) | ![Ticket queues](../docs/console/mdc-02-views.jpg) |
+| Service Desk Operations dashboard | The ticket queues (views) |
+| ![Ticket form](../docs/console/mdc-03-ticket-form.jpg) | ![Lifecycle bar](../docs/console/mdc-04-process-bar.jpg) |
+| Ticket (Service Desk) form | IT Ticket Lifecycle stage bar |
+| ![Triage stage](../docs/console/mdc-05-triage-stage.jpg) | ![Business rule](../docs/console/mdc-06-rule-critical.jpg) |
+| Triage stage with its required steps | Critical priority makes Description required |
+| ![Administration](../docs/console/mdc-08-administration.jpg) | ![Audit log](../docs/console/mdc-09-audit-log.jpg) |
+| Administration area | Read-only audit log |
+
 ## The business problem
 
 A service desk lives or dies on three things: nothing breaches its SLA unnoticed, every ticket is handled the same way, and every admin change can be traced. The canvas app is built for employees on a phone; agents need dense queues, a guided process, enforced data quality and a proper audit trail. That is what this app adds.
@@ -49,7 +64,8 @@ The app reuses the eight existing tables and adds:
 | Ticket | Critical tickets need a description |
 | Ticket | Resolved tickets need a resolution and a resolved-on date |
 | Ticket | Closed tickets are locked: priority, category and affected service can't change |
-| Ticket | Hold reason shows, and is required, only while the ticket is On Hold |
+| Ticket | Show hold reason when on hold: Hold Reason shows and is required while the ticket is On Hold |
+| Ticket | Hide hold reason when not on hold: Hold Reason is hidden and optional otherwise |
 | IT Service | Any state other than Operational needs a status message (it is the outage banner) |
 | Knowledge Article | Published articles need a summary and a review date |
 
@@ -80,7 +96,7 @@ Both roles get the app and the business process flow. No role can delete a ticke
 
 ## Building it
 
-The spec has passed the builder's lint and offline preview. Building needs a signed-in Power Platform CLI profile:
+To rebuild it in another environment (or import `solution/ITServiceDeskPortal.zip` instead), sign in with the Power Platform CLI and run the builder:
 
 ```bash
 pac auth create --environment https://orgfc716184.crm.dynamics.com

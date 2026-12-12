@@ -7,7 +7,7 @@ A complete IT service desk built on Microsoft Power Platform, packaged as one Da
 | Part | Folder | What it does |
 | --- | --- | --- |
 | Canvas app (employees) | [`canvas-app/`](canvas-app) | 8-screen self-service portal on Dataverse and SharePoint, with Entra ID sign-in checked against a Dataverse access list. |
-| Model-driven app (staff) | [`model-driven-app/`](model-driven-app) | IT Service Desk Console: three-area sitemap, tailored forms, a ticket lifecycle business process flow, business rules, 18 views, 8 charts, an operations dashboard, and agent and admin security roles. |
+| Model-driven app (staff) | [`model-driven-app/`](model-driven-app) | IT Service Desk Console, built and published: three-area sitemap, 7 forms, a ticket lifecycle business process flow, 7 business rules, 18 views, 8 charts, a 6-tile operations dashboard, and agent and admin security roles. |
 | Power Automate flows | [`flows/`](flows) | 11 solution-aware flows across Dataverse and SharePoint: ticket triage and SLA timers, breach escalation, status notices, auto-close of resolved tickets, outage announcement sync, warranty expiry alerts, sign-in lockout guard, a settings guard with audit, and the three flows the admin agent calls. |
 | Copilot Studio admin agent | [`copilot-agent/`](copilot-agent) | Classic, topic-based agent for IT admins. 17 hand-built topics for tickets, service status, knowledge base, devices, settings and summaries. Every change checks the admin role, asks for a yes and writes an audit record. It never deletes anything. |
 | Power BI | [`powerbi/`](powerbi) | PBIP project: a star-schema semantic model (TMDL, 39 measures) and a 5-page report covering SLA, workload, assets, services and security. |
@@ -162,7 +162,7 @@ Prerequisites: Python 3.10+, `pip install msal requests`, and a Power Platform e
 
 5. **Save, publish and share** the app.
 
-6. **Import the rest of the solution** from [`solution/`](solution): the tables package, then the flows package, then the agent package. Set the environment variables and connection references when asked. Build the model-driven app from its spec (see [`model-driven-app/README.md`](model-driven-app/README.md)), and open the Power BI project in Desktop to publish the report (see [`powerbi/README.md`](powerbi/README.md)).
+6. **Import the rest of the solution** from [`solution/`](solution): the tables package, then the flows package, then the agent package. Set the environment variables and connection references when asked. Build the model-driven app from its spec, or import [`solution/ITServiceDeskPortal.zip`](solution/ITServiceDeskPortal.zip), which already holds it with its 7 business rules (see [`model-driven-app/README.md`](model-driven-app/README.md)), and open the Power BI project in Desktop to publish the report (see [`powerbi/README.md`](powerbi/README.md)).
 
 ### Moving between environments and selling the solution
 
