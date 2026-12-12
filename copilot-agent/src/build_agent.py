@@ -225,37 +225,58 @@ TOPICS = [
            '="Change " & Topic.Target & " to " & Topic.Value & "?"'),
 ]
 
+def summary_key(src):
+    """Power Fx that maps free text to a summary key, or "" when unclear."""
+    t = f"Lower({src})"
+    def any_of(words):
+        return " || ".join(f'"{w}" in {t}' for w in words)
+    return ("=If(" + any_of(["breach", "overdue", "late"]) + ', "breaches", '
+            + any_of(["workload", "owner", "who has", "busiest"]) + ', "workload", '
+            + any_of(["setting", "config"]) + ', "settings", '
+            + any_of(["open", "backlog", "how many"]) + ', "open", "")')
+
+
 SUMMARY_TOPIC = topic("Service desk summary",
     ["show open tickets", "how many tickets are open", "sla breaches", "who has the most tickets", "team workload", "show settings", "give me a summary"],
     [admin_gate().replace("make changes through me", "see admin summaries"),
-     """- kind: Question
-  id: askSummary
-  alwaysPrompt: false
-  variable: init:Topic.SummaryType
-  prompt: Which summary would you like?
-  entity:
-    kind: EmbeddedEntity
-    definition:
-      kind: ClosedListEntity
-      items:
-        - id: open
-          displayName: Open tickets
-          synonyms: [open, backlog, open tickets, show open tickets, how many tickets are open, ticket summary]
-        - id: breaches
-          displayName: SLA breaches
-          synonyms: [breaches, breached, overdue, late, sla breaches, show sla breaches, overdue tickets, late tickets]
-        - id: workload
-          displayName: Workload by owner
-          synonyms: [workload, owners, who has the most, team workload, show workload, who has the most tickets, workload by owner]
-        - id: settings
-          displayName: Portal settings
-          synonyms: [settings, config, configuration, show settings, portal settings, show portal settings, current settings]""",
+     f"""- kind: SetVariable
+  id: setKeyFromTrigger
+  variable: init:Topic.SummaryKey
+  value: {summary_key("System.Activity.Text")}
+
+- kind: ConditionGroup
+  id: needChoice
+  conditions:
+    - id: noKeyYet
+      condition: =Topic.SummaryKey = ""
+      actions:
+        - kind: Question
+          id: askSummary
+          alwaysPrompt: true
+          variable: init:Topic.SummaryAnswer
+          prompt: "Which summary would you like: open tickets, SLA breaches, workload by owner or portal settings?"
+          entity: StringPrebuiltEntity
+        - kind: SetVariable
+          id: setKeyFromAnswer
+          variable: Topic.SummaryKey
+          value: {summary_key("Topic.SummaryAnswer")}
+        - kind: ConditionGroup
+          id: unknownChoice
+          conditions:
+            - id: stillNoKey
+              condition: =Topic.SummaryKey = ""
+              actions:
+                - kind: SendActivity
+                  id: sayChoices
+                  activity: I can show open tickets, SLA breaches, workload by owner or portal settings. Ask me for one of those.
+                - kind: EndDialog
+                  id: endNoChoice""",
      f"""- kind: InvokeFlowAction
   id: getSummary
   input:
     binding:
       actorEmail: =System.User.Email
-      summaryType: =Switch(Lower(Text(Topic.SummaryType)), "open tickets", "open", "sla breaches", "breaches", "workload by owner", "workload", "portal settings", "settings", Lower(Text(Topic.SummaryType)))
+      summaryType: =Topic.SummaryKey
   output:
     binding:
       summary: Topic.Summary
