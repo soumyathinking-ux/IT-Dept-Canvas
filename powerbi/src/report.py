@@ -229,14 +229,11 @@ def build(root: Path):
                                  "datasetReference": {"byPath": {"path": "../ITServiceDesk.SemanticModel"}}})
     w(D / "version.json", {"$schema": f"{S}/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
     w(D / "report.json", {"$schema": f"{S}/report/1.2.0/schema.json",
-        "themeCollection": {"baseTheme": {"name": "CY24SU10", "reportVersionAtImport": "5.59", "type": "SharedResources"},
-                            "customTheme": {"name": "ITServiceDesk.json", "reportVersionAtImport": "5.59", "type": "RegisteredResources"}},
-        "resourcePackages": [{"name": "SharedResources", "type": "SharedResources", "items": [{"name": "CY24SU10", "path": "BaseThemes/CY24SU10.json", "type": "BaseTheme"}]},
-                             {"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": "ITServiceDesk.json", "path": "ITServiceDesk.json", "type": "CustomTheme"}]}],
+        "themeCollection": {"customTheme": {"name": "ITServiceDesk.json", "reportVersionAtImport": "5.59", "type": "RegisteredResources"}},
+        "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": "ITServiceDesk.json", "path": "ITServiceDesk.json", "type": "CustomTheme"}]}],
         "layoutOptimization": "None",
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True, "allowChangeFilterTypes": True, "useEnhancedTooltips": True}})
     w(root / "StaticResources" / "RegisteredResources" / "ITServiceDesk.json", THEME)
-    w(root / "StaticResources" / "SharedResources" / "BaseThemes" / "CY24SU10.json", {"name": "CY24SU10", "dataColors": THEME["dataColors"]})
     ps = pages()
     w(D / "pages" / "pages.json", {"$schema": f"{S}/pagesMetadata/1.0.0/schema.json", "pageOrder": [p.name for p in ps], "activePageName": ps[0].name})
     for p in ps:
