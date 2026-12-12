@@ -83,7 +83,7 @@ def kpi(p, name, measure, label, x, y, wdt=228, h=104, color_measure=None):
     if color_measure:
         obj["labels"][0]["properties"]["color"] = {"solid": {"color": {"expr": M(color_measure)}}}
     p.add(name, "card", x, y, wdt, h, roles={"Values": [(M(measure), label)]}, objects=obj,
-          vco={**container(), "accentBar": [{"properties": {"show": lit(True), "color": color(TEAL), "position": lit("Left"), "width": lit(4)}}]})
+          vco={**container(), "border": [{"properties": {"show": lit(True), "color": color(TEAL), "radius": lit(10)}}]})
 
 def series_colors(*pairs):
     return {"dataPoint": [{"properties": {"fill": color(c)}, "selector": {"metadata": f"_Measures.{m}"}} for m, c in pairs]}
