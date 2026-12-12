@@ -410,6 +410,11 @@ def build():
     w(ROOT / ".gitignore", "**/.pbi/localSettings.json\n**/.pbi/cache.abf\n")
     import report
     report.build(RP)
+    # Fabric Git integration item files, so a workspace can sync this folder from GitHub.
+    for d, typ in ((SM, "SemanticModel"), (RP, "Report")):
+        w(d / ".platform", {"$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+                            "metadata": {"type": typ, "displayName": "ITServiceDesk"},
+                            "config": {"version": "2.0", "logicalId": lt("platform", typ)}})
 
 if __name__ == "__main__":
     build()

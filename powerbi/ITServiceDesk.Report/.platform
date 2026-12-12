@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ITServiceDesk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aee0cbf9-4391-5d72-a7c5-e975511177c5"
+  }
+}
