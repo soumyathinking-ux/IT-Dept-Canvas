@@ -1,6 +1,6 @@
 # Power BI: IT Service Desk analytics
 
-A Power BI project (PBIP) with a star-schema semantic model in TMDL and a five-page report in PBIR. It reads the same Dataverse tables and SharePoint list that the canvas app and flows use, so the report shows the live state of the service desk.
+A Power BI project (PBIP) with a star-schema semantic model in TMDL and a six-page report in PBIR (five pages plus a hidden drill-through page). It reads the same Dataverse tables and SharePoint list that the canvas app and flows use, so the report shows the live state of the service desk.
 
 ## What's here
 
@@ -47,6 +47,9 @@ About 40 measures, grouped in display folders:
 3. **Team Workload:** open and breached work by owner, open ticket age bands and arrival by weekday.
 4. **Assets & Services:** devices by type, warranty cover and a warranty watch list.
 5. **Security & Governance:** portal sign-ins and denials, audited changes by channel and the full audit trail.
+6. **Ticket Detail** (hidden drill-through): right-click any category, priority or owner on another page and choose Drill through > Ticket Detail. It shows KPIs, the volume and SLA trend, status mix and every ticket behind the number, with a Back button.
+
+The drill-through page is generated from `src/report.py`. When you first open the project, check in Power BI Desktop that Ticket Detail lists Category, Priority and Owner under Drill through; if Desktop drops them, drag those three fields into the Drill through well and save.
 
 ## Open, publish and pin the dashboard
 

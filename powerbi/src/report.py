@@ -40,8 +40,9 @@ def container(title=None, bg=CARD, border=True, shadow=True, subtitle=None):
     return o
 
 class Page:
-    def __init__(self, name, display):
-        self.name, self.display, self.visuals, self.z = name, display, [], 0
+    def __init__(self, name, display, drill=None):
+        # drill: list of (column field, filter name) that make this a hidden drill-through page
+        self.name, self.display, self.visuals, self.z, self.drill = name, display, [], 0, drill or []
     def add(self, vname, vtype, x, y, wdt, h, roles=None, objects=None, vco=None, sort=None):
         self.z += 1
         v = {"$schema": f"{S}/visualContainer/2.1.0/schema.json", "name": vname,
@@ -184,6 +185,33 @@ def pages():
           objects={"columnHeaders": [{"properties": {"fontColor": color("#FFFFFF"), "backColor": color(NAVY)}}]}, vco=container("Audit trail"),
           sort=(C("Audit Log", "Logged On"), "Descending"))
     P.append(p)
+    # 6 Ticket detail (drill-through) -------------------------------------------
+    # Right-click any category, priority or owner on another page > Drill through > Ticket Detail.
+    p = Page("ticketDetail", "Ticket Detail", drill=[(C("Category", "Category"), "dtCategory"),
+                                                    (C("Priority", "Priority"), "dtPriority"),
+                                                    (C("Tickets", "Owner"), "dtOwner")])
+    header(p, "IT Service Desk  |  Ticket detail")
+    p.add("back", "actionButton", 1180, 18, 76, 48, objects={
+        "icon": [{"properties": {"shapeType": lit("back"), "lineColor": color("#FFFFFF")}}],
+        "visualLink": [{"properties": {"show": lit(True), "type": lit("Back")}}]},
+        vco={"title": [{"properties": {"show": lit(False)}}], "background": [{"properties": {"show": lit(False)}}]})
+    for i, (m, l, cm) in enumerate([("Tickets", "Tickets in this slice", None), ("Open Tickets", "Still open", None),
+                                    ("SLA Met %", "SLA met", "SLA Color"), ("Median Resolution Hours", "Median hours to resolve", None),
+                                    ("Open Breached", "Open and past SLA", None)]):
+        kpi(p, f"kpi{i}", m, l, 24 + i * 248, 100, color_measure=cm)
+    p.add("dtTrend", "lineClusteredColumnComboChart", 24, 220, 610, 200,
+          roles={"Category": [C("Date", "Month Year")], "Y": [(M("Tickets"), "Created")], "Y2": [M("SLA Met %")]},
+          objects={**axes(), **series_colors(("Tickets", NAVY), ("SLA Met %", TEAL))},
+          vco=container("Volume and SLA over time", subtitle="For the item you drilled from"))
+    p.add("dtStatus", "clusteredBarChart", 646, 220, 610, 200, roles={"Category": [C("Status", "Status")], "Y": [M("Tickets")]},
+          objects={**axes(), **series_colors(("Tickets", NAVY))}, vco=container("Where these tickets stand"), sort=(M("Tickets"), "Descending"))
+    p.add("dtTickets", "tableEx", 24, 432, 1232, 272,
+          roles={"Values": [C("Tickets", "Ticket Number"), C("Tickets", "Title"), C("Priority", "Priority"), C("Status", "Status"),
+                            C("Tickets", "Requester"), C("Tickets", "Owner"), C("Tickets", "Created On"), C("Tickets", "SLA Due On"),
+                            C("Tickets", "Age Hours"), C("Tickets", "Met SLA")]},
+          objects={"columnHeaders": [{"properties": {"fontColor": color("#FFFFFF"), "backColor": color(NAVY)}}]},
+          vco=container("Every ticket behind the numbers"), sort=(C("Tickets", "Created On"), "Descending"))
+    P.append(p)
     return P
 
 THEME = {
@@ -211,8 +239,13 @@ def build(root: Path):
     ps = pages()
     w(D / "pages" / "pages.json", {"$schema": f"{S}/pagesMetadata/1.0.0/schema.json", "pageOrder": [p.name for p in ps], "activePageName": ps[0].name})
     for p in ps:
-        w(D / "pages" / p.name / "page.json", {"$schema": f"{S}/page/1.3.0/schema.json", "name": p.name, "displayName": p.display,
-                                              "displayOption": "FitToPage", "height": 720, "width": 1280,
-                                              "objects": {"background": [{"properties": {"color": color(BG), "transparency": lit(0)}}]}})
+        pj = {"$schema": f"{S}/page/1.3.0/schema.json", "name": p.name, "displayName": p.display,
+              "displayOption": "FitToPage", "height": 720, "width": 1280,
+              "objects": {"background": [{"properties": {"color": color(BG), "transparency": lit(0)}}]}}
+        if p.drill:
+            pj["pageBinding"] = {"name": f"{p.name}Binding", "type": "Drillthrough", "parameters": []}
+            pj["visibility"] = "HiddenInViewMode"
+            pj["filterConfig"] = {"filters": [{"name": n, "field": f, "type": "Categorical", "howCreated": "Drillthrough"} for f, n in p.drill]}
+        w(D / "pages" / p.name / "page.json", pj)
         for v in p.visuals:
             w(D / "pages" / p.name / "visuals" / v["name"] / "visual.json", v)

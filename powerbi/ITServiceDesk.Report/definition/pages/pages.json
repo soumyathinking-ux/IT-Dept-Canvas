@@ -5,7 +5,8 @@
     "sla",
     "workload",
     "assets",
-    "governance"
+    "governance",
+    "ticketDetail"
   ],
   "activePageName": "overview"
 }
