@@ -120,28 +120,22 @@
                         "linearGradient2": {
                           "min": {
                             "color": {
-                              "expr": {
-                                "Literal": {
-                                  "Value": "'#FFFFFF'"
-                                }
+                              "Literal": {
+                                "Value": "'#FFFFFF'"
                               }
                             }
                           },
                           "max": {
                             "color": {
-                              "expr": {
-                                "Literal": {
-                                  "Value": "'#F6B2B2'"
-                                }
+                              "Literal": {
+                                "Value": "'#F6B2B2'"
                               }
                             }
                           },
                           "nullColoringStrategy": {
                             "strategy": {
-                              "expr": {
-                                "Literal": {
-                                  "Value": "'asZero'"
-                                }
+                              "Literal": {
+                                "Value": "'asZero'"
                               }
                             }
                           }

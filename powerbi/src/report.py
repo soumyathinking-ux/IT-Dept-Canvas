@@ -136,7 +136,7 @@ def pages():
     p.add("matrix", "pivotTable", 24, 472, 610, 232, roles={"Rows": [C("Category", "Category")], "Columns": [C("Priority", "Priority")], "Values": [M("Open Tickets")]},
           objects={"columnHeaders": [{"properties": {"fontColor": color("#FFFFFF"), "backColor": color(NAVY)}}],
                    "values": [{"properties": {"backColor": {"solid": {"color": {"expr": {"FillRule": {"Input": M("Open Tickets"),
-                       "FillRule": {"linearGradient2": {"min": {"color": lit("#FFFFFF")}, "max": {"color": lit("#F6B2B2")}, "nullColoringStrategy": {"strategy": lit("asZero")}}}}}}}}},
+                       "FillRule": {"linearGradient2": {"min": {"color": lit("#FFFFFF")["expr"]}, "max": {"color": lit("#F6B2B2")["expr"]}, "nullColoringStrategy": {"strategy": lit("asZero")["expr"]}}}}}}}}},
                                 "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": "_Measures.Open Tickets"}}]},
           vco=container("Open tickets: category x priority", subtitle="Darker cells need attention first"))
     p.add("breach", "tableEx", 646, 472, 610, 232,
