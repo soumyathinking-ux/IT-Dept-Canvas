@@ -34,7 +34,52 @@
   "pageBinding": {
     "name": "ticketDetailBinding",
     "type": "Drillthrough",
-    "parameters": []
+    "referenceScope": "Default",
+    "acceptsFilterContext": "Default",
+    "parameters": [
+      {
+        "name": "dtCategoryParam",
+        "boundFilter": "dtCategory",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Category"
+              }
+            },
+            "Property": "Category"
+          }
+        }
+      },
+      {
+        "name": "dtPriorityParam",
+        "boundFilter": "dtPriority",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Priority"
+              }
+            },
+            "Property": "Priority"
+          }
+        }
+      },
+      {
+        "name": "dtOwnerParam",
+        "boundFilter": "dtOwner",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tickets"
+              }
+            },
+            "Property": "Owner"
+          }
+        }
+      }
+    ]
   },
   "visibility": "HiddenInViewMode",
   "filterConfig": {

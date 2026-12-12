@@ -247,7 +247,8 @@ def build(root: Path):
               "displayOption": "FitToPage", "height": 720, "width": 1280,
               "objects": {"background": [{"properties": {"color": color(BG), "transparency": lit(0)}}]}}
         if p.drill:
-            pj["pageBinding"] = {"name": f"{p.name}Binding", "type": "Drillthrough", "parameters": []}
+            pj["pageBinding"] = {"name": f"{p.name}Binding", "type": "Drillthrough", "referenceScope": "Default", "acceptsFilterContext": "Default",
+                                 "parameters": [{"name": f"{n}Param", "boundFilter": n, "fieldExpr": f} for f, n in p.drill]}
             pj["visibility"] = "HiddenInViewMode"
             pj["filterConfig"] = {"filters": [{"name": n, "field": f, "type": "Categorical", "howCreated": "Drillthrough"} for f, n in p.drill]}
         w(D / "pages" / p.name / "page.json", pj)
