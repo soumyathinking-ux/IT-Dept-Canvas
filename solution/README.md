@@ -15,6 +15,10 @@ On import you set:
 
 The canvas app's own tables, the model-driven app and the Power BI report are created from their folders (see the main README).
 
+## Full solution export
+
+`ITServiceDeskPortal.zip` is an unmanaged export of the whole `ITServiceDeskPortal` solution as it stands in the development environment: the tables, the IT Service Desk Console model-driven app (forms, views, charts, dashboard, security roles, the IT Ticket Lifecycle process flow and its 7 business rules), the canvas app, the flows, the environment variable definitions and the admin agent. It holds no data records and no environment variable values: each import sets those and picks its connections. It holds everything in the three packages above as well; it has not been through an import yet.
+
 ## Managed package for customers
 
 When everything is imported and working, export the whole solution as **managed** and give customers only that zip:

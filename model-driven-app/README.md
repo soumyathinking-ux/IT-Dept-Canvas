@@ -91,7 +91,22 @@ node "$PLUGIN/scripts/build-model-app.js" --env https://orgfc716184.crm.dynamics
 
 The build is idempotent: existing tables and columns are reused, and the new table, columns, forms, views, charts, rules, process flow, dashboard, roles and app are added to the `ITServiceDeskPortal` solution, so the next managed export carries the app with everything else.
 
-Business rules need an environment that allows them; the builder skips them with a warning (and builds the rest) where it doesn't.
+### Business rules where the builder can't create them
+
+The builder writes business rules only through the `CreateProcessWithWfomJson` Web API action. Some environments don't declare that action in their `$metadata`; there the call fails with HTTP 400 `0x80040216` ("An unexpected error occurred"), and the builder skips all 7 rules with a warning and builds everything else. `orgfc716184` is one of them.
+
+[`create-business-rules.js`](create-business-rules.js) creates the same 7 rules from `app-spec.json` another way: as classic business-rule workflows (category 2) written in workflow XAML, the format the environment's own working rules are stored in. Each rule is added to the `ITServiceDeskPortal` solution and activated, and Dataverse compiles the form script on activation. Rules that already exist are skipped, so it is safe to re-run. It handles what this spec uses: one condition per rule (`Equals` or `DoesNotEqual`), and set-required, lock and show/hide actions.
+
+[`test-rules.js`](test-rules.js) runs each activated rule's compiled script against a mock form, with the condition met and not met (13 checks).
+
+```powershell
+$env:DV_ORG = "https://orgfc716184.crm.dynamics.com"
+$env:DV_TOKEN = az account get-access-token --resource $env:DV_ORG --query accessToken -o tsv
+node create-business-rules.js app-spec.json        # add --dry to preview
+node test-rules.js
+```
+
+The rules were also checked on the live forms (Ticket (Service Desk), IT Service (Status), Knowledge Article (Editor)), without saving records. As in the spec, a rule has no "otherwise" branch: an action stays applied until the form reloads, except the hold-reason pair, which undo each other. A rule only runs on forms that hold all of its fields; the tables' default "Information" forms hold none of them.
 
 ## Design notes
 
