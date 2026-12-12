@@ -45,7 +45,7 @@ beginDialog:
       id: confirmChange
       alwaysPrompt: true
       variable: init:Topic.Confirmed
-      prompt: "=\"Retire \" & Topic.Target & \"? It stays in Dataverse as Retired and leaves the portal. Nothing is deleted.\""
+      prompt: "Retire {Topic.Target}? It stays in Dataverse as Retired and leaves the portal. Nothing is deleted."
       entity: BooleanPrebuiltEntity
 
     - kind: ConditionGroup

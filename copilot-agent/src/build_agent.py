@@ -34,6 +34,21 @@ def y(s):
     return json.dumps(s, ensure_ascii=False)
 
 
+def to_template(expr):
+    """Turn a ="a " & Topic.X & " b" formula into a message template: a {Topic.X} b.
+    Question prompts in Copilot Studio are message templates, so a formula would show as raw text."""
+    if not expr.startswith("="):
+        return expr
+    out = []
+    for part in expr[1:].split(" & "):
+        part = part.strip()
+        if part.startswith('"') and part.endswith('"'):
+            out.append(part[1:-1])
+        else:
+            out.append("{" + part + "}")
+    return "".join(out)
+
+
 def ind(text, n):
     return "\n".join(("  " * n + l) if l else l for l in text.split("\n"))
 
@@ -76,7 +91,7 @@ def confirm(summary_expr):
   id: confirmChange
   alwaysPrompt: true
   variable: init:Topic.Confirmed
-  prompt: {y(summary_expr)}
+  prompt: {y(to_template(summary_expr))}
   entity: BooleanPrebuiltEntity
 
 - kind: ConditionGroup
@@ -149,7 +164,7 @@ TOPICS = [
     change("Change ticket priority",
            ["change ticket priority", "set priority on a ticket", "make a ticket critical", "lower the priority of a ticket", "escalate a ticket"],
            "Changes the priority of one ticket and recalculates its SLA due time.",
-           "TicketPriority", "Which ticket number? For example TKT-0042.",
+           "TicketPriority", "Which ticket number? For example INC-001001.",
            "What should the priority be: Low, Medium, High or Critical?",
            '="Set " & Topic.Target & " to " & Topic.Value & " priority? Its SLA due time will be recalculated."'),
     change("Change ticket status",
@@ -271,6 +286,7 @@ HELP = topic("What can you do",
     - Devices: assign or return hardware
     - Settings: change SLA hours, auto-close days, lockout rules or the escalation contact
     - Summaries: open tickets, SLA breaches, workload or settings
+
     I check you're an IT Administrator, read every change back for a yes, and log it in the Audit Log."""],
     "Lists what the agent can do.")
 

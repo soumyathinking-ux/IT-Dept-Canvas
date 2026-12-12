@@ -22,4 +22,5 @@ beginDialog:
         - Devices: assign or return hardware
         - Settings: change SLA hours, auto-close days, lockout rules or the escalation contact
         - Summaries: open tickets, SLA breaches, workload or settings
+
         I check you're an IT Administrator, read every change back for a yes, and log it in the Audit Log.

@@ -39,7 +39,7 @@ beginDialog:
       id: askTarget
       alwaysPrompt: true
       variable: init:Topic.Target
-      prompt: "Which ticket number? For example TKT-0042."
+      prompt: "Which ticket number? For example INC-001001."
       entity: StringPrebuiltEntity
 
     - kind: Question
@@ -53,7 +53,7 @@ beginDialog:
       id: confirmChange
       alwaysPrompt: true
       variable: init:Topic.Confirmed
-      prompt: "=\"Set \" & Topic.Target & \" to \" & Topic.Value & \" priority? Its SLA due time will be recalculated.\""
+      prompt: "Set {Topic.Target} to {Topic.Value} priority? Its SLA due time will be recalculated."
       entity: BooleanPrebuiltEntity
 
     - kind: ConditionGroup

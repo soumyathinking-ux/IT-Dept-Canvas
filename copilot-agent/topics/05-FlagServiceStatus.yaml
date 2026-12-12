@@ -61,7 +61,7 @@ beginDialog:
       id: confirmChange
       alwaysPrompt: true
       variable: init:Topic.Confirmed
-      prompt: "=\"Set \" & Topic.Target & \" to \" & Topic.Value & \"? The portal banner updates within a minute.\""
+      prompt: "Set {Topic.Target} to {Topic.Value}? The portal banner updates within a minute."
       entity: BooleanPrebuiltEntity
 
     - kind: ConditionGroup

@@ -44,7 +44,7 @@ beginDialog:
       id: confirmChange
       alwaysPrompt: true
       variable: init:Topic.Confirmed
-      prompt: "=\"Publish the article \" & Topic.Target & \" to everyone in the portal?\""
+      prompt: "Publish the article {Topic.Target} to everyone in the portal?"
       entity: BooleanPrebuiltEntity
 
     - kind: ConditionGroup

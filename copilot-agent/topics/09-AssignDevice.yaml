@@ -52,7 +52,7 @@ beginDialog:
       id: confirmChange
       alwaysPrompt: true
       variable: init:Topic.Confirmed
-      prompt: "=\"Assign device \" & Topic.Target & \" to \" & Topic.Value & \"?\""
+      prompt: "Assign device {Topic.Target} to {Topic.Value}?"
       entity: BooleanPrebuiltEntity
 
     - kind: ConditionGroup

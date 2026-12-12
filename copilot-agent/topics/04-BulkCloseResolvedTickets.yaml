@@ -38,7 +38,7 @@ beginDialog:
       id: confirmChange
       alwaysPrompt: true
       variable: init:Topic.Confirmed
-      prompt: "=\"Close every ticket that is currently Resolved? Each one gets its own audit record.\""
+      prompt: "Close every ticket that is currently Resolved? Each one gets its own audit record."
       entity: BooleanPrebuiltEntity
 
     - kind: ConditionGroup

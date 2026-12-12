@@ -45,7 +45,7 @@ beginDialog:
       id: confirmChange
       alwaysPrompt: true
       variable: init:Topic.Confirmed
-      prompt: "=\"Mark device \" & Topic.Target & \" as returned and back in stock?\""
+      prompt: "Mark device {Topic.Target} as returned and back in stock?"
       entity: BooleanPrebuiltEntity
 
     - kind: ConditionGroup
