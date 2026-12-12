@@ -142,7 +142,7 @@ table("Tickets", [
     col("SLA Due On", "dateTime", "SLA Due On", fmt="dd mmm yyyy hh:nn"),
     col("Created Date", "dateTime", expr="DATEVALUE(Tickets[Created On])", fmt="dd mmm yyyy", hidden=True),
     col("SLA Due Date", "dateTime", expr="IF(NOT ISBLANK(Tickets[SLA Due On]), DATEVALUE(Tickets[SLA Due On]))", fmt="dd mmm yyyy", hidden=True),
-    col("Is Done", "boolean", expr='RELATED(Status[Stage]) = "Done"', folder="Flags"),
+    col("Is Done", "boolean", expr='RELATED(\'Status\'[Stage]) = "Done"', folder="Flags"),
     col("Resolved On", "dateTime", expr="IF(Tickets[Is Done], Tickets[Last Updated On])", fmt="dd mmm yyyy hh:nn"),
     col("Resolved Date", "dateTime", expr="IF(Tickets[Is Done], DATEVALUE(Tickets[Last Updated On]))", fmt="dd mmm yyyy", hidden=True),
     col("Resolution Hours", "double", expr="IF(Tickets[Is Done], DATEDIFF(Tickets[Created On], Tickets[Resolved On], MINUTE) / 60.0)", fmt="#,0.0", summ="none"),
@@ -238,8 +238,8 @@ M = []
 def m(n, e, f=None, folder=None, d=None): M.append(meas(n, e, f, folder, d))
 F1, F2, F3, F4, F5, F6 = "1 Volume", "2 SLA", "3 Speed", "4 Trend", "5 Platform", "6 Formatting"
 m("Tickets", "COUNTROWS(Tickets)", "#,0", F1, "Tickets created in the filter context.")
-m("Open Tickets", 'CALCULATE([Tickets], Status[Stage] = "Open")', "#,0", F1)
-m("Resolved Tickets", 'CALCULATE([Tickets], Status[Stage] = "Done")', "#,0", F1)
+m("Open Tickets", 'CALCULATE([Tickets], \'Status\'[Stage] = "Open")', "#,0", F1)
+m("Resolved Tickets", 'CALCULATE([Tickets], \'Status\'[Stage] = "Done")', "#,0", F1)
 m("Critical Open", 'CALCULATE([Open Tickets], Priority[Priority] = "Critical")', "#,0", F1)
 m("Critical Share %", 'DIVIDE(CALCULATE([Tickets], Priority[Priority] IN {"Critical", "High"}), [Tickets])', "0.0%", F1, "Share of tickets raised as High or Critical.")
 m("Open Breached", 'CALCULATE([Open Tickets], Tickets[Is Breached] = TRUE())', "#,0", F2, "Open tickets already past their SLA due time.")

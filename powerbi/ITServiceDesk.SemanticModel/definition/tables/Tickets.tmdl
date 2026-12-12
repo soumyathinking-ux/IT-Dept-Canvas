@@ -114,7 +114,7 @@ table Tickets
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Is Done' = RELATED(Status[Stage]) = "Done"
+	column 'Is Done' = RELATED('Status'[Stage]) = "Done"
 		dataType: boolean
 		displayFolder: Flags
 		lineageTag: e769ce97-20d6-5d46-9232-0aefe9837a4f

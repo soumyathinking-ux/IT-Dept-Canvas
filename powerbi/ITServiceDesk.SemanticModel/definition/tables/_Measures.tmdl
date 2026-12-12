@@ -7,12 +7,12 @@ table _Measures
 		displayFolder: 1 Volume
 		lineageTag: a7611795-a4f5-5a41-8b01-62d6a4458109
 
-	measure 'Open Tickets' = CALCULATE([Tickets], Status[Stage] = "Open")
+	measure 'Open Tickets' = CALCULATE([Tickets], 'Status'[Stage] = "Open")
 		formatString: #,0
 		displayFolder: 1 Volume
 		lineageTag: e6d44c9f-e85b-5a30-a3cd-48a5c665bebc
 
-	measure 'Resolved Tickets' = CALCULATE([Tickets], Status[Stage] = "Done")
+	measure 'Resolved Tickets' = CALCULATE([Tickets], 'Status'[Stage] = "Done")
 		formatString: #,0
 		displayFolder: 1 Volume
 		lineageTag: 9791a5b9-a9d2-5213-bdfe-3ab6707ea209
