@@ -4,8 +4,16 @@ Screens:
       Fill: =nfColorPage
       LoadingSpinnerColor: =nfColorSky
       OnVisible: |-
-        =UpdateContext({locS1Relayout: true})
+        =UpdateContext({locS1Relayout: true, locS1Nudges: 0})
     Children:
+      - Timer1:
+          Control: Timer
+          Properties:
+            AutoStart: =true
+            Duration: =300
+            OnTimerEnd: =UpdateContext({locS1Relayout: !locS1Relayout, locS1Nudges: locS1Nudges + 1})
+            Repeat: =locS1Nudges < 8
+            Visible: =false
       - conS1Root:
           Control: GroupContainer
           Variant: AutoLayout
