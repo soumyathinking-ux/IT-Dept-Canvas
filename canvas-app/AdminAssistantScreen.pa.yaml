@@ -1,0 +1,613 @@
+Screens:
+  AdminAssistantScreen:
+    Properties:
+      Fill: =nfColorPage
+      LoadingSpinner: =LoadingSpinner.Data
+      LoadingSpinnerColor: =nfColorSky
+      OnVisible: |-
+        =If(IsBlank(gblPortalUser), Navigate(LoginScreen, ScreenTransition.None),
+          !nfIsItAdmin, Navigate(AccessDeniedScreen, ScreenTransition.None))
+    Children:
+      - conBotRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfColorPage
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conBotHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =116
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                Children:
+                  - conBotTopBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfColorNavy
+                        FillPortions: =0
+                        Height: =64
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =If(App.Width >= 960, 40, 16)
+                        PaddingRight: =If(App.Width >= 960, 40, 16)
+                      Children:
+                        - conBotBrand:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - conBotLogoTile:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfColorSky
+                                    FillPortions: =0
+                                    Height: =40
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    Width: =40
+                                  Children:
+                                    - icoBotLogo:
+                                        Control: ModernIcon
+                                        Properties:
+                                          AccessibleLabel: ="IT Service Desk logo"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =24
+                                          Icon: ="Toolbox"
+                                          IconColor: =RGBA(255, 255, 255, 1)
+                                          Width: =24
+                              - txtBotBrand:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="IT Service Desk"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =30
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =19
+                                    Text: ="IT Service Desk"
+                                    Visible: =App.Width >= 480
+                                    Width: =180
+                                    Wrap: =false
+                        - conBotUserArea:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(App.Width >= 760, 220 + 12, 0) + If(App.Width >= 480, 120, 44))
+                            Children:
+                              - avtBotUser:
+                                  Control: ModernAvatar
+                                  Properties:
+                                    AccessibleLabel: ="Profile photo of " & User().FullName
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Badge: =PresenceBadge.None
+                                    Height: =36
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =36
+                                    Name: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Shape: =AvatarShape.Circular
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =36
+                              - txtBotUserName:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Align: =Align.Right
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Visible: =!IsBlank(gblPortalUser) && App.Width >= 760
+                                    Width: =220
+                                    Wrap: =false
+                              - btnBotSignOut:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Sign out of the IT portal"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =nfColorSkyLight
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Icon: ="ArrowExit"
+                                    OnSelect: |-
+                                      =Set(gblPortalUser, Blank());
+                                      Set(gblDenyReason, Blank());
+                                      Set(gblLastSignIn, Blank());
+                                      Set(gblTicketPrefill, Blank());
+                                      Set(gblFocusTicketNumber, Blank());
+                                      Set(gblKbFocusArticle, Blank());
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: =If(App.Width >= 480, "Sign out", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 480, 120, 44)
+                              - btnBotSignIn:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Go to the sign-in page"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: ="Sign in"
+                                    Visible: =IsBlank(gblPortalUser)
+                                    Width: =112
+                  - conBotNavBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfColorNavy2
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =If(App.Width >= 960, 40, 16)
+                        PaddingRight: =If(App.Width >= 960, 40, 16)
+                      Children:
+                        - conBotNavLinks:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =4
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - btnBotNavHome:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Home"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Home")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Home", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 88, 44)
+                              - btnBotNavMyTickets:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="My Tickets"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "TextBulletListSquare")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "My Tickets", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 112, 44)
+                              - btnBotNavKb:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Knowledge Base"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Library")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Knowledge Base", "")
+                                    Width: =If(App.Width >= 960, 136, 44)
+                              - btnBotNavStatus:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Service Status"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "PulseSquare")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Service Status", "")
+                                    Width: =If(App.Width >= 960, 132, 44)
+                              - btnBotNavDevices:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="My Devices"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Laptop")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "My Devices", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 116, 44)
+                              - btnBotNavAdmin:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Admin Assistant (current page)"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Bot")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(AdminAssistantScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Admin Assistant", "")
+                                    Visible: =nfIsItAdmin
+                                    Width: =If(App.Width >= 960, 148, 44)
+                        - btnBotNavNewTicket:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="New ticket"
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =nfColorSkyLight
+                              Color: =RGBA(255, 255, 255, 1)
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Icon: ="Add"
+                              OnSelect: |-
+                                =Set(gblTicketPrefill, Blank());
+                                Navigate(NewTicketScreen, ScreenTransition.None)
+                              Text: =If(App.Width >= 960, "New ticket", "")
+                              Visible: =!IsBlank(gblPortalUser)
+                              Width: =If(App.Width >= 960, 132, 44)
+            - conBotBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =Max(conBotContent.Height + 56, AdminAssistantScreen.Height - 172)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =32
+                  PaddingTop: =24
+                Children:
+                  - conBotContent:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =htmBotHero.Height + 24 + conBotCard.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =24
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Visible: =nfIsItAdmin
+                        Width: =Min(1000, App.Width - 2 * If(App.Width >= 960, 40, 16))
+                      Children:
+                        - htmBotHero:
+                            Control: HtmlViewer
+                            Properties:
+                              AutoHeight: =true
+                              Fill: =RGBA(0, 0, 0, 0)
+                              HtmlText: |-
+                                =With({wide: App.Width >= 760},
+                                  "<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
+                                    "box-sizing:border-box;width:100%;margin:0;padding:" & If(wide, "32px", "20px") & ";"">" &
+                                    "<div style=""" & nfCssEyebrow & """>Administrators only</div>" &
+                                    "<h1 style=""" & nfCssHeadline & If(wide, "", "font-size:26px;line-height:34px;") & "margin:8px 0 0 0;"">Admin assistant</h1>" &
+                                    "<p style=""" & nfCssHeroBody & "margin:8px 0 0 0;max-width:680px;"">" &
+                                      "Chat with the IT Admin Agent about the service desk. Ask for open tickets, SLA breaches, team workload or portal settings, or ask it to change a ticket, a service status or a setting. " &
+                                      "Every change asks you to confirm first and is written to the audit log.</p>" &
+                                  "</div>")
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                        - conBotCard:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =nfColorBorder
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.Light
+                              Fill: =nfColorSurface
+                              FillPortions: =0
+                              Height: =If(App.Width >= 760, 24, 16) * 2 + htmBotConversation.Height + 12 + conBotChips.Height + 12 + conBotComposer.Height + 8 + txtBotNote.Height
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =12
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =If(App.Width >= 760, 24, 16)
+                              PaddingLeft: =If(App.Width >= 760, 24, 16)
+                              PaddingRight: =If(App.Width >= 760, 24, 16)
+                              PaddingTop: =If(App.Width >= 760, 24, 16)
+                              RadiusBottomLeft: =nfRadiusCard
+                              RadiusBottomRight: =nfRadiusCard
+                              RadiusTopLeft: =nfRadiusCard
+                              RadiusTopRight: =nfRadiusCard
+                            Children:
+                              - htmBotConversation:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    AutoHeight: =true
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    HtmlText: |-
+                                      =With({wide: App.Width >= 760},
+                                        "<div style=""" & nfCssFont & "box-sizing:border-box;width:100%;margin:0;"">" &
+                                        If(IsEmpty(colAgentChat),
+                                          "<div style=""text-align:center;color:#475569;font-size:15px;line-height:22px;padding:24px 8px;background:#F1F5F9;border-radius:12px;"">" &
+                                            "<div style=""font-size:17px;font-weight:600;color:#0F172A;margin-bottom:6px;"">How can I help today?</div>" &
+                                            "Pick a suggestion below or type a request, for example <b>show SLA breaches</b> or <b>set INC-001001 to High priority</b>.</div>",
+                                          Concat(colAgentChat,
+                                            With({b: Substitute(Substitute(Substitute(Substitute(Body, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), Char(10), "<br>"), me: Role = "user", err: Role = "error"},
+                                              "<div style=""text-align:" & If(me, "right", "left") & ";margin:0 0 12px 0;"">" &
+                                                "<div style=""display:inline-block;text-align:left;box-sizing:border-box;max-width:" & If(wide, "75%", "90%") & ";padding:10px 14px;border-radius:14px;font-size:15px;line-height:22px;" &
+                                                  If(me, "background:#2563EB;color:#FFFFFF;", err, "background:#FEE2E2;color:#B91C1C;", "background:#F1F5F9;color:#0F172A;") & """>" &
+                                                  "<div style=""font-size:12px;font-weight:600;margin:0 0 4px 0;" & If(me, "color:#DBEAFE;", "color:#475569;") & """>" &
+                                                    If(me, "You", err, "Couldn't reach the assistant", "IT Admin Assistant") & " · " & Text(At, "h:mm AM/PM") & "</div>" &
+                                                  b & "</div></div>"))) &
+                                        If(locBotBusy, "<div style=""color:#475569;font-size:13px;font-style:italic;margin:4px 0 0 0;"">The assistant is working on it…</div>", "") &
+                                        "</div>")
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                              - conBotChips:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =If(App.Width >= 640, 40, 88)
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    LayoutWrap: =true
+                                  Children:
+                                    - btnBotChipHelp:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Ask what the assistant can do"
+                                          Appearance: =ButtonAppearance.Outline
+                                          DisplayMode: =If(locBotBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          Height: =40
+                                          OnSelect: |-
+                                            =UpdateContext({locBotQueued: "What can you do?"});
+                                            Select(btnBotSend)
+                                          Text: ="What can you do?"
+                                          Width: =148
+                                    - btnBotChipOpen:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Ask for open tickets"
+                                          Appearance: =ButtonAppearance.Outline
+                                          DisplayMode: =If(locBotBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          Height: =40
+                                          OnSelect: |-
+                                            =UpdateContext({locBotQueued: "Show open tickets"});
+                                            Select(btnBotSend)
+                                          Text: ="Open tickets"
+                                          Width: =124
+                                    - btnBotChipSla:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Ask for SLA breaches"
+                                          Appearance: =ButtonAppearance.Outline
+                                          DisplayMode: =If(locBotBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          Height: =40
+                                          OnSelect: |-
+                                            =UpdateContext({locBotQueued: "Show SLA breaches"});
+                                            Select(btnBotSend)
+                                          Text: ="SLA breaches"
+                                          Width: =128
+                                    - btnBotChipWorkload:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Ask for team workload"
+                                          Appearance: =ButtonAppearance.Outline
+                                          DisplayMode: =If(locBotBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          Height: =40
+                                          OnSelect: |-
+                                            =UpdateContext({locBotQueued: "Show team workload"});
+                                            Select(btnBotSend)
+                                          Text: ="Team workload"
+                                          Width: =136
+                              - conBotComposer:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - inpBotMessage:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Message to the IT Admin Agent"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          DisplayMode: =If(locBotBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          FillPortions: =1
+                                          Height: =44
+                                          LayoutMinWidth: =0
+                                          MaxLength: =500
+                                          Placeholder: ="Ask the assistant…"
+                                          TriggerOutput: =TriggerOutput.Keypress
+                                    - btnBotSend:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Send message"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BasePaletteColor: =nfColorSky
+                                          DisplayMode: =If(locBotBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Icon: ="Send"
+                                          Layout: =If(App.Width >= 640, ButtonLayout.IconBefore, ButtonLayout.IconOnly)
+                                          OnSelect: |-
+                                            =With({msg: Trim(Coalesce(locBotQueued, inpBotMessage.Text))},
+                                              If(!IsBlank(msg) && nfIsItAdmin,
+                                                Collect(colAgentChat, {Role: "user", Body: msg, At: Now()});
+                                                Reset(inpBotMessage);
+                                                UpdateContext({locBotBusy: true, locBotQueued: Blank()});
+                                                IfError(
+                                                  With({r: MicrosoftCopilotStudio.ExecuteCopilotAsyncV2("itd_itAdminAgent", {message: msg, notificationUrl: "https://notificationurlplaceholder", 'x-ms-conversation-id': gblAgentConvId})},
+                                                    Set(gblAgentConvId, Coalesce(r.conversationId, gblAgentConvId));
+                                                    Collect(colAgentChat, {Role: "agent", Body: Coalesce(Concat(r.responses, Value, Char(10) & Char(10)), r.lastResponse, "The assistant didn't send a reply. Try asking again."), At: Now()})
+                                                  ),
+                                                  Collect(colAgentChat, {Role: "error", Body: "Something went wrong talking to the assistant: " & FirstError.Message, At: Now()})
+                                                );
+                                                UpdateContext({locBotBusy: false})
+                                              )
+                                            );
+                                            UpdateContext({locBotQueued: Blank()})
+                                          Text: =If(App.Width >= 640, "Send", "")
+                                          Width: =If(App.Width >= 640, 96, 44)
+                                    - btnBotNewChat:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Start a new conversation"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: =ButtonAppearance.Outline
+                                          DisplayMode: =If(locBotBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          Height: =44
+                                          Icon: ="ChatAdd"
+                                          Layout: =If(App.Width >= 640, ButtonLayout.IconBefore, ButtonLayout.IconOnly)
+                                          OnSelect: |-
+                                            =Clear(colAgentChat);
+                                            Set(gblAgentConvId, Blank());
+                                            Reset(inpBotMessage)
+                                          Text: =If(App.Width >= 640, "New chat", "")
+                                          Width: =If(App.Width >= 640, 112, 44)
+                              - txtBotNote:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    Color: =nfColorMuted
+                                    Height: =If(App.Width >= 640, 20, 40)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Only IT administrators can use this page. The agent checks your role again on every request."
+            - conBotFooter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(App.Width >= 960, 40, 16)
+                  PaddingRight: =If(App.Width >= 960, 40, 16)
+                Children:
+                  - txtBotCopyright:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
+                        FillPortions: =1
+                        Height: =20
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Wrap: =false
+                  - txtBotFooterContact:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Align: =Align.Right
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
+                        Height: =20
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: |-
+                          =If(IsBlank(nfPrimaryContact), "",
+                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
+                        Visible: =App.Width >= 760 && !IsBlank(nfPrimaryContact)
+                        Width: =380
+                        Wrap: =false
