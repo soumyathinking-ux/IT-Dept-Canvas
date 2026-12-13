@@ -122,6 +122,7 @@ A Power BI-style dashboard that every signed-in user can open from the *Dashboar
 - **Real charts, no native chart controls.** Every chart is an SVG drawn by formulas and shown in an Image control, with axes, gridlines, data labels and legends: a combo chart (opened columns with a resolved line), donuts for status and device fleet, clustered columns for priority, a gauge plus a met or breached bar for SLA, and horizontal bars for categories and knowledge. KPI tiles, the hero and the service health list are HTML cards.
 - **Periods.** 7, 30 and 90 days by day or week, and 12 months by calendar month. Each KPI shows the change against the previous period of the same length.
 - **Phones.** The charts stack in one column and the KPI tiles go two to a row. The page menu turns into icons that size themselves to the screen width, so every page stays in reach on a phone.
+- **Sample tickets.** The development environment holds 220 sample tickets spread over the last 12 months, all eight categories, four priorities and five statuses, with fictional requesters at `example.com`. They come from [`dataverse/sample-data/sample-tickets.js`](dataverse/sample-data/sample-tickets.js), which explains how to load them (with the triage flow turned off so no mail goes out) and how to find or remove them.
 
 ## Data model
 
