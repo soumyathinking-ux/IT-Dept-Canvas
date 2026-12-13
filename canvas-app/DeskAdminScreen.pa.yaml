@@ -767,14 +767,14 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Portal users"
                                     FillPortions: =0
-                                    Height: =Min(50, CountRows(Filter(colAdmUsers, IsBlank(Trim(inpDadUserSearch.Text)) || Trim(inpDadUserSearch.Text) in 'Full Name' || Trim(inpDadUserSearch.Text) in Email || Trim(inpDadUserSearch.Text) in Department))) * ((If(App.Width >= 640, 92, 110)) + 6) + 6
+                                    Height: =Min(50, CountRows(Filter(colAdmUsers, IsBlank(Trim(inpDadUserSearch.Text)) || Trim(inpDadUserSearch.Text) in 'Full Name' || Trim(inpDadUserSearch.Text) in Email || Trim(inpDadUserSearch.Text) in Department))) * ((If(App.Width >= 640, 92, 144)) + 6) + 6
                                     Items: =Filter(colAdmUsers, IsBlank(Trim(inpDadUserSearch.Text)) || Trim(inpDadUserSearch.Text) in 'Full Name' || Trim(inpDadUserSearch.Text) in Email || Trim(inpDadUserSearch.Text) in Department)
                                     OnSelect: |-
                                       =UpdateContext({locAdmUser: galDadUsers.Selected, locAdmRole: galDadUsers.Selected.'Portal Role', locAdmAccess: galDadUsers.Selected.'Access Status'})
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =(If(App.Width >= 640, 92, 110))
+                                    TemplateSize: =(If(App.Width >= 640, 92, 144))
                                   Children:
                                     - conDadUserRow:
                                         Control: GroupContainer
@@ -817,12 +817,13 @@ Screens:
                                                     Properties:
                                                       DropShadow: =DropShadow.None
                                                       FillPortions: =0
-                                                      Height: =26
+                                                      Height: =If(App.Width >= 640, 26, 60)
                                                       LayoutAlignItems: =LayoutAlignItems.Center
                                                       LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =8
                                                       LayoutMinHeight: =0
                                                       LayoutMinWidth: =0
+                                                      LayoutWrap: =App.Width < 640
                                                     Children:
                                                       - txtDadUserFullName:
                                                           Control: ModernText
@@ -833,7 +834,7 @@ Screens:
                                                             FillPortions: =1
                                                             FontWeight: =FontWeight.Semibold
                                                             Height: =22
-                                                            LayoutMinWidth: =0
+                                                            LayoutMinWidth: =If(App.Width >= 640, 0, Parent.Width)
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
@@ -1145,14 +1146,14 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="IT services"
                                     FillPortions: =0
-                                    Height: =CountRows(colAdmServices) * (92 + 6) + 6
+                                    Height: =CountRows(colAdmServices) * ((If(App.Width >= 640, 92, 126)) + 6) + 6
                                     Items: =colAdmServices
                                     OnSelect: |-
                                       =UpdateContext({locAdmSvc: galDadSvcs.Selected, locAdmState: galDadSvcs.Selected.'Service State', locAdmSvcTry: false})
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =92
+                                    TemplateSize: =(If(App.Width >= 640, 92, 126))
                                   Children:
                                     - conDadSvcRow:
                                         Control: GroupContainer
@@ -1195,12 +1196,13 @@ Screens:
                                                     Properties:
                                                       DropShadow: =DropShadow.None
                                                       FillPortions: =0
-                                                      Height: =26
+                                                      Height: =If(App.Width >= 640, 26, 60)
                                                       LayoutAlignItems: =LayoutAlignItems.Center
                                                       LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =8
                                                       LayoutMinHeight: =0
                                                       LayoutMinWidth: =0
+                                                      LayoutWrap: =App.Width < 640
                                                     Children:
                                                       - txtDadSvcName:
                                                           Control: ModernText
@@ -1211,7 +1213,7 @@ Screens:
                                                             FillPortions: =1
                                                             FontWeight: =FontWeight.Semibold
                                                             Height: =22
-                                                            LayoutMinWidth: =0
+                                                            LayoutMinWidth: =If(App.Width >= 640, 0, Parent.Width)
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
@@ -1591,14 +1593,14 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Knowledge articles"
                                     FillPortions: =0
-                                    Height: =Min(50, CountRows(Filter(colAdmKb, IsBlank(Trim(inpDadKbSearch.Text)) || Trim(inpDadKbSearch.Text) in Title))) * (74 + 6) + 6
+                                    Height: =Min(50, CountRows(Filter(colAdmKb, IsBlank(Trim(inpDadKbSearch.Text)) || Trim(inpDadKbSearch.Text) in Title))) * ((If(App.Width >= 640, 74, 108)) + 6) + 6
                                     Items: =Filter(colAdmKb, IsBlank(Trim(inpDadKbSearch.Text)) || Trim(inpDadKbSearch.Text) in Title)
                                     OnSelect: |-
                                       =UpdateContext({locAdmKb: galDadKb.Selected, locAdmPub: galDadKb.Selected.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, locAdmReview: galDadKb.Selected.'Review Due On', locAdmKbTry: false})
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =74
+                                    TemplateSize: =(If(App.Width >= 640, 74, 108))
                                   Children:
                                     - conDadKbRow:
                                         Control: GroupContainer
@@ -1641,12 +1643,13 @@ Screens:
                                                     Properties:
                                                       DropShadow: =DropShadow.None
                                                       FillPortions: =0
-                                                      Height: =26
+                                                      Height: =If(App.Width >= 640, 26, 60)
                                                       LayoutAlignItems: =LayoutAlignItems.Center
                                                       LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =8
                                                       LayoutMinHeight: =0
                                                       LayoutMinWidth: =0
+                                                      LayoutWrap: =App.Width < 640
                                                     Children:
                                                       - txtDadKbTitle:
                                                           Control: ModernText
@@ -1657,7 +1660,7 @@ Screens:
                                                             FillPortions: =1
                                                             FontWeight: =FontWeight.Semibold
                                                             Height: =22
-                                                            LayoutMinWidth: =0
+                                                            LayoutMinWidth: =If(App.Width >= 640, 0, Parent.Width)
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
@@ -2071,12 +2074,12 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Audit log entries, newest first"
                                     FillPortions: =0
-                                    Height: =Min(100, CountRows(Filter(colAdmAudit, IsBlank(Trim(inpDadAuditSearch.Text)) || Trim(inpDadAuditSearch.Text) in Summary || Trim(inpDadAuditSearch.Text) in Action || Trim(inpDadAuditSearch.Text) in Source))) * ((If(App.Width >= 640, 108, 126)) + 6) + 6
+                                    Height: =Min(100, CountRows(Filter(colAdmAudit, IsBlank(Trim(inpDadAuditSearch.Text)) || Trim(inpDadAuditSearch.Text) in Summary || Trim(inpDadAuditSearch.Text) in Action || Trim(inpDadAuditSearch.Text) in Source))) * ((If(App.Width >= 640, 108, 160)) + 6) + 6
                                     Items: =Filter(colAdmAudit, IsBlank(Trim(inpDadAuditSearch.Text)) || Trim(inpDadAuditSearch.Text) in Summary || Trim(inpDadAuditSearch.Text) in Action || Trim(inpDadAuditSearch.Text) in Source)
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =(If(App.Width >= 640, 108, 126))
+                                    TemplateSize: =(If(App.Width >= 640, 108, 160))
                                   Children:
                                     - conDadAuditRow:
                                         Control: GroupContainer
@@ -2106,12 +2109,13 @@ Screens:
                                               Properties:
                                                 DropShadow: =DropShadow.None
                                                 FillPortions: =0
-                                                Height: =26
+                                                Height: =If(App.Width >= 640, 26, 60)
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutGap: =8
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
+                                                LayoutWrap: =App.Width < 640
                                               Children:
                                                 - txtDadAuditAction:
                                                     Control: ModernText
@@ -2122,7 +2126,7 @@ Screens:
                                                       FillPortions: =1
                                                       FontWeight: =FontWeight.Semibold
                                                       Height: =22
-                                                      LayoutMinWidth: =0
+                                                      LayoutMinWidth: =If(App.Width >= 640, 0, Parent.Width)
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
@@ -2242,12 +2246,12 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Portal sign-in attempts, newest first"
                                     FillPortions: =0
-                                    Height: =Min(100, CountRows(Filter(colAdmSignIns, IsBlank(Trim(inpDadSignInSearch.Text)) || Trim(inpDadSignInSearch.Text) in Email || Trim(inpDadSignInSearch.Text) in Reason))) * ((If(App.Width >= 640, 86, 104)) + 6) + 6
+                                    Height: =Min(100, CountRows(Filter(colAdmSignIns, IsBlank(Trim(inpDadSignInSearch.Text)) || Trim(inpDadSignInSearch.Text) in Email || Trim(inpDadSignInSearch.Text) in Reason))) * ((If(App.Width >= 640, 86, 138)) + 6) + 6
                                     Items: =Filter(colAdmSignIns, IsBlank(Trim(inpDadSignInSearch.Text)) || Trim(inpDadSignInSearch.Text) in Email || Trim(inpDadSignInSearch.Text) in Reason)
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =(If(App.Width >= 640, 86, 104))
+                                    TemplateSize: =(If(App.Width >= 640, 86, 138))
                                   Children:
                                     - conDadSignInRow:
                                         Control: GroupContainer
@@ -2277,12 +2281,13 @@ Screens:
                                               Properties:
                                                 DropShadow: =DropShadow.None
                                                 FillPortions: =0
-                                                Height: =26
+                                                Height: =If(App.Width >= 640, 26, 60)
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutGap: =8
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
+                                                LayoutWrap: =App.Width < 640
                                               Children:
                                                 - txtDadSignInEmail:
                                                     Control: ModernText
@@ -2293,7 +2298,7 @@ Screens:
                                                       FillPortions: =1
                                                       FontWeight: =FontWeight.Semibold
                                                       Height: =22
-                                                      LayoutMinWidth: =0
+                                                      LayoutMinWidth: =If(App.Width >= 640, 0, Parent.Width)
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0

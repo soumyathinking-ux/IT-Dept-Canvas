@@ -686,13 +686,13 @@ Screens:
                                         Properties:
                                           AccessibleLabel: ="Tickets that need attention"
                                           FillPortions: =0
-                                          Height: =Min(6, CountRows(Filter(colDeskTickets, (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && !IsBlank('SLA Due On') && 'SLA Due On' < Now()) || (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = 'Priority (IT Tickets)'.Critical)))) * ((If(App.Width >= 640, 124, 142)) + 6) + 6
+                                          Height: =Min(6, CountRows(Filter(colDeskTickets, (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && !IsBlank('SLA Due On') && 'SLA Due On' < Now()) || (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = 'Priority (IT Tickets)'.Critical)))) * ((If(App.Width >= 640, 124, 176)) + 6) + 6
                                           Items: =FirstN(Sort(Filter(colDeskTickets, (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && !IsBlank('SLA Due On') && 'SLA Due On' < Now()) || (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = 'Priority (IT Tickets)'.Critical)), 'SLA Due On', SortOrder.Ascending), 6)
                                           OnSelect: =Set(gblDeskTicket, galDskAttention.Selected); Navigate(DeskTicketScreen, ScreenTransition.None)
                                           ShowScrollbar: =false
                                           TabIndex: =0
                                           TemplatePadding: =6
-                                          TemplateSize: =(If(App.Width >= 640, 124, 142))
+                                          TemplateSize: =(If(App.Width >= 640, 124, 176))
                                           Visible: =CountRows(Filter(colDeskTickets, (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && !IsBlank('SLA Due On') && 'SLA Due On' < Now()) || (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = 'Priority (IT Tickets)'.Critical))) > 0
                                         Children:
                                           - conDskAttRow:
@@ -736,12 +736,13 @@ Screens:
                                                           Properties:
                                                             DropShadow: =DropShadow.None
                                                             FillPortions: =0
-                                                            Height: =26
+                                                            Height: =If(App.Width >= 640, 26, 60)
                                                             LayoutAlignItems: =LayoutAlignItems.Center
                                                             LayoutDirection: =LayoutDirection.Horizontal
                                                             LayoutGap: =8
                                                             LayoutMinHeight: =0
                                                             LayoutMinWidth: =0
+                                                            LayoutWrap: =App.Width < 640
                                                           Children:
                                                             - txtDskAttNumber:
                                                                 Control: ModernText
@@ -992,7 +993,7 @@ Screens:
                                             "resolved", 'Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved,
                                             "closed", 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed,
                                             true)) &&
-                                          (IsBlank(q) || q in Title || q in 'Ticket Number' || q in 'Requester Name'))))) * ((If(App.Width >= 640, 124, 142)) + 6) + 6
+                                          (IsBlank(q) || q in Title || q in 'Ticket Number' || q in 'Requester Name'))))) * ((If(App.Width >= 640, 124, 176)) + 6) + 6
                                     Items: |-
                                       =With({q: Trim(inpDskSearch.Text)},
                                         Filter(colDeskTickets,
@@ -1010,7 +1011,7 @@ Screens:
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =(If(App.Width >= 640, 124, 142))
+                                    TemplateSize: =(If(App.Width >= 640, 124, 176))
                                     Visible: |-
                                       =CountRows(With({q: Trim(inpDskSearch.Text)},
                                         Filter(colDeskTickets,
@@ -1066,12 +1067,13 @@ Screens:
                                                     Properties:
                                                       DropShadow: =DropShadow.None
                                                       FillPortions: =0
-                                                      Height: =26
+                                                      Height: =If(App.Width >= 640, 26, 60)
                                                       LayoutAlignItems: =LayoutAlignItems.Center
                                                       LayoutDirection: =LayoutDirection.Horizontal
                                                       LayoutGap: =8
                                                       LayoutMinHeight: =0
                                                       LayoutMinWidth: =0
+                                                      LayoutWrap: =App.Width < 640
                                                     Children:
                                                       - txtDskQNumber:
                                                           Control: ModernText
