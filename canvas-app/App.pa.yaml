@@ -60,6 +60,7 @@ App:
       nfCssHeadline = "font-size:32px;line-height:40px;font-weight:700;color:#FFFFFF;margin:0;";
       nfCssHeroBody = "font-size:15px;line-height:22px;color:#E0E7FF;margin:0;";
       nfCssGlassChip = "display:inline-block;padding:8px 14px;margin:4px;border-radius:12px;background-color:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);color:#FFFFFF;font-size:13px;line-height:18px;";
+      nfIsDeskStaff = !IsBlank(gblPortalUser) && (gblPortalUser.'Portal Role' = 'Portal Role (IT Portal Users)'.'Service Desk Agent' || gblPortalUser.'Portal Role' = 'Portal Role (IT Portal Users)'.'IT Administrator');
       nfIsItAdmin = !IsBlank(gblPortalUser) && gblPortalUser.'Portal Role' = 'Portal Role (IT Portal Users)'.'IT Administrator';
     StartScreen: =LoginScreen
     Theme: =PowerAppsTheme

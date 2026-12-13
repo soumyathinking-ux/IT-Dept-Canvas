@@ -1,0 +1,14 @@
+- btnMyTNavDesk:
+    Control: ModernButton
+    Properties:
+      AccessibleLabel: ="Service Desk"
+      AlignInContainer: =AlignInContainer.Center
+      Appearance: =ButtonAppearance.Transparent
+      Color: =nfColorNavText
+      Height: =44
+      Icon: =If(App.Width >= 1200, "", "AppsList")
+      Layout: =If(App.Width >= 1200, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+      OnSelect: =Navigate(DeskScreen, ScreenTransition.None)
+      Text: =If(App.Width >= 1200, "Service Desk", "")
+      Visible: =nfIsDeskStaff
+      Width: =If(App.Width >= 1200, 124, 44)
