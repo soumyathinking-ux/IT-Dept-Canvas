@@ -856,7 +856,7 @@ Screens:
                                                             Height: =24
                                                             PaddingLeft: =8
                                                             PaddingRight: =8
-                                                            Width: =150
+                                                            Width: =If(App.Width >= 640, 150, 132)
                                                       - bdgDadUserStatus:
                                                           Control: ModernBadge
                                                           Properties:
@@ -871,7 +871,7 @@ Screens:
                                                             Height: =24
                                                             PaddingLeft: =8
                                                             PaddingRight: =8
-                                                            Width: =84
+                                                            Width: =If(App.Width >= 640, 84, 72)
                                                 - txtDadUserMeta:
                                                     Control: ModernText
                                                     Properties:
