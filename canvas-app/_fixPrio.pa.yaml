@@ -1,0 +1,12 @@
+With({rows: ForAll(Choices('IT Tickets'.Priority) As chP, {L: Text(chP.Value), N: CountRows(Filter(colDeskTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = chP.Value))})},
+  With({mx: Max(1, Max(rows, N))},
+    "<div style=""" & nfCssFont & "background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:20px;box-sizing:border-box;width:100%;"">" &
+    "<div style=""font-size:18px;font-weight:600;color:#0F172A;margin:0 0 12px 0;"">Open tickets by priority</div>" &
+    If(Sum(rows, N) = 0, "<div style=""font-size:14px;color:#64748B;"">No open tickets.</div>",
+      Concat(rows,
+        "<div style=""display:flex;align-items:center;margin:6px 0;"">" &
+        "<div style=""width:120px;font-size:13px;color:#334155;flex-shrink:0;"">" & L & "</div>" &
+        "<div style=""flex:1;background:#F1F5F9;border-radius:6px;height:14px;margin:0 10px;"">" &
+        "<div style=""width:" & Text(Round(N / mx * 100, 0)) & "%;background:#4F46E5;height:14px;border-radius:6px;""></div></div>" &
+        "<div style=""width:28px;text-align:right;font-size:13px;font-weight:600;color:#0F172A;"">" & Text(N) & "</div></div>"
+      )) & "</div>"))

@@ -560,7 +560,7 @@ Screens:
                                           AutoHeight: =true
                                           Fill: =RGBA(0, 0, 0, 0)
                                           HtmlText: |-
-                                            =With({rows: ForAll(Choices('IT Tickets'.Priority), {L: Text(ThisRecord.Value), N: CountRows(Filter(colDeskTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = ThisRecord.Value))})},
+                                            =With({rows: ForAll(Choices('IT Tickets'.Priority) As chP, {L: Text(chP.Value), N: CountRows(Filter(colDeskTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = chP.Value))})},
                                               With({mx: Max(1, Max(rows, N))},
                                                 "<div style=""" & nfCssFont & "background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:20px;box-sizing:border-box;width:100%;"">" &
                                                 "<div style=""font-size:18px;font-weight:600;color:#0F172A;margin:0 0 12px 0;"">Open tickets by priority</div>" &
@@ -582,7 +582,7 @@ Screens:
                                           AutoHeight: =true
                                           Fill: =RGBA(0, 0, 0, 0)
                                           HtmlText: |-
-                                            =With({rows: Filter(ForAll(Choices('IT Category'), {L: Text(ThisRecord.Value), N: CountRows(Filter(colDeskTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Category = ThisRecord.Value))}), N > 0)},
+                                            =With({rows: Filter(ForAll(Choices('IT Category') As chC, {L: Text(chC.Value), N: CountRows(Filter(colDeskTickets, ('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Category = chC.Value))}), N > 0)},
                                               With({mx: Max(1, Max(rows, N))},
                                                 "<div style=""" & nfCssFont & "background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:20px;box-sizing:border-box;width:100%;"">" &
                                                 "<div style=""font-size:18px;font-weight:600;color:#0F172A;margin:0 0 12px 0;"">Open tickets by category</div>" &
