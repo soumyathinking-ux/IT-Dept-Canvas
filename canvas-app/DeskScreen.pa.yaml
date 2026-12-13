@@ -218,6 +218,7 @@ Screens:
                               LayoutGap: =4
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
+                              LayoutOverflowX: =LayoutOverflow.Scroll
                             Children:
                               - btnDskNavHome:
                                   Control: ModernButton
@@ -232,7 +233,7 @@ Screens:
                                     OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
                                     Text: =If(App.Width >= 960, "Home", "")
                                     Visible: =!IsBlank(gblPortalUser)
-                                    Width: =If(App.Width >= 960, 88, 44)
+                                    Width: =If(App.Width >= 960, 88, Min(36, RoundDown((App.Width - 124) / 8, 0)))
                               - btnDskNavMyTickets:
                                   Control: ModernButton
                                   Properties:
@@ -246,7 +247,7 @@ Screens:
                                     OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
                                     Text: =If(App.Width >= 960, "My Tickets", "")
                                     Visible: =!IsBlank(gblPortalUser)
-                                    Width: =If(App.Width >= 960, 112, 44)
+                                    Width: =If(App.Width >= 960, 112, Min(36, RoundDown((App.Width - 124) / 8, 0)))
                               - btnDskNavKb:
                                   Control: ModernButton
                                   Properties:
@@ -259,7 +260,7 @@ Screens:
                                     Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
                                     Text: =If(App.Width >= 960, "Knowledge Base", "")
-                                    Width: =If(App.Width >= 960, 136, 44)
+                                    Width: =If(App.Width >= 960, 136, Min(36, RoundDown((App.Width - 124) / 8, 0)))
                               - btnDskNavStatus:
                                   Control: ModernButton
                                   Properties:
@@ -272,7 +273,7 @@ Screens:
                                     Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
                                     OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
                                     Text: =If(App.Width >= 960, "Service Status", "")
-                                    Width: =If(App.Width >= 960, 132, 44)
+                                    Width: =If(App.Width >= 960, 132, Min(36, RoundDown((App.Width - 124) / 8, 0)))
                               - btnDskNavDevices:
                                   Control: ModernButton
                                   Properties:
@@ -286,7 +287,7 @@ Screens:
                                     OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
                                     Text: =If(App.Width >= 960, "My Devices", "")
                                     Visible: =!IsBlank(gblPortalUser)
-                                    Width: =If(App.Width >= 960, 116, 44)
+                                    Width: =If(App.Width >= 960, 116, Min(36, RoundDown((App.Width - 124) / 8, 0)))
                               - btnDskNavDesk:
                                   Control: ModernButton
                                   Properties:
@@ -301,7 +302,7 @@ Screens:
                                     OnSelect: =Navigate(DeskScreen, ScreenTransition.None)
                                     Text: =If(App.Width >= 1200, "Service Desk", "")
                                     Visible: =nfIsDeskStaff
-                                    Width: =If(App.Width >= 1200, 124, 44)
+                                    Width: =If(App.Width >= 1200, 124, Min(36, RoundDown((App.Width - 124) / 8, 0)))
                               - btnDskNavAdmin:
                                   Control: ModernButton
                                   Properties:
@@ -315,7 +316,21 @@ Screens:
                                     OnSelect: =Navigate(AdminAssistantScreen, ScreenTransition.None)
                                     Text: =If(App.Width >= 960, "Admin Assistant", "")
                                     Visible: =nfIsItAdmin
-                                    Width: =If(App.Width >= 960, 148, 44)
+                                    Width: =If(App.Width >= 960, 148, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                              - btnDskNavDash:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 1360, "", "ArrowTrending")
+                                    Layout: =If(App.Width >= 1360, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(DashboardScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 1360, "Dashboard", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 1360, 116, Min(36, RoundDown((App.Width - 124) / 8, 0)))
                         - btnDskNavNewTicket:
                             Control: ModernButton
                             Properties:
@@ -332,7 +347,7 @@ Screens:
                                 Navigate(NewTicketScreen, ScreenTransition.None)
                               Text: =If(App.Width >= 960, "New ticket", "")
                               Visible: =!IsBlank(gblPortalUser)
-                              Width: =If(App.Width >= 960, 132, 44)
+                              Width: =If(App.Width >= 960, 132, Min(36, RoundDown((App.Width - 124) / 8, 0)))
             - conDskBody:
                 Control: GroupContainer
                 Variant: AutoLayout

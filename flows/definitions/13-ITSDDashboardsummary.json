@@ -1,0 +1,235 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "itd_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "Check_caller_is_active_user": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "itd_portalusers",
+              "$select": "itd_name",
+              "$filter": "itd_email eq '@{replace(toLower(trim(coalesce(triggerOutputs()?['headers']?['x-ms-user-email'], ''))), '''', '''''')}' and itd_accessstatus eq 174400000",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Is_active_user": {
+          "type": "If",
+          "runAfter": {
+            "Check_caller_is_active_user": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(outputs('Check_caller_is_active_user')?['body/value'])",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "List_tickets": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "itd_tickets",
+                  "$select": "itd_ticketstatus,itd_priority,itd_category,createdon,itd_resolvedon,itd_sladueon,itd_firstresponseon",
+                  "$orderby": "createdon desc",
+                  "$top": 5000
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Strip_to_summary_fields": {
+              "type": "Select",
+              "runAfter": {
+                "List_tickets": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@outputs('List_tickets')?['body/value']",
+                "select": {
+                  "s": "@item()?['itd_ticketstatus@OData.Community.Display.V1.FormattedValue']",
+                  "p": "@item()?['itd_priority@OData.Community.Display.V1.FormattedValue']",
+                  "c": "@item()?['itd_category@OData.Community.Display.V1.FormattedValue']",
+                  "cr": "@item()?['createdon']",
+                  "rs": "@item()?['itd_resolvedon']",
+                  "due": "@item()?['itd_sladueon']",
+                  "fr": "@item()?['itd_firstresponseon']"
+                }
+              }
+            },
+            "Respond_with_summary": {
+              "type": "Response",
+              "kind": "PowerApp",
+              "runAfter": {
+                "Strip_to_summary_fields": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "status": "ok",
+                  "tickets": "@{string(body('Strip_to_summary_fields'))}",
+                  "asof": "@{utcNow()}"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "title": "status",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    },
+                    "tickets": {
+                      "title": "tickets",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    },
+                    "asof": {
+                      "title": "asof",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    }
+                  }
+                }
+              }
+            },
+            "Respond_error": {
+              "type": "Response",
+              "kind": "PowerApp",
+              "runAfter": {
+                "Strip_to_summary_fields": [
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              },
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "status": "error",
+                  "tickets": "[]",
+                  "asof": "@{utcNow()}"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "title": "status",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    },
+                    "tickets": {
+                      "title": "tickets",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    },
+                    "asof": {
+                      "title": "asof",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Respond_not_allowed": {
+                "type": "Response",
+                "kind": "PowerApp",
+                "runAfter": {},
+                "inputs": {
+                  "statusCode": 200,
+                  "body": {
+                    "status": "denied",
+                    "tickets": "[]",
+                    "asof": "@{utcNow()}"
+                  },
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "title": "status",
+                        "type": "string",
+                        "x-ms-dynamically-added": true
+                      },
+                      "tickets": {
+                        "title": "tickets",
+                        "type": "string",
+                        "x-ms-dynamically-added": true
+                      },
+                      "asof": {
+                        "title": "asof",
+                        "type": "string",
+                        "x-ms-dynamically-added": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

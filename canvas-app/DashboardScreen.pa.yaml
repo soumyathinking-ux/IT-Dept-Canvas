@@ -1,0 +1,1383 @@
+Screens:
+  DashboardScreen:
+    Properties:
+      Fill: =nfColorPage
+      LoadingSpinner: =LoadingSpinner.Data
+      LoadingSpinnerColor: =nfColorSky
+      OnVisible: |-
+        =UpdateContext({locDashBusy: true});
+        If(IsBlank(locDashDays), UpdateContext({locDashDays: 30}));
+        ClearCollect(colDashServices, Sort('IT Services', 'Sort Order'));
+        ClearCollect(colDashKb, Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes));
+        ClearCollect(colDashAssets, 'IT Hardware Assets');
+        IfError(
+          With({r: 'ITSD-Dashboardsummary'.Run()},
+            Set(gblDashStatus, r.status);
+            Set(gblDashAsOf, Now());
+            ClearCollect(colDashTickets,
+              ForAll(Table(ParseJSON(Coalesce(r.tickets, "[]"))) As t,
+                {S: Text(t.Value.s), P: Text(t.Value.p), C: Text(t.Value.c),
+                 Cr: IfError(DateTimeValue(Text(t.Value.cr)), Blank()),
+                 Rs: If(IsBlank(Text(t.Value.rs)), Blank(), IfError(DateTimeValue(Text(t.Value.rs)), Blank())),
+                 Due: If(IsBlank(Text(t.Value.due)), Blank(), IfError(DateTimeValue(Text(t.Value.due)), Blank())),
+                 Fr: If(IsBlank(Text(t.Value.fr)), Blank(), IfError(DateTimeValue(Text(t.Value.fr)), Blank()))}))),
+          Set(gblDashStatus, "error"); Clear(colDashTickets));
+        UpdateContext({locDashBusy: false})
+    Children:
+      - conDshRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfColorPage
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conDshHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =116
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                Children:
+                  - conDshTopBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfColorNavy
+                        FillPortions: =0
+                        Height: =64
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =If(App.Width >= 960, 40, 16)
+                        PaddingRight: =If(App.Width >= 960, 40, 16)
+                      Children:
+                        - conDshBrand:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - conDshLogoTile:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfColorSky
+                                    FillPortions: =0
+                                    Height: =40
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    Width: =40
+                                  Children:
+                                    - icoDshLogo:
+                                        Control: ModernIcon
+                                        Properties:
+                                          AccessibleLabel: ="IT Service Desk logo"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =24
+                                          Icon: ="Toolbox"
+                                          IconColor: =RGBA(255, 255, 255, 1)
+                                          Width: =24
+                              - txtDshBrand:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="IT Service Desk"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =30
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =19
+                                    Text: ="IT Service Desk"
+                                    Visible: =App.Width >= 480
+                                    Width: =180
+                                    Wrap: =false
+                        - conDshUserArea:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(App.Width >= 760, 220 + 12, 0) + If(App.Width >= 480, 120, 44))
+                            Children:
+                              - avtDshUser:
+                                  Control: ModernAvatar
+                                  Properties:
+                                    AccessibleLabel: ="Profile photo of " & User().FullName
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Badge: =PresenceBadge.None
+                                    Height: =36
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =36
+                                    Name: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Shape: =AvatarShape.Circular
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =36
+                              - txtDshUserName:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Align: =Align.Right
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Visible: =!IsBlank(gblPortalUser) && App.Width >= 760
+                                    Width: =220
+                                    Wrap: =false
+                              - btnDshSignOut:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Sign out of the IT portal"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =nfColorSkyLight
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Icon: ="ArrowExit"
+                                    OnSelect: |-
+                                      =Set(gblPortalUser, Blank());
+                                      Set(gblDenyReason, Blank());
+                                      Set(gblLastSignIn, Blank());
+                                      Set(gblTicketPrefill, Blank());
+                                      Set(gblFocusTicketNumber, Blank());
+                                      Set(gblKbFocusArticle, Blank());
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: =If(App.Width >= 480, "Sign out", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 480, 120, 44)
+                              - btnDshSignIn:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Go to the sign-in page"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: ="Sign in"
+                                    Visible: =IsBlank(gblPortalUser)
+                                    Width: =112
+                  - conDshNavBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfColorNavy2
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =If(App.Width >= 960, 40, 16)
+                        PaddingRight: =If(App.Width >= 960, 40, 16)
+                      Children:
+                        - conDshNavLinks:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =4
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              LayoutOverflowX: =LayoutOverflow.Scroll
+                            Children:
+                              - btnDshNavHome:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Home"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Home")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Home", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 88, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                              - btnDshNavMyTickets:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="My Tickets"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "TextBulletListSquare")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "My Tickets", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 112, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                              - btnDshNavKb:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Knowledge Base"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Library")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Knowledge Base", "")
+                                    Width: =If(App.Width >= 960, 136, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                              - btnDshNavStatus:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Service Status"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "PulseSquare")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Service Status", "")
+                                    Width: =If(App.Width >= 960, 132, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                              - btnDshNavDevices:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="My Devices"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Laptop")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "My Devices", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 116, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                              - btnDshNavDesk:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Service Desk"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 1200, "", "AppsList")
+                                    Layout: =If(App.Width >= 1200, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(DeskScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 1200, "Service Desk", "")
+                                    Visible: =nfIsDeskStaff
+                                    Width: =If(App.Width >= 1200, 124, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                              - btnDshNavAdmin:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Admin Assistant"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Chat")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(AdminAssistantScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Admin Assistant", "")
+                                    Visible: =nfIsItAdmin
+                                    Width: =If(App.Width >= 960, 148, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                              - btnDshNavDash:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard (current page)"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Icon: =If(App.Width >= 1360, "", "ArrowTrending")
+                                    Layout: =If(App.Width >= 1360, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(DashboardScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 1360, "Dashboard", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 1360, 116, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+                        - btnDshNavNewTicket:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="New ticket"
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =nfColorSkyLight
+                              Color: =RGBA(255, 255, 255, 1)
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Icon: ="Add"
+                              OnSelect: |-
+                                =Set(gblTicketPrefill, Blank());
+                                Navigate(NewTicketScreen, ScreenTransition.None)
+                              Text: =If(App.Width >= 960, "New ticket", "")
+                              Visible: =!IsBlank(gblPortalUser)
+                              Width: =If(App.Width >= 960, 132, Min(36, RoundDown((App.Width - 124) / 8, 0)))
+            - conDshBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =Max(If(conDshContent.Visible, conDshContent.Height, txtDshNoAccess.Height) + 56, DashboardScreen.Height - 172)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =32
+                  PaddingTop: =24
+                Children:
+                  - conDshContent:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Max(0, htmDshHero.Height + 20 + conDshSlicer.Height + 20 + If(txtDshWarn.Visible, txtDshWarn.Height + 20, 0) + htmDshKpis.Height + 20 + conDshRow1.Height + 20 + conDshRow2.Height + 20 + conDshRow3.Height + 20 + conDshRow4.Height + 20 + txtDshNote.Height + 20 - 20)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =20
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Visible: =!IsBlank(gblPortalUser)
+                        Width: =Min(1200, App.Width - 2 * If(App.Width >= 960, 40, 16))
+                      Children:
+                        - htmDshHero:
+                            Control: HtmlViewer
+                            Properties:
+                              AutoHeight: =true
+                              Fill: =RGBA(0, 0, 0, 0)
+                              HtmlText: |-
+                                =With({wide: App.Width >= 760},
+                                  "<div style=""" & nfCssFont & nfCssHeroBg & nfCssPanel &
+                                    "box-sizing:border-box;width:100%;margin:0;padding:" & If(wide, "28px", "20px") & ";"">" &
+                                    "<div style=""" & nfCssEyebrow & """>Insights for everyone</div>" &
+                                    "<h1 style=""" & nfCssHeadline & If(wide, "", "font-size:26px;line-height:34px;") & "margin:8px 0 0 0;"">IT service dashboard</h1>" &
+                                    "<p style=""" & nfCssHeroBody & "margin:8px 0 0 0;max-width:720px;"">Live figures on tickets, service health, devices and knowledge. Totals only: no names, emails or ticket details appear here.</p>" &
+                                  "</div>")
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                        - conDshSlicer:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =If(App.Width >= 760, 40, 84)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              LayoutWrap: =App.Width < 760
+                            Children:
+                              - txtDshPeriodLbl:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =nfColorMuted
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =20
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =13
+                                    Text: ="Period"
+                                    Width: =52
+                                    Wrap: =false
+                              - btnDshP7:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Show the last 7 days" & If(locDashDays = 7, ", selected", "")
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =If(locDashDays = 7, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =If(locDashDays = 7, RGBA(255, 255, 255, 1), nfColorSky)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =36
+                                    OnSelect: |-
+                                      =UpdateContext({locDashDays: 7})
+                                    Text: ="7 days"
+                                    Width: =84
+                              - btnDshP30:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Show the last 30 days" & If(locDashDays = 30, ", selected", "")
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =If(locDashDays = 30, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =If(locDashDays = 30, RGBA(255, 255, 255, 1), nfColorSky)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =36
+                                    OnSelect: |-
+                                      =UpdateContext({locDashDays: 30})
+                                    Text: ="30 days"
+                                    Width: =92
+                              - btnDshP90:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Show the last 90 days" & If(locDashDays = 90, ", selected", "")
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =If(locDashDays = 90, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =If(locDashDays = 90, RGBA(255, 255, 255, 1), nfColorSky)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =36
+                                    OnSelect: |-
+                                      =UpdateContext({locDashDays: 90})
+                                    Text: ="90 days"
+                                    Width: =92
+                              - btnDshP365:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Show the last 12 months" & If(locDashDays = 365, ", selected", "")
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =If(locDashDays = 365, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =If(locDashDays = 365, RGBA(255, 255, 255, 1), nfColorSky)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =36
+                                    OnSelect: |-
+                                      =UpdateContext({locDashDays: 365})
+                                    Text: ="12 months"
+                                    Width: =112
+                              - btnDshRefresh:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Refresh the dashboard"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =nfColorSky
+                                    DisplayMode: =If(locDashBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =36
+                                    OnSelect: |-
+                                      =UpdateContext({locDashBusy: true});
+                                      ClearCollect(colDashServices, Sort('IT Services', 'Sort Order'));
+                                      ClearCollect(colDashKb, Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes));
+                                      ClearCollect(colDashAssets, 'IT Hardware Assets');
+                                      IfError(
+                                        With({r: 'ITSD-Dashboardsummary'.Run()},
+                                          Set(gblDashStatus, r.status);
+                                          Set(gblDashAsOf, Now());
+                                          ClearCollect(colDashTickets,
+                                            ForAll(Table(ParseJSON(Coalesce(r.tickets, "[]"))) As t,
+                                              {S: Text(t.Value.s), P: Text(t.Value.p), C: Text(t.Value.c),
+                                               Cr: IfError(DateTimeValue(Text(t.Value.cr)), Blank()),
+                                               Rs: If(IsBlank(Text(t.Value.rs)), Blank(), IfError(DateTimeValue(Text(t.Value.rs)), Blank())),
+                                               Due: If(IsBlank(Text(t.Value.due)), Blank(), IfError(DateTimeValue(Text(t.Value.due)), Blank())),
+                                               Fr: If(IsBlank(Text(t.Value.fr)), Blank(), IfError(DateTimeValue(Text(t.Value.fr)), Blank()))}))),
+                                        Set(gblDashStatus, "error"); Clear(colDashTickets));
+                                      UpdateContext({locDashBusy: false})
+                                    Text: =If(locDashBusy, "Loading...", "Refresh")
+                                    Width: =112
+                              - txtDshAsOf:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    Align: =Align.Right
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =nfColorMuted
+                                    FillPortions: =1
+                                    Height: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: =If(locDashBusy, "Loading figures...", If(IsBlank(gblDashAsOf), "", "Updated " & Text(gblDashAsOf, "h:mm AM/PM")))
+                                    Wrap: =false
+                        - txtDshWarn:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =nfColorWarningFg
+                              Height: =40
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =13
+                              Text: ="Ticket figures couldn't load just now, so ticket charts show zero. Select Refresh to try again."
+                              Visible: =!locDashBusy && gblDashStatus <> "ok"
+                              Wrap: =true
+                        - htmDshKpis:
+                            Control: HtmlViewer
+                            Properties:
+                              AutoHeight: =true
+                              Fill: =RGBA(0, 0, 0, 0)
+                              HtmlText: |-
+                                =With({d: locDashDays, st: DateAdd(Today(), 1 - locDashDays, TimeUnit.Days)},
+                                With({ps: DateAdd(st, -d, TimeUnit.Days)},
+                                With({
+                                  opened: CountIf(colDashTickets, Cr >= st), openedPrev: CountIf(colDashTickets, Cr >= ps && Cr < st),
+                                  openNow: CountIf(colDashTickets, S in ["New", "In Progress", "On Hold"]), critNow: CountIf(colDashTickets, S in ["New", "In Progress", "On Hold"] && P = "Critical"),
+                                  resolved: CountIf(colDashTickets, !IsBlank(Rs) && Rs >= st), resolvedPrev: CountIf(colDashTickets, !IsBlank(Rs) && Rs >= ps && Rs < st),
+                                  frSet: Filter(colDashTickets, Cr >= st && !IsBlank(Fr)),
+                                  slaSet: Filter(colDashTickets, Cr >= st && !IsBlank(Due) && (!IsBlank(Rs) || Due < Now())),
+                                  svcAll: CountRows(colDashServices), svcOk: CountIf(colDashServices, 'Service State' = 'Service State (IT Services)'.Operational)},
+                                With({frAvg: If(IsEmpty(frSet), -1, Average(frSet, DateDiff(Cr, Fr, TimeUnit.Minutes)) / 60),
+                                      slaPct: If(IsEmpty(slaSet), -1, CountIf(slaSet, !IsBlank(Rs) && Rs <= Due) / CountRows(slaSet) * 100)},
+                                  "<div style='display:flex;flex-wrap:wrap;gap:16px;font-family:Segoe UI,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,Arial,sans-serif;'>" &
+                                  "<div style='flex:1 1 168px;min-width:150px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E6F1;border-top:4px solid #2563EB;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(30,27,75,0.08);'>" & "<div style='font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#475569;'>Tickets opened</div>" & "<div style='font-size:30px;line-height:38px;font-weight:700;color:#0F172A;margin-top:6px;'>" & Text(opened) & "</div>" & "<div style='font-size:12px;line-height:16px;color:#475569;margin-top:4px;min-height:16px;'>" & If(opened > openedPrev, "<span style='color:#B45309;font-weight:600;'>&#9650; " & (opened - openedPrev) & "</span>", opened < openedPrev, "<span style='color:#15803D;font-weight:600;'>&#9660; " & (openedPrev - opened) & "</span>", "<span style='font-weight:600;'>No change</span>") & " vs previous " & d & " days" & "</div></div>" &
+                                  "<div style='flex:1 1 168px;min-width:150px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E6F1;border-top:4px solid #7C3AED;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(30,27,75,0.08);'>" & "<div style='font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#475569;'>Open now</div>" & "<div style='font-size:30px;line-height:38px;font-weight:700;color:#0F172A;margin-top:6px;'>" & Text(openNow) & "</div>" & "<div style='font-size:12px;line-height:16px;color:#475569;margin-top:4px;min-height:16px;'>" & If(critNow > 0, "<span style='color:#B91C1C;font-weight:600;'>" & critNow & " critical</span>", "None critical") & "</div></div>" &
+                                  "<div style='flex:1 1 168px;min-width:150px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E6F1;border-top:4px solid #10B981;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(30,27,75,0.08);'>" & "<div style='font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#475569;'>Resolved</div>" & "<div style='font-size:30px;line-height:38px;font-weight:700;color:#0F172A;margin-top:6px;'>" & Text(resolved) & "</div>" & "<div style='font-size:12px;line-height:16px;color:#475569;margin-top:4px;min-height:16px;'>" & If(resolved > resolvedPrev, "<span style='color:#15803D;font-weight:600;'>&#9650; " & (resolved - resolvedPrev) & "</span>", resolved < resolvedPrev, "<span style='color:#B91C1C;font-weight:600;'>&#9660; " & (resolvedPrev - resolved) & "</span>", "<span style='font-weight:600;'>No change</span>") & " vs previous " & d & " days" & "</div></div>" &
+                                  "<div style='flex:1 1 168px;min-width:150px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E6F1;border-top:4px solid #06B6D4;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(30,27,75,0.08);'>" & "<div style='font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#475569;'>Avg first response</div>" & "<div style='font-size:30px;line-height:38px;font-weight:700;color:#0F172A;margin-top:6px;'>" & If(frAvg < 0, "&#8211;", Text(frAvg, "0.0", "en-US") & "<span style='font-size:16px;font-weight:600;color:#475569;'> h</span>") & "</div>" & "<div style='font-size:12px;line-height:16px;color:#475569;margin-top:4px;min-height:16px;'>" & If(frAvg < 0, "No responses in this period", "Across " & CountRows(frSet) & If(CountRows(frSet) = 1, " ticket", " tickets")) & "</div></div>" &
+                                  "<div style='flex:1 1 168px;min-width:150px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E6F1;border-top:4px solid #F59E0B;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(30,27,75,0.08);'>" & "<div style='font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#475569;'>SLA met</div>" & "<div style='font-size:30px;line-height:38px;font-weight:700;color:#0F172A;margin-top:6px;'>" & If(slaPct < 0, "&#8211;", Text(slaPct, "0", "en-US") & "%") & "</div>" & "<div style='font-size:12px;line-height:16px;color:#475569;margin-top:4px;min-height:16px;'>" & "<div style='height:6px;background:#EEF2F7;border-radius:3px;margin:6px 0 4px 0;'><div style='height:6px;border-radius:3px;width:" & Max(0, slaPct) & "%;background:" & If(slaPct >= 90, "#10B981", slaPct >= 75, "#F59E0B", "#EF4444") & ";'></div></div>" & If(slaPct < 0, "No SLA results yet", CountRows(slaSet) & " with a result") & "</div></div>" &
+                                  "<div style='flex:1 1 168px;min-width:150px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E6F1;border-top:4px solid #0EA5E9;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(30,27,75,0.08);'>" & "<div style='font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#475569;'>Services operational</div>" & "<div style='font-size:30px;line-height:38px;font-weight:700;color:#0F172A;margin-top:6px;'>" & svcOk & "<span style='font-size:16px;font-weight:600;color:#475569;'> / " & svcAll & "</span>" & "</div>" & "<div style='font-size:12px;line-height:16px;color:#475569;margin-top:4px;min-height:16px;'>" & If(svcAll - svcOk = 0, "<span style='color:#15803D;font-weight:600;'>All running normally</span>", "<span style='color:#B45309;font-weight:600;'>" & (svcAll - svcOk) & " with issues</span>") & "</div></div>" &
+                                  "</div>"))))
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                        - conDshRow1:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =If(App.Width >= 960, Max(Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshTrendCardTitle.Height + 12 + txtDshTrendCardSub.Height + 12 + imgDshTrend.Height + 12 - 12), Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshStatusCardTitle.Height + 12 + txtDshStatusCardSub.Height + 12 + imgDshStatus.Height + 12 - 12)), Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshTrendCardTitle.Height + 12 + txtDshTrendCardSub.Height + 12 + imgDshTrend.Height + 12 - 12) + 20 + Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshStatusCardTitle.Height + 12 + txtDshStatusCardSub.Height + 12 + imgDshStatus.Height + 12 - 12))
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(App.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutGap: =20
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - conDshTrend:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(App.Width >= 960, 3, 0)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshTrendCardTitle.Height + 12 + txtDshTrendCardSub.Height + 12 + imgDshTrend.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDshTrendCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="Ticket volume"
+                                          Wrap: =false
+                                    - txtDshTrendCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Tickets opened (columns) and resolved (line) " & If(locDashDays = 365, "per month", locDashDays = 90, "per week", "per day") & ", last " & If(locDashDays = 365, "12 months", locDashDays & " days")
+                                          Wrap: =false
+                                    - imgDshTrend:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Combo chart: columns for tickets opened and a line for tickets resolved over the selected period"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =If(App.Width >= 760, 270, 250)
+                                          Image: |-
+                                            =With({d: locDashDays, wide: App.Width >= 760},
+                                            With({n: Switch(d, 7, 7, 30, 30, 90, 13, 12), sz: Switch(d, 7, 1, 30, 1, 90, 7, 31), W: If(wide, 760, 360), H: 270, pL: 48, pR: 12, pT: 40, pB: 34},
+                                            With({first: DateAdd(Today(), 1 - n * sz, TimeUnit.Days), pw: W - pL - pR, ph: H - pT - pB, k: If(n <= 7, 1, n <= 13, If(wide, 1, 2), n = 12, If(wide, 1, 2), If(wide, 5, 10))},
+                                            With({band: pw / n},
+                                            With({bw: Max(3, Min(28, band * 0.62)), pts: ForAll(Sequence(n, 0) As i, With({a: If(d = 365, DateAdd(Date(Year(Today()), Month(Today()), 1), i.Value - 11, TimeUnit.Months), DateAdd(first, i.Value * sz, TimeUnit.Days))}, With({e: If(d = 365, DateAdd(a, 1, TimeUnit.Months), DateAdd(a, sz, TimeUnit.Days))}, {I: i.Value, Dt: a,
+                                                    Op: CountIf(colDashTickets, Cr >= a && Cr < e),
+                                                    Rv: CountIf(colDashTickets, !IsBlank(Rs) && Rs >= a && Rs < e)})))},
+                                            With({mxr: RoundUp(Max(4, Max(pts, Op), Max(pts, Rv)) / 4, 0) * 4},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & W & " " & H & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                Concat(Sequence(5, 0) As g, With({y: pT + ph - g.Value * ph / 4}, "<line x1='" & pL & "' x2='" & Text(W - pR, "0", "en-US") & "' y1='" & Text(y, "0", "en-US") & "' y2='" & Text(y, "0", "en-US") & "' stroke='" & If(g.Value = 0, "#CBD5E1", "#EEF2F7") & "' stroke-width='1'/>" & "<text x='" & (pL - 8) & "' y='" & Text(y + 4, "0", "en-US") & "' font-size='11' fill='#64748B' text-anchor='end'>" & Text(g.Value * mxr / 4, "0", "en-US") & "</text>")) & "<text transform='translate(12 " & Text(pT + ph / 2, "0", "en-US") & ") rotate(-90)' font-size='11' fill='#64748B' text-anchor='middle'>Tickets</text>" &
+                                                Concat(Filter(pts, Op > 0), "<rect x='" & Text((pL + (ThisRecord.I + 0.5) * band) - bw / 2, "0", "en-US") & "' y='" & Text((pT + ph - ThisRecord.Op / mxr * ph), "0", "en-US") & "' width='" & Text(bw, "0", "en-US") & "' height='" & Text(Op / mxr * ph, "0", "en-US") & "' rx='2' fill='#2563EB'/>") &
+                                                If(n <= 31, Concat(Filter(pts, Op > 0), "<text x='" & Text((pL + (ThisRecord.I + 0.5) * band), "0", "en-US") & "' y='" & Text((pT + ph - ThisRecord.Op / mxr * ph) - 5, "0", "en-US") & "' font-size='11' font-weight='600' fill='#1E3A8A' text-anchor='middle'>" & Op & "</text>"), "") &
+                                                "<polyline points='" & Concat(pts, Text((pL + (ThisRecord.I + 0.5) * band), "0", "en-US") & "," & Text((pT + ph - ThisRecord.Rv / mxr * ph), "0", "en-US"), " ") & "' fill='none' stroke='#10B981' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/>" &
+                                                Concat(Filter(pts, Rv > 0 || n <= 14), "<circle cx='" & Text((pL + (ThisRecord.I + 0.5) * band), "0", "en-US") & "' cy='" & Text((pT + ph - ThisRecord.Rv / mxr * ph), "0", "en-US") & "' r='3.5' fill='#FFFFFF' stroke='#10B981' stroke-width='2'/>") &
+                                                Concat(Filter(pts, Mod(I, k) = 0), "<text x='" & Text((pL + (ThisRecord.I + 0.5) * band), "0", "en-US") & "' y='" & Text(pT + ph + 18, "0", "en-US") & "' font-size='11' fill='#64748B' text-anchor='middle'>" & Text(Dt, If(d = 365, "mmm", "d mmm"), "en-US") & "</text>") &
+                                                "<rect x='" & Text((pL + 0), "0", "en-US") & "' y='9' width='12' height='12' rx='2' fill='#2563EB'/>" & "<text x='" & Text((pL + 0) + 18, "0", "en-US") & "' y='19' font-size='12' fill='#334155'>" & "Opened (" & Sum(pts, Op) & ")" & "</text>" & "<line x1='" & Text((pL + 120), "0", "en-US") & "' x2='" & Text((pL + 120) + 14, "0", "en-US") & "' y1='15' y2='15' stroke='#10B981' stroke-width='2.5'/><circle cx='" & Text((pL + 120) + 7, "0", "en-US") & "' cy='15' r='3' fill='#FFFFFF' stroke='#10B981' stroke-width='2'/>" & "<text x='" & Text((pL + 120) + 18, "0", "en-US") & "' y='19' font-size='12' fill='#334155'>" & "Resolved (" & Sum(pts, Rv) & ")" & "</text>" &
+                                                "</svg>")))))))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                              - conDshStatus:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(App.Width >= 960, 2, 0)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshStatusCardTitle.Height + 12 + txtDshStatusCardSub.Height + 12 + imgDshStatus.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDshStatusCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="Tickets by status"
+                                          Wrap: =false
+                                    - txtDshStatusCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Tickets opened in the selected period"
+                                          Wrap: =false
+                                    - imgDshStatus:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: ="Donut chart of tickets by status"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =220
+                                          Image: |-
+                                            =With({segs: ForAll(Sequence(5) As i, With({r: Index(Table({K: "New", Col: "#0EA5E9"}, {K: "In Progress", Col: "#7C3AED"}, {K: "On Hold", Col: "#F59E0B"}, {K: "Resolved", Col: "#10B981"}, {K: "Closed", Col: "#94A3B8"}), i.Value)}, {I: i.Value, K: r.K, Col: r.Col, N: CountIf(colDashTickets, Cr >= DateAdd(Today(), 1 - locDashDays, TimeUnit.Days) && S = r.K)}))},
+                                            With({tot: Sum(segs, N)},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & 400 & " " & 220 & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                "<circle cx='110' cy='110' r='78' fill='none' stroke='#EEF2F7' stroke-width='26'/>" &
+                                                If(tot = 0, "", Concat(Filter(segs, N > 0) As sg, With({len: sg.N / tot * 490.09, off: Sum(Filter(segs, I < sg.I), N) / tot * 490.09}, "<circle cx='110' cy='110' r='78' fill='none' stroke='" & sg.Col & "' stroke-width='26' stroke-dasharray='" & Text(Max(0.5, len - If(CountRows(Filter(segs, N > 0)) > 1, 2, 0)), "0", "en-US") & " " & Text(490.09, "0", "en-US") & "' stroke-dashoffset='" & Text(-off, "0", "en-US") & "' transform='rotate(-90 110 110)'/>"))) &
+                                                "<text x='110' y='110' font-size='34' font-weight='700' fill='#0F172A' text-anchor='middle'>" & tot & "</text>" &
+                                                "<text x='110' y='132' font-size='12' fill='#64748B' text-anchor='middle'>tickets</text>" &
+                                                Concat(segs As sg, With({y: 110 - (CountRows(segs) * 30) / 2 + (sg.I - 1) * 30 + 18}, "<rect x='226' y='" & (y - 10) & "' width='12' height='12' rx='3' fill='" & sg.Col & "'/><text x='246' y='" & y & "' font-size='13' fill='#334155'>" & sg.K & "</text><text x='392' y='" & y & "' font-size='13' font-weight='600' fill='#0F172A' text-anchor='end'>" & sg.N & If(tot = 0, "", "<tspan font-weight='400' fill='#64748B'> " & Text(sg.N / tot * 100, "0", "en-US") & "%</tspan>") & "</text>")) &
+                                                If(tot = 0, "<text x='110' y='210' font-size='11' fill='#64748B' text-anchor='middle'>No tickets opened in this period</text>", "") &
+                                                "</svg>")))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                        - conDshRow2:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =If(App.Width >= 960, Max(Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshPriorityCardTitle.Height + 12 + txtDshPriorityCardSub.Height + 12 + imgDshPriority.Height + 12 - 12), Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshSlaCardTitle.Height + 12 + txtDshSlaCardSub.Height + 12 + imgDshSla.Height + 12 + imgDshSlaBar.Height + 12 - 12)), Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshPriorityCardTitle.Height + 12 + txtDshPriorityCardSub.Height + 12 + imgDshPriority.Height + 12 - 12) + 20 + Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshSlaCardTitle.Height + 12 + txtDshSlaCardSub.Height + 12 + imgDshSla.Height + 12 + imgDshSlaBar.Height + 12 - 12))
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(App.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutGap: =20
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - conDshPriority:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(App.Width >= 960, 1, 0)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshPriorityCardTitle.Height + 12 + txtDshPriorityCardSub.Height + 12 + imgDshPriority.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDshPriorityCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="Tickets by priority"
+                                          Wrap: =false
+                                    - txtDshPriorityCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Opened in the period, next to how many are still open"
+                                          Wrap: =false
+                                    - imgDshPriority:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: ="Clustered column chart of tickets by priority"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =If(App.Width >= 760, 250, 230)
+                                          Image: |-
+                                            =With({segs: ForAll(Sequence(4) As i, With({r: Index(Table({K: "Low", Col: "#94A3B8"}, {K: "Medium", Col: "#3B82F6"}, {K: "High", Col: "#F59E0B"}, {K: "Critical", Col: "#EF4444"}), i.Value)}, {I: i.Value, K: r.K, Col: r.Col, N: CountIf(colDashTickets, Cr >= DateAdd(Today(), 1 - locDashDays, TimeUnit.Days) && P = r.K)})), opn: ForAll(Sequence(4) As i, With({r: Index(Table({K: "Low", Col: "#94A3B8"}, {K: "Medium", Col: "#3B82F6"}, {K: "High", Col: "#F59E0B"}, {K: "Critical", Col: "#EF4444"}), i.Value)}, {I: i.Value, K: r.K, Col: r.Col, N: CountIf(colDashTickets, S in ["New", "In Progress", "On Hold"] && P = r.K)})), W: If(App.Width >= 760, 560, 360), H: 250, pL: 48, pT: 40, ph: 172},
+                                            With({mxr: RoundUp(Max(4, Max(segs, N), Max(opn, N)) / 4, 0) * 4, slot: (W - 8 - pL) / 4},
+                                            With({bw: Min(34, (slot - 18) / 2)},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & W & " " & H & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                Concat(Sequence(5, 0) As g, With({y: pT + ph - g.Value * ph / 4}, "<line x1='" & pL & "' x2='" & Text(W - 8, "0", "en-US") & "' y1='" & Text(y, "0", "en-US") & "' y2='" & Text(y, "0", "en-US") & "' stroke='" & If(g.Value = 0, "#CBD5E1", "#EEF2F7") & "' stroke-width='1'/>" & "<text x='" & (pL - 8) & "' y='" & Text(y + 4, "0", "en-US") & "' font-size='11' fill='#64748B' text-anchor='end'>" & Text(g.Value * mxr / 4, "0", "en-US") & "</text>")) & "<text transform='translate(12 " & Text(pT + ph / 2, "0", "en-US") & ") rotate(-90)' font-size='11' fill='#64748B' text-anchor='middle'>Tickets</text>" &
+                                                Concat(segs As sg, With({h: sg.N / mxr * ph, ho: LookUp(opn, I = sg.I).N / mxr * ph, no: LookUp(opn, I = sg.I).N}, If(sg.N > 0, "<rect x='" & Text((pL + (sg.I - 1) * slot + (slot - 2 * bw - 6) / 2), "0", "en-US") & "' y='" & Text(pT + ph - h, "0", "en-US") & "' width='" & Text(bw, "0", "en-US") & "' height='" & Text(h, "0", "en-US") & "' rx='2' fill='" & sg.Col & "'/>", "") & "<text x='" & Text((pL + (sg.I - 1) * slot + (slot - 2 * bw - 6) / 2) + bw / 2, "0", "en-US") & "' y='" & Text(pT + ph - h - 5, "0", "en-US") & "' font-size='11' font-weight='600' fill='#0F172A' text-anchor='middle'>" & sg.N & "</text>" & If(no > 0, "<rect x='" & Text(((pL + (sg.I - 1) * slot + (slot - 2 * bw - 6) / 2) + bw + 6), "0", "en-US") & "' y='" & Text(pT + ph - ho, "0", "en-US") & "' width='" & Text(bw, "0", "en-US") & "' height='" & Text(ho, "0", "en-US") & "' rx='2' fill='" & sg.Col & "' fill-opacity='0.35'/>", "") & "<text x='" & Text(((pL + (sg.I - 1) * slot + (slot - 2 * bw - 6) / 2) + bw + 6) + bw / 2, "0", "en-US") & "' y='" & Text(pT + ph - ho - 5, "0", "en-US") & "' font-size='11' font-weight='600' fill='#64748B' text-anchor='middle'>" & no & "</text>" & "<text x='" & Text(pL + (sg.I - 0.5) * slot, "0", "en-US") & "' y='" & Text(pT + ph + 18, "0", "en-US") & "' font-size='12' fill='#334155' text-anchor='middle'>" & sg.K & "</text>")) &
+                                                "<rect x='" & Text((pL + 0), "0", "en-US") & "' y='9' width='12' height='12' rx='2' fill='#475569'/>" & "<text x='" & Text((pL + 0) + 18, "0", "en-US") & "' y='19' font-size='12' fill='#334155'>" & "Opened in period" & "</text>" & "<rect x='" & Text((pL + 132), "0", "en-US") & "' y='9' width='12' height='12' rx='2' fill='#475569' fill-opacity='0.35'/>" & "<text x='" & Text((pL + 132) + 18, "0", "en-US") & "' y='19' font-size='12' fill='#334155'>" & "Still open now" & "</text>" &
+                                                "</svg>"))))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                              - conDshSla:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(App.Width >= 960, 1, 0)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshSlaCardTitle.Height + 12 + txtDshSlaCardSub.Height + 12 + imgDshSla.Height + 12 + imgDshSlaBar.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDshSlaCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="SLA performance"
+                                          Wrap: =false
+                                    - txtDshSlaCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Tickets with an SLA result in the selected period"
+                                          Wrap: =false
+                                    - imgDshSla:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: ="Gauge of the share of tickets resolved within SLA"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =170
+                                          Image: |-
+                                            =With({d: locDashDays, st: DateAdd(Today(), 1 - locDashDays, TimeUnit.Days)},
+                                            With({el: Filter(colDashTickets, Cr >= st && !IsBlank(Due) && (!IsBlank(Rs) || Due < Now()))},
+                                            With({pct: If(IsEmpty(el), -1, CountIf(el, !IsBlank(Rs) && Rs <= Due) / CountRows(el) * 100)},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & 280 & " " & 160 & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                "<path d='M 30 140 A 110 110 0 0 1 250 140' fill='none' stroke='#EEF2F7' stroke-width='22' stroke-linecap='round'/>" &
+                                                If(pct < 0, "", "<path d='M 30 140 A 110 110 0 0 1 250 140' fill='none' stroke='" & If(pct >= 90, "#10B981", pct >= 75, "#F59E0B", "#EF4444") & "' stroke-width='22' stroke-linecap='round' stroke-dasharray='" & Text(Max(0.1, pct / 100 * 345.58), "0", "en-US") & " 400'/>") &
+                                                "<text x='140' y='124' font-size='38' font-weight='700' fill='#0F172A' text-anchor='middle'>" & If(pct < 0, "&#8211;", Text(pct, "0", "en-US") & "%") & "</text>" &
+                                                "<text x='140' y='146' font-size='12' fill='#64748B' text-anchor='middle'>" & If(pct < 0, "No SLA results yet", "met on time") & "</text>" &
+                                                "<text x='30' y='158' font-size='10' fill='#94A3B8' text-anchor='middle'>0</text><text x='250' y='158' font-size='10' fill='#94A3B8' text-anchor='middle'>100</text>" &
+                                                "</svg>"))))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                    - imgDshSlaBar:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: ="Stacked bar of tickets met on time, breached and on track"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =86
+                                          Image: |-
+                                            =With({segs: Table({I: 1, K: "Met on time", Col: "#10B981", N: CountIf(colDashTickets, Cr >= DateAdd(Today(), 1 - locDashDays, TimeUnit.Days) && !IsBlank(Due) && !IsBlank(Rs) && Rs <= Due)}, {I: 2, K: "Breached", Col: "#EF4444", N: CountIf(colDashTickets, Cr >= DateAdd(Today(), 1 - locDashDays, TimeUnit.Days) && !IsBlank(Due) && ((!IsBlank(Rs) && Rs > Due) || (IsBlank(Rs) && Due < Now())))}, {I: 3, K: "On track", Col: "#0EA5E9", N: CountIf(colDashTickets, Cr >= DateAdd(Today(), 1 - locDashDays, TimeUnit.Days) && !IsBlank(Due) && IsBlank(Rs) && Due >= Now())}), W: If(App.Width >= 760, 520, 340)},
+                                            With({tot: Sum(segs, N)},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & W & " " & 86 & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                "<rect x='0' y='6' width='" & W & "' height='22' rx='4' fill='#EEF2F7'/>" &
+                                                If(tot = 0, "", Concat(Filter(segs, N > 0) As sg, With({x0: Sum(Filter(segs, I < sg.I), N) / tot * W, w: sg.N / tot * W}, "<rect x='" & Text(x0, "0", "en-US") & "' y='6' width='" & Text(w, "0", "en-US") & "' height='22' fill='" & sg.Col & "'/>" & If(w >= 40, "<text x='" & Text(x0 + w / 2, "0", "en-US") & "' y='21' font-size='12' font-weight='700' fill='#FFFFFF' text-anchor='middle'>" & Text(sg.N / tot * 100, "0", "en-US") & "%</text>", "")))) &
+                                                If(tot = 0, "<text x='" & Text(W / 2, "0", "en-US") & "' y='21' font-size='12' fill='#64748B' text-anchor='middle'>No SLA results yet</text>", "") &
+                                                Concat(segs As sg, With({x: (sg.I - 1) * W / 3}, "<rect x='" & Text(x, "0", "en-US") & "' y='48' width='12' height='12' rx='2' fill='" & sg.Col & "'/><text x='" & Text(x + 18, "0", "en-US") & "' y='58' font-size='12' fill='#334155'>" & sg.K & "</text><text x='" & Text(x + 18, "0", "en-US") & "' y='78' font-size='15' font-weight='700' fill='#0F172A'>" & sg.N & "</text>")) &
+                                                "</svg>")))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                        - conDshRow3:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =If(App.Width >= 960, Max(Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshCategoryCardTitle.Height + 12 + txtDshCategoryCardSub.Height + 12 + imgDshCategory.Height + 12 - 12), Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshServicesCardTitle.Height + 12 + txtDshServicesCardSub.Height + 12 + htmDshServices.Height + 12 - 12)), Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshCategoryCardTitle.Height + 12 + txtDshCategoryCardSub.Height + 12 + imgDshCategory.Height + 12 - 12) + 20 + Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshServicesCardTitle.Height + 12 + txtDshServicesCardSub.Height + 12 + htmDshServices.Height + 12 - 12))
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(App.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutGap: =20
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - conDshCategory:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(App.Width >= 960, 1, 0)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshCategoryCardTitle.Height + 12 + txtDshCategoryCardSub.Height + 12 + imgDshCategory.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDshCategoryCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="Tickets by category"
+                                          Wrap: =false
+                                    - txtDshCategoryCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Opened in the selected period"
+                                          Wrap: =false
+                                    - imgDshCategory:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: ="Bar chart of tickets by category"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: |-
+                                            =34 + Max(1, CountRows(SortByColumns(ForAll(Choices('IT Category') As ch, {L: Text(ch.Value), N: CountIf(colDashTickets, Cr >= DateAdd(Today(), 1 - locDashDays, TimeUnit.Days) && C = Text(ch.Value))}), "N", SortOrder.Descending))) * 32
+                                          Image: |-
+                                            =With({rows: With({r0: SortByColumns(ForAll(Choices('IT Category') As ch, {L: Text(ch.Value), N: CountIf(colDashTickets, Cr >= DateAdd(Today(), 1 - locDashDays, TimeUnit.Days) && C = Text(ch.Value))}), "N", SortOrder.Descending)}, ForAll(Sequence(CountRows(r0)) As i, With({x: Index(r0, i.Value)}, {I: i.Value, L: x.L, N: x.N}))), W: If(App.Width >= 760, 560, 360)},
+                                            With({nr: Max(1, CountRows(rows)), tot: Sum(rows, N), lw: If(W > 400, 150, 112), lc: If(W > 400, 22, 15), pT: 4},
+                                            With({H: pT + nr * 32 + 26, pw: W - lw - 70, mx: RoundUp(Max(4, Max(rows, N)) / 4, 0) * 4},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & W & " " & H & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                Concat(Sequence(5, 0) As g, With({x: lw + g.Value * pw / 4}, "<line x1='" & Text(x, "0", "en-US") & "' x2='" & Text(x, "0", "en-US") & "' y1='" & pT & "' y2='" & Text(pT + nr * 32, "0", "en-US") & "' stroke='" & If(g.Value = 0, "#CBD5E1", "#EEF2F7") & "'/><text x='" & Text(x, "0", "en-US") & "' y='" & Text(pT + nr * 32 + 16, "0", "en-US") & "' font-size='11' fill='#64748B' text-anchor='middle'>" & Text(g.Value * mx / 4, "0", "en-US") & "</text>")) &
+                                                Concat(rows As sg, "<text x='" & (lw - 10) & "' y='" & Text((pT + (sg.I - 1) * 32) + 20, "0", "en-US") & "' font-size='12' fill='#334155' text-anchor='end'>" & Substitute(Substitute(If(Len(sg.L) > lc, Left(sg.L, lc - 1) & "…", sg.L), "&", "&amp;"), "<", "&lt;") & "</text>" & If(sg.N > 0, "<rect x='" & lw & "' y='" & Text((pT + (sg.I - 1) * 32) + 7, "0", "en-US") & "' width='" & Text(Max(2, sg.N / mx * pw), "0", "en-US") & "' height='18' rx='2' fill='#4F46E5'/>", "") & "<text x='" & Text(lw + sg.N / mx * pw + 6, "0", "en-US") & "' y='" & Text((pT + (sg.I - 1) * 32) + 20, "0", "en-US") & "' font-size='12' font-weight='600' fill='#0F172A'>" & sg.N & If(tot = 0, "", "<tspan font-weight='400' fill='#64748B'> (" & Text(sg.N / tot * 100, "0", "en-US") & "%)</tspan>") & "</text>") &
+                                                If(tot = 0, "<text x='" & Text(lw + pw / 2, "0", "en-US") & "' y='" & Text(pT + nr * 16 + 4, "0", "en-US") & "' font-size='12' fill='#64748B' text-anchor='middle'>No tickets opened in this period</text>", "") &
+                                                "</svg>"))))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                              - conDshServices:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(App.Width >= 960, 1, 0)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshServicesCardTitle.Height + 12 + txtDshServicesCardSub.Height + 12 + htmDshServices.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDshServicesCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="Service health"
+                                          Wrap: =false
+                                    - txtDshServicesCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Live state of " & CountRows(colDashServices) & " IT services"
+                                          Wrap: =false
+                                    - htmDshServices:
+                                        Control: HtmlViewer
+                                        Properties:
+                                          AutoHeight: =true
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          HtmlText: |-
+                                            ="<div style='font-family:Segoe UI,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,Arial,sans-serif;'>" &
+                                            If(IsEmpty(colDashServices), "<div style='font-size:13px;color:#64748B;'>No services recorded.</div>", "") &
+                                            Concat(colDashServices,
+                                              "<div style='display:flex;align-items:center;padding:9px 0;border-bottom:1px solid #EEF2F7;'>" &
+                                              "<span style='width:10px;height:10px;border-radius:5px;flex-shrink:0;margin-right:10px;background:" & Switch(ThisRecord.'Service State', 'Service State (IT Services)'.Operational, "#10B981", 'Service State (IT Services)'.'Degraded Performance', "#F59E0B", 'Service State (IT Services)'.'Partial Outage', "#F97316", 'Service State (IT Services)'.'Major Outage', "#EF4444", "#3B82F6") & ";'></span>" &
+                                              "<span style='flex:1;font-size:14px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & ThisRecord.'Service Name' & "</span>" &
+                                              "<span style='font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-left:8px;white-space:nowrap;color:" & Switch(ThisRecord.'Service State', 'Service State (IT Services)'.Operational, "#15803D", 'Service State (IT Services)'.'Degraded Performance', "#B45309", 'Service State (IT Services)'.'Partial Outage', "#C2410C", 'Service State (IT Services)'.'Major Outage', "#B91C1C", "#1D4ED8") & ";background:" & Switch(ThisRecord.'Service State', 'Service State (IT Services)'.Operational, "#DCFCE7", 'Service State (IT Services)'.'Degraded Performance', "#FEF3C7", 'Service State (IT Services)'.'Partial Outage', "#FFEDD5", 'Service State (IT Services)'.'Major Outage', "#FEE2E2", "#DBEAFE") & ";'>" & Text(ThisRecord.'Service State') & "</span></div>"
+                                            ) & "</div>"
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                        - conDshRow4:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =If(App.Width >= 960, Max(Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshAssetsCardTitle.Height + 12 + txtDshAssetsCardSub.Height + 12 + imgDshAssets.Height + 12 + imgDshAssetTypes.Height + 12 + htmDshAssetWarranty.Height + 12 - 12), Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshKbCardTitle.Height + 12 + txtDshKbCardSub.Height + 12 + imgDshKb.Height + 12 - 12)), Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshAssetsCardTitle.Height + 12 + txtDshAssetsCardSub.Height + 12 + imgDshAssets.Height + 12 + imgDshAssetTypes.Height + 12 + htmDshAssetWarranty.Height + 12 - 12) + 20 + Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshKbCardTitle.Height + 12 + txtDshKbCardSub.Height + 12 + imgDshKb.Height + 12 - 12))
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(App.Width >= 960, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutGap: =20
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - conDshAssets:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(App.Width >= 960, 1, 0)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshAssetsCardTitle.Height + 12 + txtDshAssetsCardSub.Height + 12 + imgDshAssets.Height + 12 + imgDshAssetTypes.Height + 12 + htmDshAssetWarranty.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDshAssetsCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="Device fleet"
+                                          Wrap: =false
+                                    - txtDshAssetsCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Hardware assets by status and type, across the organisation"
+                                          Wrap: =false
+                                    - imgDshAssets:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: ="Donut chart of devices by status"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =220
+                                          Image: |-
+                                            =With({segs: ForAll(Sequence(4) As i, With({r: Index(Table({K: "In Use", Col: "#2563EB"}, {K: "In Stock", Col: "#06B6D4"}, {K: "In Repair", Col: "#F59E0B"}, {K: "Retired", Col: "#94A3B8"}), i.Value)}, {I: i.Value, K: r.K, Col: r.Col, N: CountIf(colDashAssets, AssetStatus.Value = r.K)}))},
+                                            With({tot: Sum(segs, N)},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & 400 & " " & 220 & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                "<circle cx='110' cy='110' r='78' fill='none' stroke='#EEF2F7' stroke-width='26'/>" &
+                                                If(tot = 0, "", Concat(Filter(segs, N > 0) As sg, With({len: sg.N / tot * 490.09, off: Sum(Filter(segs, I < sg.I), N) / tot * 490.09}, "<circle cx='110' cy='110' r='78' fill='none' stroke='" & sg.Col & "' stroke-width='26' stroke-dasharray='" & Text(Max(0.5, len - If(CountRows(Filter(segs, N > 0)) > 1, 2, 0)), "0", "en-US") & " " & Text(490.09, "0", "en-US") & "' stroke-dashoffset='" & Text(-off, "0", "en-US") & "' transform='rotate(-90 110 110)'/>"))) &
+                                                "<text x='110' y='110' font-size='34' font-weight='700' fill='#0F172A' text-anchor='middle'>" & tot & "</text>" &
+                                                "<text x='110' y='132' font-size='12' fill='#64748B' text-anchor='middle'>devices</text>" &
+                                                Concat(segs As sg, With({y: 110 - (CountRows(segs) * 30) / 2 + (sg.I - 1) * 30 + 18}, "<rect x='226' y='" & (y - 10) & "' width='12' height='12' rx='3' fill='" & sg.Col & "'/><text x='246' y='" & y & "' font-size='13' fill='#334155'>" & sg.K & "</text><text x='392' y='" & y & "' font-size='13' font-weight='600' fill='#0F172A' text-anchor='end'>" & sg.N & If(tot = 0, "", "<tspan font-weight='400' fill='#64748B'> " & Text(sg.N / tot * 100, "0", "en-US") & "%</tspan>") & "</text>")) &
+                                                If(tot = 0, "<text x='110' y='210' font-size='11' fill='#64748B' text-anchor='middle'>No devices recorded</text>", "") &
+                                                "</svg>")))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                    - imgDshAssetTypes:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: ="Bar chart of devices by type"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =34 + Max(1, CountRows(SortByColumns(AddColumns(GroupBy(AddColumns(colDashAssets, Kind, Coalesce(DeviceType.Value, "Other")), Kind, Grp), L, Kind, N, CountRows(Grp)), "N", SortOrder.Descending))) * 32
+                                          Image: |-
+                                            =With({rows: With({r0: SortByColumns(AddColumns(GroupBy(AddColumns(colDashAssets, Kind, Coalesce(DeviceType.Value, "Other")), Kind, Grp), L, Kind, N, CountRows(Grp)), "N", SortOrder.Descending)}, ForAll(Sequence(CountRows(r0)) As i, With({x: Index(r0, i.Value)}, {I: i.Value, L: x.L, N: x.N}))), W: If(App.Width >= 760, 560, 360)},
+                                            With({nr: Max(1, CountRows(rows)), tot: Sum(rows, N), lw: If(W > 400, 150, 112), lc: If(W > 400, 22, 15), pT: 4},
+                                            With({H: pT + nr * 32 + 26, pw: W - lw - 70, mx: RoundUp(Max(4, Max(rows, N)) / 4, 0) * 4},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & W & " " & H & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                Concat(Sequence(5, 0) As g, With({x: lw + g.Value * pw / 4}, "<line x1='" & Text(x, "0", "en-US") & "' x2='" & Text(x, "0", "en-US") & "' y1='" & pT & "' y2='" & Text(pT + nr * 32, "0", "en-US") & "' stroke='" & If(g.Value = 0, "#CBD5E1", "#EEF2F7") & "'/><text x='" & Text(x, "0", "en-US") & "' y='" & Text(pT + nr * 32 + 16, "0", "en-US") & "' font-size='11' fill='#64748B' text-anchor='middle'>" & Text(g.Value * mx / 4, "0", "en-US") & "</text>")) &
+                                                Concat(rows As sg, "<text x='" & (lw - 10) & "' y='" & Text((pT + (sg.I - 1) * 32) + 20, "0", "en-US") & "' font-size='12' fill='#334155' text-anchor='end'>" & Substitute(Substitute(If(Len(sg.L) > lc, Left(sg.L, lc - 1) & "…", sg.L), "&", "&amp;"), "<", "&lt;") & "</text>" & If(sg.N > 0, "<rect x='" & lw & "' y='" & Text((pT + (sg.I - 1) * 32) + 7, "0", "en-US") & "' width='" & Text(Max(2, sg.N / mx * pw), "0", "en-US") & "' height='18' rx='2' fill='#2563EB'/>", "") & "<text x='" & Text(lw + sg.N / mx * pw + 6, "0", "en-US") & "' y='" & Text((pT + (sg.I - 1) * 32) + 20, "0", "en-US") & "' font-size='12' font-weight='600' fill='#0F172A'>" & sg.N & If(tot = 0, "", "<tspan font-weight='400' fill='#64748B'> (" & Text(sg.N / tot * 100, "0", "en-US") & "%)</tspan>") & "</text>") &
+                                                If(tot = 0, "<text x='" & Text(lw + pw / 2, "0", "en-US") & "' y='" & Text(pT + nr * 16 + 4, "0", "en-US") & "' font-size='12' fill='#64748B' text-anchor='middle'>No devices recorded</text>", "") &
+                                                "</svg>"))))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                    - htmDshAssetWarranty:
+                                        Control: HtmlViewer
+                                        Properties:
+                                          AutoHeight: =true
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          HtmlText: |-
+                                            =With({w90: CountIf(colDashAssets, !IsBlank(WarrantyExpires) && WarrantyExpires >= Today() && WarrantyExpires <= DateAdd(Today(), 90, TimeUnit.Days) && AssetStatus.Value <> "Retired"), wx: CountIf(colDashAssets, !IsBlank(WarrantyExpires) && WarrantyExpires < Today() && AssetStatus.Value <> "Retired")}, "<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-family:Segoe UI,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,Arial,sans-serif;'>" & "<div style='flex:1 1 120px;background:#FEF3C7;border-radius:12px;padding:10px 12px;'><div style='font-size:20px;font-weight:700;color:#B45309;'>" & w90 & "</div><div style='font-size:12px;color:#475569;'>Warranty ends within 90 days</div></div>" & "<div style='flex:1 1 120px;background:#FEE2E2;border-radius:12px;padding:10px 12px;'><div style='font-size:20px;font-weight:700;color:#B91C1C;'>" & wx & "</div><div style='font-size:12px;color:#475569;'>Out of warranty, still active</div></div>" & "</div>")
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                              - conDshKb:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =If(App.Width >= 960, 1, 0)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDshKbCardTitle.Height + 12 + txtDshKbCardSub.Height + 12 + imgDshKb.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDshKbCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="Knowledge base"
+                                          Wrap: =false
+                                    - txtDshKbCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="" & CountRows(colDashKb) & " published articles by category"
+                                          Wrap: =false
+                                    - imgDshKb:
+                                        Control: Image
+                                        Properties:
+                                          AccessibleLabel: ="Bar chart of published knowledge articles by category"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: |-
+                                            =34 + Max(1, CountRows(Filter(SortByColumns(ForAll(Choices('IT Category') As ch, {L: Text(ch.Value), N: CountIf(colDashKb, Text(Category) = Text(ch.Value))}), "N", SortOrder.Descending), N > 0))) * 32
+                                          Image: |-
+                                            =With({rows: With({r0: Filter(SortByColumns(ForAll(Choices('IT Category') As ch, {L: Text(ch.Value), N: CountIf(colDashKb, Text(Category) = Text(ch.Value))}), "N", SortOrder.Descending), N > 0)}, ForAll(Sequence(CountRows(r0)) As i, With({x: Index(r0, i.Value)}, {I: i.Value, L: x.L, N: x.N}))), W: If(App.Width >= 760, 560, 360)},
+                                            With({nr: Max(1, CountRows(rows)), tot: Sum(rows, N), lw: If(W > 400, 150, 112), lc: If(W > 400, 22, 15), pT: 4},
+                                            With({H: pT + nr * 32 + 26, pw: W - lw - 70, mx: RoundUp(Max(4, Max(rows, N)) / 4, 0) * 4},
+                                              "data:image/svg+xml;utf8," & EncodeUrl(
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & W & " " & H & "' font-family='Segoe UI, Arial, sans-serif'>" &
+                                                Concat(Sequence(5, 0) As g, With({x: lw + g.Value * pw / 4}, "<line x1='" & Text(x, "0", "en-US") & "' x2='" & Text(x, "0", "en-US") & "' y1='" & pT & "' y2='" & Text(pT + nr * 32, "0", "en-US") & "' stroke='" & If(g.Value = 0, "#CBD5E1", "#EEF2F7") & "'/><text x='" & Text(x, "0", "en-US") & "' y='" & Text(pT + nr * 32 + 16, "0", "en-US") & "' font-size='11' fill='#64748B' text-anchor='middle'>" & Text(g.Value * mx / 4, "0", "en-US") & "</text>")) &
+                                                Concat(rows As sg, "<text x='" & (lw - 10) & "' y='" & Text((pT + (sg.I - 1) * 32) + 20, "0", "en-US") & "' font-size='12' fill='#334155' text-anchor='end'>" & Substitute(Substitute(If(Len(sg.L) > lc, Left(sg.L, lc - 1) & "…", sg.L), "&", "&amp;"), "<", "&lt;") & "</text>" & If(sg.N > 0, "<rect x='" & lw & "' y='" & Text((pT + (sg.I - 1) * 32) + 7, "0", "en-US") & "' width='" & Text(Max(2, sg.N / mx * pw), "0", "en-US") & "' height='18' rx='2' fill='#06B6D4'/>", "") & "<text x='" & Text(lw + sg.N / mx * pw + 6, "0", "en-US") & "' y='" & Text((pT + (sg.I - 1) * 32) + 20, "0", "en-US") & "' font-size='12' font-weight='600' fill='#0F172A'>" & sg.N & If(tot = 0, "", "<tspan font-weight='400' fill='#64748B'> (" & Text(sg.N / tot * 100, "0", "en-US") & "%)</tspan>") & "</text>") &
+                                                If(tot = 0, "<text x='" & Text(lw + pw / 2, "0", "en-US") & "' y='" & Text(pT + nr * 16 + 4, "0", "en-US") & "' font-size='12' fill='#64748B' text-anchor='middle'>No published articles yet</text>", "") &
+                                                "</svg>"))))
+                                          ImagePosition: =ImagePosition.Fit
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                        - txtDshNote:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =nfColorMuted
+                              Height: =If(App.Width >= 760, 36, 72)
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =12
+                              Text: ="Ticket figures come from the ITSD - Dashboard summary flow, which checks you are an active portal user and returns status, priority, category and dates only. Service, device and article figures are read directly. Times are shown in your time zone."
+                              Wrap: =true
+                  - txtDshNoAccess:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorMuted
+                        Height: =48
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: ="Sign in to see the dashboard."
+                        Visible: =IsBlank(gblPortalUser)
+                        Width: =Min(600, App.Width - 32)
+                        Wrap: =true
+            - conDshFooter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(App.Width >= 960, 40, 16)
+                  PaddingRight: =If(App.Width >= 960, 40, 16)
+                Children:
+                  - txtDshCopyright:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
+                        FillPortions: =1
+                        Height: =20
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Wrap: =false
+                  - txtDshFooterContact:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Align: =Align.Right
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
+                        Height: =20
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: |-
+                          =If(IsBlank(nfPrimaryContact), "",
+                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
+                        Visible: =App.Width >= 760 && !IsBlank(nfPrimaryContact)
+                        Width: =380
+                        Wrap: =false

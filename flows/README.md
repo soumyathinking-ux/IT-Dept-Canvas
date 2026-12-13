@@ -1,6 +1,6 @@
 # Power Automate flows
 
-Twelve cloud flows that run the IT Service Desk behind the canvas app. They all live in the **IT Service Desk Portal** solution (`ITServiceDeskPortal`, publisher prefix `itd`) and use solution-aware connection references and environment variables, so the same zip moves cleanly from dev to test to prod.
+Thirteen cloud flows that run the IT Service Desk behind the canvas app. They all live in the **IT Service Desk Portal** solution (`ITServiceDeskPortal`, publisher prefix `itd`) and use solution-aware connection references and environment variables, so the same zip moves cleanly from dev to test to prod.
 
 They cover both data stores the portal uses:
 
@@ -23,6 +23,7 @@ They cover both data stores the portal uses:
 | 10 | ITSD Admin - Apply change | Called by the Copilot Studio admin agent | Dataverse + SharePoint | One audited, admin-checked door for every change the agent can make: ticket priority, status, reassignment and bulk-close; service state; knowledge article publish, update and retire; device assign and return; portal settings. No deletes. |
 | 11 | ITSD Admin - Get summary | Called by the Copilot Studio admin agent | Dataverse | Gives admins open tickets, SLA breaches, workload by owner and current settings on request. |
 | 12 | ITSD Admin - Agent chat | Called by the canvas app's Admin Assistant screen (Power Apps V2) | Dataverse + Copilot Studio | Lets admins chat with the IT Admin Agent inside the portal. Checks the caller is an active IT Administrator, sends the message to the agent with *Execute Agent and wait*, and returns the reply and conversation id to the app. |
+| 13 | ITSD - Dashboard summary | Called by the canvas app's Dashboard screen (Power Apps V2) | Dataverse | Everyone can see how the desk is doing without seeing anyone's tickets. Checks the caller is an active portal user and returns only status, priority, category and dates for the dashboard charts. |
 
 ## Design choices
 

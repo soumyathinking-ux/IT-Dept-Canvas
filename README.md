@@ -52,8 +52,14 @@ All data shown is sample data from a development environment.
 | ![Service desk overview: six KPI tiles with View links, plus open tickets by priority and category](docs/screenshots/service-desk-overview.jpg) | ![Ticket queue: eight saved filters with counts, search, and a ticket row with status, priority and SLA badges](docs/screenshots/service-desk-queue.jpg) |
 | **Ticket with lifecycle stages (staff)** | **Administration (IT administrators)** |
 | ![Ticket screen: header with badges, and the four lifecycle stages Triage, Investigate, Resolve and Close. Requester email blurred](docs/screenshots/service-desk-ticket.jpg) | ![Administration: users and access, service status, knowledge, portal settings, audit log and sign-in log tabs. Email blurred](docs/screenshots/service-desk-admin.jpg) |
-| **Ticket queue on a phone** | |
-| ![Ticket queue at phone width: filters stacked, badges wrap onto a second line](docs/screenshots/service-desk-phone.jpg) | |
+| **Ticket queue on a phone** | **Dashboard on a phone** |
+| ![Ticket queue at phone width: filters stacked, badges wrap onto a second line](docs/screenshots/service-desk-phone.jpg) | ![Dashboard at phone width: icon menu with every page in reach, KPI tiles two to a row and the ticket volume chart](docs/screenshots/dashboard-phone.jpg) |
+| **Dashboard (everyone)** | **Ticket volume and status** |
+| ![Dashboard: hero, period buttons for 7, 30 and 90 days and 12 months, and six KPI tiles](docs/screenshots/dashboard-overview.jpg) | ![Ticket volume combo chart (opened columns, resolved line, axes and gridlines) and a status donut with legend](docs/screenshots/dashboard-trend-status.jpg) |
+| **Priority and SLA** | **Categories, services, devices and knowledge** |
+| ![Clustered columns by priority, an SLA gauge and a met or breached stacked bar](docs/screenshots/dashboard-priority-sla.jpg) | ![Category bars, service health list, device fleet donut and knowledge article bars](docs/screenshots/dashboard-devices-kb.jpg) |
+| **Twelve months by calendar month** | |
+| ![Ticket volume over the last 12 calendar months, January to December](docs/screenshots/dashboard-12-months.jpg) | |
 
 ## Canvas app (employees)
 
@@ -73,6 +79,7 @@ All data shown is sample data from a development environment.
 | **DeskScreen** | Service desk staff (Service Desk Agent or IT Administrator) only. The console's home inside the canvas app: an **Overview** with six KPI tiles (open, waiting for triage, on hold, SLA breached, high and critical, resolved today) and open tickets by priority and category, plus a **Queue** with eight saved filters that mirror the console's views, search, and a row per ticket with status, priority and SLA badges. |
 | **DeskTicketScreen** | Works one ticket through the same four stages as the console's business process flow (Triage, Investigate, Resolve, Close). Applies the console's 7 business rules in the screen (for example, Critical priority makes the description required; On Hold shows and requires a hold reason), shows the work notes, and writes every saved change to the **Audit Logs** table. |
 | **DeskAdminScreen** | IT administrators only. Users and access (portal role and access status), service status, knowledge articles, portal settings, and read-only audit and sign-in logs, as in the console's Administration area. Every save writes an audit record. |
+| **DashboardScreen** | Everyone who is signed in. A report-style dashboard with totals only: KPI tiles, ticket volume (columns and a resolved line), tickets by status, priority, SLA, category, service health, device fleet and knowledge. Period buttons for 7, 30 and 90 days and 12 calendar months. Data comes from the *ITSD - Dashboard summary* flow. |
 
 #### Design ("Midnight Aurora" theme)
 
@@ -106,6 +113,15 @@ The model-driven **IT Service Desk Console** stays as it is. The canvas app now 
 | Administration area and audit log | DeskAdminScreen: six tabs; every save writes to Audit Logs |
 
 The *Service Desk* link appears in every page's menu only for Service Desk Agents and IT Administrators (`nfIsDeskStaff` in `App.Formulas`); the Administration tab needs an IT Administrator (`nfIsItAdmin`). Dataverse security roles still apply underneath. Ticket lists load up to the app's data row limit (500 by default) and the audit tab shows the latest 200 entries, which suits a desk of this size; a larger desk should move the queue filters to delegable server-side queries.
+
+### Dashboard
+
+A Power BI-style dashboard that every signed-in user can open from the *Dashboard* link in the menu.
+
+- **Totals only.** No names, emails or ticket text appear. The *ITSD - Dashboard summary* flow (flow 13) checks that the caller is an active portal user and returns only each ticket's status, priority, category and dates, so the screen can't show anyone's tickets.
+- **Real charts, no native chart controls.** Every chart is an SVG drawn by formulas and shown in an Image control, with axes, gridlines, data labels and legends: a combo chart (opened columns with a resolved line), donuts for status and device fleet, clustered columns for priority, a gauge plus a met or breached bar for SLA, and horizontal bars for categories and knowledge. KPI tiles, the hero and the service health list are HTML cards.
+- **Periods.** 7, 30 and 90 days by day or week, and 12 months by calendar month. Each KPI shows the change against the previous period of the same length.
+- **Phones.** The charts stack in one column and the KPI tiles go two to a row. The page menu turns into icons that size themselves to the screen width, so every page stays in reach on a phone.
 
 ## Data model
 
