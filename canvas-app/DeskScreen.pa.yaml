@@ -512,28 +512,57 @@ Screens:
                                           RadiusTopRight: =nfRadiusInner
                                           Width: =galDskKpi.TemplateWidth
                                         Children:
-                                          - txtDskKpiCount:
-                                              Control: ModernText
+                                          - conDskKpiTop:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
                                               Properties:
-                                                AccessibleLabel: =Self.Text
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                Color: =ThisItem.Fg
-                                                FontWeight: =FontWeight.Bold
+                                                DropShadow: =DropShadow.None
+                                                FillPortions: =0
                                                 Height: =38
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                PaddingTop: =0
-                                                Size: =28
-                                                Text: =Text(ThisItem.Count)
-                                                Wrap: =false
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutGap: =8
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                              Children:
+                                                - txtDskKpiCount:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Color: =ThisItem.Fg
+                                                      FillPortions: =1
+                                                      FontWeight: =FontWeight.Bold
+                                                      Height: =38
+                                                      LayoutMinWidth: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =28
+                                                      Text: =Text(ThisItem.Count)
+                                                      Wrap: =false
+                                                - btnDskKpiView:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: ="View " & ThisItem.Label & " in the queue"
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Appearance: =ButtonAppearance.Transparent
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =nfColorSky
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =30
+                                                      OnSelect: |-
+                                                        =UpdateContext({locDskTab: "queue", locDskView: ThisItem.Key})
+                                                      Text: ="View"
+                                                      Width: =64
                                           - txtDskKpiLabel:
                                               Control: ModernText
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =nfColorMuted
-                                                Height: =36
+                                                Height: =30
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
@@ -657,13 +686,13 @@ Screens:
                                         Properties:
                                           AccessibleLabel: ="Tickets that need attention"
                                           FillPortions: =0
-                                          Height: =Min(6, CountRows(Filter(colDeskTickets, (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && !IsBlank('SLA Due On') && 'SLA Due On' < Now()) || (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = 'Priority (IT Tickets)'.Critical)))) * (112 + 6) + 6
+                                          Height: =Min(6, CountRows(Filter(colDeskTickets, (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && !IsBlank('SLA Due On') && 'SLA Due On' < Now()) || (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = 'Priority (IT Tickets)'.Critical)))) * (124 + 6) + 6
                                           Items: =FirstN(Sort(Filter(colDeskTickets, (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && !IsBlank('SLA Due On') && 'SLA Due On' < Now()) || (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = 'Priority (IT Tickets)'.Critical)), 'SLA Due On', SortOrder.Ascending), 6)
                                           OnSelect: =Set(gblDeskTicket, galDskAttention.Selected); Navigate(DeskTicketScreen, ScreenTransition.None)
                                           ShowScrollbar: =false
                                           TabIndex: =0
                                           TemplatePadding: =6
-                                          TemplateSize: =112
+                                          TemplateSize: =124
                                           Visible: =CountRows(Filter(colDeskTickets, (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && !IsBlank('SLA Due On') && 'SLA Due On' < Now()) || (('Ticket Status' = 'Ticket Status (IT Tickets)'.New || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || 'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold') && Priority = 'Priority (IT Tickets)'.Critical))) > 0
                                         Children:
                                           - conDskAttRow:
@@ -675,9 +704,9 @@ Screens:
                                                 DropShadow: =DropShadow.None
                                                 Fill: =nfColorSurface
                                                 Height: =Parent.TemplateHeight
-                                                LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                LayoutDirection: =LayoutDirection.Vertical
-                                                LayoutGap: =4
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutGap: =12
                                                 PaddingBottom: =12
                                                 PaddingLeft: =12
                                                 PaddingRight: =12
@@ -688,110 +717,136 @@ Screens:
                                                 RadiusTopRight: =nfRadiusInner
                                                 Width: =galDskAttention.TemplateWidth
                                               Children:
-                                                - conDskAttTop:
+                                                - conDskAttRowMain:
                                                     Control: GroupContainer
                                                     Variant: AutoLayout
                                                     Properties:
                                                       DropShadow: =DropShadow.None
-                                                      FillPortions: =0
-                                                      Height: =26
-                                                      LayoutAlignItems: =LayoutAlignItems.Center
-                                                      LayoutDirection: =LayoutDirection.Horizontal
-                                                      LayoutGap: =8
+                                                      FillPortions: =1
+                                                      Height: =Max(0, conDskAttTop.Height + 4 + txtDskAttTitle.Height + 4 + txtDskAttMeta.Height + 4 - 4)
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutGap: =4
                                                       LayoutMinHeight: =0
                                                       LayoutMinWidth: =0
                                                     Children:
-                                                      - txtDskAttNumber:
+                                                      - conDskAttTop:
+                                                          Control: GroupContainer
+                                                          Variant: AutoLayout
+                                                          Properties:
+                                                            DropShadow: =DropShadow.None
+                                                            FillPortions: =0
+                                                            Height: =26
+                                                            LayoutAlignItems: =LayoutAlignItems.Center
+                                                            LayoutDirection: =LayoutDirection.Horizontal
+                                                            LayoutGap: =8
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                          Children:
+                                                            - txtDskAttNumber:
+                                                                Control: ModernText
+                                                                Properties:
+                                                                  AccessibleLabel: =Self.Text
+                                                                  AlignInContainer: =AlignInContainer.Center
+                                                                  Color: =nfColorSky
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  Height: =24
+                                                                  PaddingBottom: =0
+                                                                  PaddingLeft: =0
+                                                                  PaddingRight: =0
+                                                                  PaddingTop: =0
+                                                                  Size: =14
+                                                                  Text: =ThisItem.'Ticket Number'
+                                                                  Width: =110
+                                                                  Wrap: =false
+                                                            - bdgDskAttStatus:
+                                                                Control: ModernBadge
+                                                                Properties:
+                                                                  AccessibleLabel: =Text(ThisItem.'Ticket Status')
+                                                                  Align: =Align.Center
+                                                                  AlignInContainer: =AlignInContainer.Center
+                                                                  Appearance: =BadgeAppearance.Filled
+                                                                  Color: =Switch(ThisItem.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoFg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg, nfColorNeutralFg)
+                                                                  Content: =Text(ThisItem.'Ticket Status')
+                                                                  Fill: =Switch(ThisItem.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoBg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralBg, nfColorNeutralBg)
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  Height: =24
+                                                                  PaddingLeft: =8
+                                                                  PaddingRight: =8
+                                                                  Width: =104
+                                                            - bdgDskAttPriority:
+                                                                Control: ModernBadge
+                                                                Properties:
+                                                                  AccessibleLabel: =Text(ThisItem.Priority)
+                                                                  Align: =Align.Center
+                                                                  AlignInContainer: =AlignInContainer.Center
+                                                                  Appearance: =BadgeAppearance.Filled
+                                                                  Color: =Switch(ThisItem.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralFg, 'Priority (IT Tickets)'.Medium, nfColorInfoFg, 'Priority (IT Tickets)'.High, nfColorWarningFg, 'Priority (IT Tickets)'.Critical, nfColorDangerFg, nfColorNeutralFg)
+                                                                  Content: =Text(ThisItem.Priority)
+                                                                  Fill: =Switch(ThisItem.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralBg, 'Priority (IT Tickets)'.Medium, nfColorInfoBg, 'Priority (IT Tickets)'.High, nfColorWarningBg, 'Priority (IT Tickets)'.Critical, nfColorDangerBg, nfColorNeutralBg)
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  Height: =24
+                                                                  PaddingLeft: =8
+                                                                  PaddingRight: =8
+                                                                  Width: =84
+                                                            - bdgDskAttSla:
+                                                                Control: ModernBadge
+                                                                Properties:
+                                                                  AccessibleLabel: ="SLA breached"
+                                                                  Align: =Align.Center
+                                                                  AlignInContainer: =AlignInContainer.Center
+                                                                  Appearance: =BadgeAppearance.Filled
+                                                                  Color: =nfColorDangerFg
+                                                                  Content: ="SLA breached"
+                                                                  Fill: =nfColorDangerBg
+                                                                  FontWeight: =FontWeight.Semibold
+                                                                  Height: =24
+                                                                  PaddingLeft: =8
+                                                                  PaddingRight: =8
+                                                                  Visible: =!IsBlank(ThisItem.'SLA Due On') && ThisItem.'SLA Due On' < Now() && (ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.New || ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold')
+                                                                  Width: =112
+                                                      - txtDskAttTitle:
                                                           Control: ModernText
                                                           Properties:
                                                             AccessibleLabel: =Self.Text
-                                                            AlignInContainer: =AlignInContainer.Center
-                                                            Color: =nfColorSky
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            Color: =nfColorText
                                                             FontWeight: =FontWeight.Semibold
-                                                            Height: =24
+                                                            Height: =22
                                                             PaddingBottom: =0
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             Size: =14
-                                                            Text: =ThisItem.'Ticket Number'
-                                                            Width: =110
+                                                            Text: =ThisItem.Title
                                                             Wrap: =false
-                                                      - bdgDskAttStatus:
-                                                          Control: ModernBadge
+                                                      - txtDskAttMeta:
+                                                          Control: ModernText
                                                           Properties:
-                                                            AccessibleLabel: =Text(ThisItem.'Ticket Status')
-                                                            Align: =Align.Center
-                                                            AlignInContainer: =AlignInContainer.Center
-                                                            Appearance: =BadgeAppearance.Filled
-                                                            Color: =Switch(ThisItem.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoFg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg, nfColorNeutralFg)
-                                                            Content: =Text(ThisItem.'Ticket Status')
-                                                            Fill: =Switch(ThisItem.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoBg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralBg, nfColorNeutralBg)
-                                                            FontWeight: =FontWeight.Semibold
-                                                            Height: =24
-                                                            PaddingLeft: =8
-                                                            PaddingRight: =8
-                                                            Width: =104
-                                                      - bdgDskAttPriority:
-                                                          Control: ModernBadge
-                                                          Properties:
-                                                            AccessibleLabel: =Text(ThisItem.Priority)
-                                                            Align: =Align.Center
-                                                            AlignInContainer: =AlignInContainer.Center
-                                                            Appearance: =BadgeAppearance.Filled
-                                                            Color: =Switch(ThisItem.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralFg, 'Priority (IT Tickets)'.Medium, nfColorInfoFg, 'Priority (IT Tickets)'.High, nfColorWarningFg, 'Priority (IT Tickets)'.Critical, nfColorDangerFg, nfColorNeutralFg)
-                                                            Content: =Text(ThisItem.Priority)
-                                                            Fill: =Switch(ThisItem.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralBg, 'Priority (IT Tickets)'.Medium, nfColorInfoBg, 'Priority (IT Tickets)'.High, nfColorWarningBg, 'Priority (IT Tickets)'.Critical, nfColorDangerBg, nfColorNeutralBg)
-                                                            FontWeight: =FontWeight.Semibold
-                                                            Height: =24
-                                                            PaddingLeft: =8
-                                                            PaddingRight: =8
-                                                            Width: =84
-                                                      - bdgDskAttSla:
-                                                          Control: ModernBadge
-                                                          Properties:
-                                                            AccessibleLabel: ="SLA breached"
-                                                            Align: =Align.Center
-                                                            AlignInContainer: =AlignInContainer.Center
-                                                            Appearance: =BadgeAppearance.Filled
-                                                            Color: =nfColorDangerFg
-                                                            Content: ="SLA breached"
-                                                            Fill: =nfColorDangerBg
-                                                            FontWeight: =FontWeight.Semibold
-                                                            Height: =24
-                                                            PaddingLeft: =8
-                                                            PaddingRight: =8
-                                                            Visible: =!IsBlank(ThisItem.'SLA Due On') && ThisItem.'SLA Due On' < Now() && (ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.New || ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold')
-                                                            Width: =112
-                                                - txtDskAttTitle:
-                                                    Control: ModernText
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            Color: =nfColorMuted
+                                                            Height: =36
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =12
+                                                            Text: =Coalesce(ThisItem.'Requester Name', "Unknown requester") & " · " & Text(ThisItem.Category) & " · opened " & Text(ThisItem.'Created On', "d mmm, h:mm AM/PM") & If(IsBlank(ThisItem.'SLA Due On'), "", " · SLA due " & Text(ThisItem.'SLA Due On', "d mmm, h:mm AM/PM"))
+                                                            Wrap: =true
+                                                - btnDskAttOpen:
+                                                    Control: ModernButton
                                                     Properties:
-                                                      AccessibleLabel: =Self.Text
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      Color: =nfColorText
+                                                      AccessibleLabel: ="Open ticket " & ThisItem.'Ticket Number'
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Appearance: =ButtonAppearance.Outline
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =nfColorSky
                                                       FontWeight: =FontWeight.Semibold
-                                                      Height: =22
-                                                      PaddingBottom: =0
-                                                      PaddingLeft: =0
-                                                      PaddingRight: =0
-                                                      PaddingTop: =0
-                                                      Size: =14
-                                                      Text: =ThisItem.Title
-                                                      Wrap: =false
-                                                - txtDskAttMeta:
-                                                    Control: ModernText
-                                                    Properties:
-                                                      AccessibleLabel: =Self.Text
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      Color: =nfColorMuted
                                                       Height: =36
-                                                      PaddingBottom: =0
-                                                      PaddingLeft: =0
-                                                      PaddingRight: =0
-                                                      PaddingTop: =0
-                                                      Size: =12
-                                                      Text: =Coalesce(ThisItem.'Requester Name', "Unknown requester") & " · " & Text(ThisItem.Category) & " · opened " & Text(ThisItem.'Created On', "d mmm, h:mm AM/PM") & If(IsBlank(ThisItem.'SLA Due On'), "", " · SLA due " & Text(ThisItem.'SLA Due On', "d mmm, h:mm AM/PM"))
-                                                      Wrap: =true
+                                                      OnSelect: =Set(gblDeskTicket, ThisItem); Navigate(DeskTicketScreen, ScreenTransition.None)
+                                                      Text: ="Open"
+                                                      Width: =80
                                     - txtDskAttEmpty:
                                         Control: ModernText
                                         Properties:
@@ -937,7 +992,7 @@ Screens:
                                             "resolved", 'Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved,
                                             "closed", 'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed,
                                             true)) &&
-                                          (IsBlank(q) || q in Title || q in 'Ticket Number' || q in 'Requester Name'))))) * (112 + 6) + 6
+                                          (IsBlank(q) || q in Title || q in 'Ticket Number' || q in 'Requester Name'))))) * (124 + 6) + 6
                                     Items: |-
                                       =With({q: Trim(inpDskSearch.Text)},
                                         Filter(colDeskTickets,
@@ -955,7 +1010,7 @@ Screens:
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =112
+                                    TemplateSize: =124
                                     Visible: |-
                                       =CountRows(With({q: Trim(inpDskSearch.Text)},
                                         Filter(colDeskTickets,
@@ -979,9 +1034,9 @@ Screens:
                                           DropShadow: =DropShadow.None
                                           Fill: =nfColorSurface
                                           Height: =Parent.TemplateHeight
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutGap: =4
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
                                           PaddingBottom: =12
                                           PaddingLeft: =12
                                           PaddingRight: =12
@@ -992,110 +1047,136 @@ Screens:
                                           RadiusTopRight: =nfRadiusInner
                                           Width: =galDskQueue.TemplateWidth
                                         Children:
-                                          - conDskQTop:
+                                          - conDskQRowMain:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
-                                                FillPortions: =0
-                                                Height: =26
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutGap: =8
+                                                FillPortions: =1
+                                                Height: =Max(0, conDskQTop.Height + 4 + txtDskQTitle.Height + 4 + txtDskQMeta.Height + 4 - 4)
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =4
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
                                               Children:
-                                                - txtDskQNumber:
+                                                - conDskQTop:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =0
+                                                      Height: =26
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =8
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                    Children:
+                                                      - txtDskQNumber:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Color: =nfColorSky
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =ThisItem.'Ticket Number'
+                                                            Width: =110
+                                                            Wrap: =false
+                                                      - bdgDskQStatus:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: =Text(ThisItem.'Ticket Status')
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: =Switch(ThisItem.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoFg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg, nfColorNeutralFg)
+                                                            Content: =Text(ThisItem.'Ticket Status')
+                                                            Fill: =Switch(ThisItem.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoBg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralBg, nfColorNeutralBg)
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingLeft: =8
+                                                            PaddingRight: =8
+                                                            Width: =104
+                                                      - bdgDskQPriority:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: =Text(ThisItem.Priority)
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: =Switch(ThisItem.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralFg, 'Priority (IT Tickets)'.Medium, nfColorInfoFg, 'Priority (IT Tickets)'.High, nfColorWarningFg, 'Priority (IT Tickets)'.Critical, nfColorDangerFg, nfColorNeutralFg)
+                                                            Content: =Text(ThisItem.Priority)
+                                                            Fill: =Switch(ThisItem.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralBg, 'Priority (IT Tickets)'.Medium, nfColorInfoBg, 'Priority (IT Tickets)'.High, nfColorWarningBg, 'Priority (IT Tickets)'.Critical, nfColorDangerBg, nfColorNeutralBg)
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingLeft: =8
+                                                            PaddingRight: =8
+                                                            Width: =84
+                                                      - bdgDskQSla:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: ="SLA breached"
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: =nfColorDangerFg
+                                                            Content: ="SLA breached"
+                                                            Fill: =nfColorDangerBg
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingLeft: =8
+                                                            PaddingRight: =8
+                                                            Visible: =!IsBlank(ThisItem.'SLA Due On') && ThisItem.'SLA Due On' < Now() && (ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.New || ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold')
+                                                            Width: =112
+                                                - txtDskQTitle:
                                                     Control: ModernText
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Color: =nfColorSky
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =nfColorText
                                                       FontWeight: =FontWeight.Semibold
-                                                      Height: =24
+                                                      Height: =22
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
                                                       Size: =14
-                                                      Text: =ThisItem.'Ticket Number'
-                                                      Width: =110
+                                                      Text: =ThisItem.Title
                                                       Wrap: =false
-                                                - bdgDskQStatus:
-                                                    Control: ModernBadge
+                                                - txtDskQMeta:
+                                                    Control: ModernText
                                                     Properties:
-                                                      AccessibleLabel: =Text(ThisItem.'Ticket Status')
-                                                      Align: =Align.Center
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Appearance: =BadgeAppearance.Filled
-                                                      Color: =Switch(ThisItem.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoFg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg, nfColorNeutralFg)
-                                                      Content: =Text(ThisItem.'Ticket Status')
-                                                      Fill: =Switch(ThisItem.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoBg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralBg, nfColorNeutralBg)
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =24
-                                                      PaddingLeft: =8
-                                                      PaddingRight: =8
-                                                      Width: =104
-                                                - bdgDskQPriority:
-                                                    Control: ModernBadge
-                                                    Properties:
-                                                      AccessibleLabel: =Text(ThisItem.Priority)
-                                                      Align: =Align.Center
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Appearance: =BadgeAppearance.Filled
-                                                      Color: =Switch(ThisItem.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralFg, 'Priority (IT Tickets)'.Medium, nfColorInfoFg, 'Priority (IT Tickets)'.High, nfColorWarningFg, 'Priority (IT Tickets)'.Critical, nfColorDangerFg, nfColorNeutralFg)
-                                                      Content: =Text(ThisItem.Priority)
-                                                      Fill: =Switch(ThisItem.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralBg, 'Priority (IT Tickets)'.Medium, nfColorInfoBg, 'Priority (IT Tickets)'.High, nfColorWarningBg, 'Priority (IT Tickets)'.Critical, nfColorDangerBg, nfColorNeutralBg)
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =24
-                                                      PaddingLeft: =8
-                                                      PaddingRight: =8
-                                                      Width: =84
-                                                - bdgDskQSla:
-                                                    Control: ModernBadge
-                                                    Properties:
-                                                      AccessibleLabel: ="SLA breached"
-                                                      Align: =Align.Center
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Appearance: =BadgeAppearance.Filled
-                                                      Color: =nfColorDangerFg
-                                                      Content: ="SLA breached"
-                                                      Fill: =nfColorDangerBg
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =24
-                                                      PaddingLeft: =8
-                                                      PaddingRight: =8
-                                                      Visible: =!IsBlank(ThisItem.'SLA Due On') && ThisItem.'SLA Due On' < Now() && (ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.New || ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.'In Progress' || ThisItem.'Ticket Status' = 'Ticket Status (IT Tickets)'.'On Hold')
-                                                      Width: =112
-                                          - txtDskQTitle:
-                                              Control: ModernText
+                                                      AccessibleLabel: =Self.Text
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =nfColorMuted
+                                                      Height: =36
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =12
+                                                      Text: =Coalesce(ThisItem.'Requester Name', "Unknown requester") & " · " & Text(ThisItem.Category) & " · opened " & Text(ThisItem.'Created On', "d mmm, h:mm AM/PM") & If(IsBlank(ThisItem.'SLA Due On'), "", " · SLA due " & Text(ThisItem.'SLA Due On', "d mmm, h:mm AM/PM"))
+                                                      Wrap: =true
+                                          - btnDskQOpen:
+                                              Control: ModernButton
                                               Properties:
-                                                AccessibleLabel: =Self.Text
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                Color: =nfColorText
+                                                AccessibleLabel: ="Open ticket " & ThisItem.'Ticket Number'
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
                                                 FontWeight: =FontWeight.Semibold
-                                                Height: =22
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                PaddingTop: =0
-                                                Size: =14
-                                                Text: =ThisItem.Title
-                                                Wrap: =false
-                                          - txtDskQMeta:
-                                              Control: ModernText
-                                              Properties:
-                                                AccessibleLabel: =Self.Text
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                Color: =nfColorMuted
                                                 Height: =36
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                PaddingTop: =0
-                                                Size: =12
-                                                Text: =Coalesce(ThisItem.'Requester Name', "Unknown requester") & " · " & Text(ThisItem.Category) & " · opened " & Text(ThisItem.'Created On', "d mmm, h:mm AM/PM") & If(IsBlank(ThisItem.'SLA Due On'), "", " · SLA due " & Text(ThisItem.'SLA Due On', "d mmm, h:mm AM/PM"))
-                                                Wrap: =true
+                                                OnSelect: =Set(gblDeskTicket, ThisItem); Navigate(DeskTicketScreen, ScreenTransition.None)
+                                                Text: ="Open"
+                                                Width: =80
                               - txtDskQEmpty:
                                   Control: ModernText
                                   Properties:

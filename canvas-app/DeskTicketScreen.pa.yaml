@@ -1446,14 +1446,14 @@ Screens:
                                         Properties:
                                           AccessibleLabel: ="Published knowledge articles"
                                           FillPortions: =0
-                                          Height: =CountRows(FirstN(Filter(colDeskArticles, IsBlank(Trim(inpDtkArtSearch.Text)) || Trim(inpDtkArtSearch.Text) in Title), 5)) * (40 + 4) + 4
+                                          Height: =CountRows(FirstN(Filter(colDeskArticles, IsBlank(Trim(inpDtkArtSearch.Text)) || Trim(inpDtkArtSearch.Text) in Title), 5)) * (50 + 4) + 4
                                           Items: =FirstN(Filter(colDeskArticles, IsBlank(Trim(inpDtkArtSearch.Text)) || Trim(inpDtkArtSearch.Text) in Title), 5)
                                           OnSelect: |-
                                             =UpdateContext({locArticle: If(galDtkArticles.Selected.'Knowledge Article' = locArticle.'Knowledge Article', Blank(), galDtkArticles.Selected)})
                                           ShowScrollbar: =false
                                           TabIndex: =0
                                           TemplatePadding: =4
-                                          TemplateSize: =40
+                                          TemplateSize: =50
                                         Children:
                                           - conDtkArtRow:
                                               Control: GroupContainer
@@ -1464,35 +1464,61 @@ Screens:
                                                 DropShadow: =DropShadow.None
                                                 Fill: =If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', nfColorInfoBg, nfColorSurface)
                                                 Height: =Parent.TemplateHeight
-                                                LayoutAlignItems: =LayoutAlignItems.Stretch
-                                                LayoutDirection: =LayoutDirection.Vertical
-                                                LayoutGap: =0
-                                                LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                PaddingBottom: =10
-                                                PaddingLeft: =10
-                                                PaddingRight: =10
-                                                PaddingTop: =10
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutGap: =12
+                                                PaddingBottom: =8
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                PaddingTop: =8
                                                 RadiusBottomLeft: =nfRadiusInner
                                                 RadiusBottomRight: =nfRadiusInner
                                                 RadiusTopLeft: =nfRadiusInner
                                                 RadiusTopRight: =nfRadiusInner
                                                 Width: =galDtkArticles.TemplateWidth
                                               Children:
-                                                - txtDtkArtTitle:
-                                                    Control: ModernText
+                                                - conDtkArtRowMain:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
                                                     Properties:
-                                                      AccessibleLabel: =Self.Text
-                                                      AlignInContainer: =AlignInContainer.Stretch
-                                                      Color: =nfColorText
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =1
+                                                      Height: =Max(0, txtDtkArtTitle.Height + 0 - 0)
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutGap: =0
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                    Children:
+                                                      - txtDtkArtTitle:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            Color: =nfColorText
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =20
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =13
+                                                            Text: =ThisItem.Title
+                                                            Wrap: =false
+                                                - btnDtkArtLink:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', "Unlink ", "Link ") & ThisItem.Title
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Appearance: =ButtonAppearance.Outline
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =nfColorSky
                                                       FontWeight: =FontWeight.Semibold
-                                                      Height: =20
-                                                      PaddingBottom: =0
-                                                      PaddingLeft: =0
-                                                      PaddingRight: =0
-                                                      PaddingTop: =0
-                                                      Size: =13
-                                                      Text: =ThisItem.Title
-                                                      Wrap: =false
+                                                      Height: =30
+                                                      OnSelect: |-
+                                                        =UpdateContext({locArticle: If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', Blank(), ThisItem)})
+                                                      Text: =If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', "Unlink", "Link")
+                                                      Width: =80
                               - conDtkClose:
                                   Control: GroupContainer
                                   Variant: AutoLayout

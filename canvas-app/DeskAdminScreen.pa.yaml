@@ -767,14 +767,14 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Portal users"
                                     FillPortions: =0
-                                    Height: =Min(50, CountRows(Filter(colAdmUsers, IsBlank(Trim(inpDadUserSearch.Text)) || Trim(inpDadUserSearch.Text) in 'Full Name' || Trim(inpDadUserSearch.Text) in Email || Trim(inpDadUserSearch.Text) in Department))) * (86 + 6) + 6
+                                    Height: =Min(50, CountRows(Filter(colAdmUsers, IsBlank(Trim(inpDadUserSearch.Text)) || Trim(inpDadUserSearch.Text) in 'Full Name' || Trim(inpDadUserSearch.Text) in Email || Trim(inpDadUserSearch.Text) in Department))) * (92 + 6) + 6
                                     Items: =Filter(colAdmUsers, IsBlank(Trim(inpDadUserSearch.Text)) || Trim(inpDadUserSearch.Text) in 'Full Name' || Trim(inpDadUserSearch.Text) in Email || Trim(inpDadUserSearch.Text) in Department)
                                     OnSelect: |-
                                       =UpdateContext({locAdmUser: galDadUsers.Selected, locAdmRole: galDadUsers.Selected.'Portal Role', locAdmAccess: galDadUsers.Selected.'Access Status'})
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =86
+                                    TemplateSize: =92
                                   Children:
                                     - conDadUserRow:
                                         Control: GroupContainer
@@ -785,9 +785,9 @@ Screens:
                                           DropShadow: =DropShadow.None
                                           Fill: =If(ThisItem.'IT Portal User' = locAdmUser.'IT Portal User', nfColorInfoBg, nfColorSurface)
                                           Height: =Parent.TemplateHeight
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutGap: =2
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
                                           PaddingBottom: =12
                                           PaddingLeft: =12
                                           PaddingRight: =12
@@ -798,80 +798,107 @@ Screens:
                                           RadiusTopRight: =nfRadiusInner
                                           Width: =galDadUsers.TemplateWidth
                                         Children:
-                                          - conDadUserTop:
+                                          - conDadUserRowMain:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
-                                                FillPortions: =0
-                                                Height: =26
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutGap: =8
+                                                FillPortions: =1
+                                                Height: =Max(0, conDadUserTop.Height + 2 + txtDadUserMeta.Height + 2 - 2)
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =2
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
                                               Children:
-                                                - txtDadUserFullName:
+                                                - conDadUserTop:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =0
+                                                      Height: =26
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =8
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                    Children:
+                                                      - txtDadUserFullName:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Color: =nfColorText
+                                                            FillPortions: =1
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =22
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =ThisItem.'Full Name'
+                                                            Wrap: =false
+                                                      - bdgDadUserRole:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: =Text(ThisItem.'Portal Role')
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: =nfColorPurpleFg
+                                                            Content: =Text(ThisItem.'Portal Role')
+                                                            Fill: =nfColorPurpleBg
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingLeft: =8
+                                                            PaddingRight: =8
+                                                            Width: =150
+                                                      - bdgDadUserStatus:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: =Text(ThisItem.'Access Status')
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: =If(ThisItem.'Access Status' = 'Access Status (IT Portal Users)'.Active, nfColorSuccessFg, nfColorDangerFg)
+                                                            Content: =Text(ThisItem.'Access Status')
+                                                            Fill: =If(ThisItem.'Access Status' = 'Access Status (IT Portal Users)'.Active, nfColorSuccessBg, nfColorDangerBg)
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingLeft: =8
+                                                            PaddingRight: =8
+                                                            Width: =84
+                                                - txtDadUserMeta:
                                                     Control: ModernText
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Color: =nfColorText
-                                                      FillPortions: =1
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =22
-                                                      LayoutMinWidth: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =nfColorMuted
+                                                      Height: =36
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =14
-                                                      Text: =ThisItem.'Full Name'
-                                                      Wrap: =false
-                                                - bdgDadUserRole:
-                                                    Control: ModernBadge
-                                                    Properties:
-                                                      AccessibleLabel: =Text(ThisItem.'Portal Role')
-                                                      Align: =Align.Center
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Appearance: =BadgeAppearance.Filled
-                                                      Color: =nfColorPurpleFg
-                                                      Content: =Text(ThisItem.'Portal Role')
-                                                      Fill: =nfColorPurpleBg
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =24
-                                                      PaddingLeft: =8
-                                                      PaddingRight: =8
-                                                      Width: =150
-                                                - bdgDadUserStatus:
-                                                    Control: ModernBadge
-                                                    Properties:
-                                                      AccessibleLabel: =Text(ThisItem.'Access Status')
-                                                      Align: =Align.Center
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Appearance: =BadgeAppearance.Filled
-                                                      Color: =If(ThisItem.'Access Status' = 'Access Status (IT Portal Users)'.Active, nfColorSuccessFg, nfColorDangerFg)
-                                                      Content: =Text(ThisItem.'Access Status')
-                                                      Fill: =If(ThisItem.'Access Status' = 'Access Status (IT Portal Users)'.Active, nfColorSuccessBg, nfColorDangerBg)
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =24
-                                                      PaddingLeft: =8
-                                                      PaddingRight: =8
-                                                      Width: =84
-                                          - txtDadUserMeta:
-                                              Control: ModernText
+                                                      Size: =12
+                                                      Text: =ThisItem.Email & " · " & Coalesce(ThisItem.Department, "No department") & If(IsBlank(ThisItem.'Job Title'), "", " · " & ThisItem.'Job Title')
+                                                      Wrap: =true
+                                          - btnDadUserRowEdit:
+                                              Control: ModernButton
                                               Properties:
-                                                AccessibleLabel: =Self.Text
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                Color: =nfColorMuted
+                                                AccessibleLabel: ="Edit " & ThisItem.'Full Name'
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
                                                 Height: =36
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                PaddingTop: =0
-                                                Size: =12
-                                                Text: =ThisItem.Email & " · " & Coalesce(ThisItem.Department, "No department") & If(IsBlank(ThisItem.'Job Title'), "", " · " & ThisItem.'Job Title')
-                                                Wrap: =true
+                                                OnSelect: |-
+                                                  =UpdateContext({locAdmUser: ThisItem, locAdmRole: ThisItem.'Portal Role', locAdmAccess: ThisItem.'Access Status'})
+                                                Text: ="Edit"
+                                                Width: =72
                         - conDadSvcs:
                             Control: GroupContainer
                             Variant: AutoLayout
@@ -1118,14 +1145,14 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="IT services"
                                     FillPortions: =0
-                                    Height: =CountRows(colAdmServices) * (86 + 6) + 6
+                                    Height: =CountRows(colAdmServices) * (92 + 6) + 6
                                     Items: =colAdmServices
                                     OnSelect: |-
                                       =UpdateContext({locAdmSvc: galDadSvcs.Selected, locAdmState: galDadSvcs.Selected.'Service State', locAdmSvcTry: false})
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =86
+                                    TemplateSize: =92
                                   Children:
                                     - conDadSvcRow:
                                         Control: GroupContainer
@@ -1136,9 +1163,9 @@ Screens:
                                           DropShadow: =DropShadow.None
                                           Fill: =If(ThisItem.'IT Service' = locAdmSvc.'IT Service', nfColorInfoBg, nfColorSurface)
                                           Height: =Parent.TemplateHeight
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutGap: =2
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
                                           PaddingBottom: =12
                                           PaddingLeft: =12
                                           PaddingRight: =12
@@ -1149,65 +1176,92 @@ Screens:
                                           RadiusTopRight: =nfRadiusInner
                                           Width: =galDadSvcs.TemplateWidth
                                         Children:
-                                          - conDadSvcTop:
+                                          - conDadSvcRowMain:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
-                                                FillPortions: =0
-                                                Height: =26
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutGap: =8
+                                                FillPortions: =1
+                                                Height: =Max(0, conDadSvcTop.Height + 2 + txtDadSvcMsg.Height + 2 - 2)
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =2
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
                                               Children:
-                                                - txtDadSvcName:
+                                                - conDadSvcTop:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =0
+                                                      Height: =26
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =8
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                    Children:
+                                                      - txtDadSvcName:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Color: =nfColorText
+                                                            FillPortions: =1
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =22
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =ThisItem.'Service Name'
+                                                            Wrap: =false
+                                                      - bdgDadSvcState:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: =Text(ThisItem.'Service State')
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: =If(ThisItem.'Service State' = 'Service State (IT Services)'.Operational, nfColorSuccessFg, nfColorWarningFg)
+                                                            Content: =Text(ThisItem.'Service State')
+                                                            Fill: =If(ThisItem.'Service State' = 'Service State (IT Services)'.Operational, nfColorSuccessBg, nfColorWarningBg)
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingLeft: =8
+                                                            PaddingRight: =8
+                                                            Width: =170
+                                                - txtDadSvcMsg:
                                                     Control: ModernText
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Color: =nfColorText
-                                                      FillPortions: =1
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =22
-                                                      LayoutMinWidth: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =nfColorMuted
+                                                      Height: =36
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =14
-                                                      Text: =ThisItem.'Service Name'
-                                                      Wrap: =false
-                                                - bdgDadSvcState:
-                                                    Control: ModernBadge
-                                                    Properties:
-                                                      AccessibleLabel: =Text(ThisItem.'Service State')
-                                                      Align: =Align.Center
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Appearance: =BadgeAppearance.Filled
-                                                      Color: =If(ThisItem.'Service State' = 'Service State (IT Services)'.Operational, nfColorSuccessFg, nfColorWarningFg)
-                                                      Content: =Text(ThisItem.'Service State')
-                                                      Fill: =If(ThisItem.'Service State' = 'Service State (IT Services)'.Operational, nfColorSuccessBg, nfColorWarningBg)
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =24
-                                                      PaddingLeft: =8
-                                                      PaddingRight: =8
-                                                      Width: =170
-                                          - txtDadSvcMsg:
-                                              Control: ModernText
+                                                      Size: =12
+                                                      Text: =Coalesce(ThisItem.'Status Message', "No status message")
+                                                      Wrap: =true
+                                          - btnDadSvcRowEdit:
+                                              Control: ModernButton
                                               Properties:
-                                                AccessibleLabel: =Self.Text
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                Color: =nfColorMuted
+                                                AccessibleLabel: ="Edit " & ThisItem.'Service Name'
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
                                                 Height: =36
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                PaddingTop: =0
-                                                Size: =12
-                                                Text: =Coalesce(ThisItem.'Status Message', "No status message")
-                                                Wrap: =true
+                                                OnSelect: |-
+                                                  =UpdateContext({locAdmSvc: ThisItem, locAdmState: ThisItem.'Service State', locAdmSvcTry: false})
+                                                Text: ="Edit"
+                                                Width: =72
                         - conDadKb:
                             Control: GroupContainer
                             Variant: AutoLayout
@@ -1537,14 +1591,14 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Knowledge articles"
                                     FillPortions: =0
-                                    Height: =Min(50, CountRows(Filter(colAdmKb, IsBlank(Trim(inpDadKbSearch.Text)) || Trim(inpDadKbSearch.Text) in Title))) * (70 + 6) + 6
+                                    Height: =Min(50, CountRows(Filter(colAdmKb, IsBlank(Trim(inpDadKbSearch.Text)) || Trim(inpDadKbSearch.Text) in Title))) * (74 + 6) + 6
                                     Items: =Filter(colAdmKb, IsBlank(Trim(inpDadKbSearch.Text)) || Trim(inpDadKbSearch.Text) in Title)
                                     OnSelect: |-
                                       =UpdateContext({locAdmKb: galDadKb.Selected, locAdmPub: galDadKb.Selected.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, locAdmReview: galDadKb.Selected.'Review Due On', locAdmKbTry: false})
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =70
+                                    TemplateSize: =74
                                   Children:
                                     - conDadKbRow:
                                         Control: GroupContainer
@@ -1555,9 +1609,9 @@ Screens:
                                           DropShadow: =DropShadow.None
                                           Fill: =If(ThisItem.'Knowledge Article' = locAdmKb.'Knowledge Article', nfColorInfoBg, nfColorSurface)
                                           Height: =Parent.TemplateHeight
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutGap: =2
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
                                           PaddingBottom: =12
                                           PaddingLeft: =12
                                           PaddingRight: =12
@@ -1568,65 +1622,92 @@ Screens:
                                           RadiusTopRight: =nfRadiusInner
                                           Width: =galDadKb.TemplateWidth
                                         Children:
-                                          - conDadKbTop:
+                                          - conDadKbRowMain:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
-                                                FillPortions: =0
-                                                Height: =26
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutGap: =8
+                                                FillPortions: =1
+                                                Height: =Max(0, conDadKbTop.Height + 2 + txtDadKbMeta.Height + 2 - 2)
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =2
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
                                               Children:
-                                                - txtDadKbTitle:
+                                                - conDadKbTop:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =0
+                                                      Height: =26
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =8
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                    Children:
+                                                      - txtDadKbTitle:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Color: =nfColorText
+                                                            FillPortions: =1
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =22
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =ThisItem.Title
+                                                            Wrap: =false
+                                                      - bdgDadKbPub:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: =If(ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, "Published", "Draft")
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: =If(ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, nfColorSuccessFg, nfColorNeutralFg)
+                                                            Content: =If(ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, "Published", "Draft")
+                                                            Fill: =If(ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, nfColorSuccessBg, nfColorNeutralBg)
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingLeft: =8
+                                                            PaddingRight: =8
+                                                            Width: =96
+                                                - txtDadKbMeta:
                                                     Control: ModernText
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Color: =nfColorText
-                                                      FillPortions: =1
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =22
-                                                      LayoutMinWidth: =0
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =nfColorMuted
+                                                      Height: =18
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =14
-                                                      Text: =ThisItem.Title
+                                                      Size: =12
+                                                      Text: =Text(ThisItem.Category) & If(IsBlank(ThisItem.'Review Due On'), " · no review date", " · review due " & Text(ThisItem.'Review Due On', "d mmm yyyy"))
                                                       Wrap: =false
-                                                - bdgDadKbPub:
-                                                    Control: ModernBadge
-                                                    Properties:
-                                                      AccessibleLabel: =If(ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, "Published", "Draft")
-                                                      Align: =Align.Center
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Appearance: =BadgeAppearance.Filled
-                                                      Color: =If(ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, nfColorSuccessFg, nfColorNeutralFg)
-                                                      Content: =If(ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, "Published", "Draft")
-                                                      Fill: =If(ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, nfColorSuccessBg, nfColorNeutralBg)
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =24
-                                                      PaddingLeft: =8
-                                                      PaddingRight: =8
-                                                      Width: =96
-                                          - txtDadKbMeta:
-                                              Control: ModernText
+                                          - btnDadKbRowEdit:
+                                              Control: ModernButton
                                               Properties:
-                                                AccessibleLabel: =Self.Text
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                Color: =nfColorMuted
-                                                Height: =18
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                PaddingTop: =0
-                                                Size: =12
-                                                Text: =Text(ThisItem.Category) & If(IsBlank(ThisItem.'Review Due On'), " · no review date", " · review due " & Text(ThisItem.'Review Due On', "d mmm yyyy"))
-                                                Wrap: =false
+                                                AccessibleLabel: ="Edit " & ThisItem.Title
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =36
+                                                OnSelect: |-
+                                                  =UpdateContext({locAdmKb: ThisItem, locAdmPub: ThisItem.'Is Published' = 'Is Published (Knowledge Articles)'.Yes, locAdmReview: ThisItem.'Review Due On', locAdmKbTry: false})
+                                                Text: ="Edit"
+                                                Width: =72
                         - conDadSettings:
                             Control: GroupContainer
                             Variant: AutoLayout
@@ -1802,14 +1883,14 @@ Screens:
                                   Properties:
                                     AccessibleLabel: ="Portal settings"
                                     FillPortions: =0
-                                    Height: =CountRows(colAdmSettings) * (86 + 6) + 6
+                                    Height: =CountRows(colAdmSettings) * (92 + 6) + 6
                                     Items: =colAdmSettings
                                     OnSelect: |-
                                       =UpdateContext({locAdmSet: galDadSet.Selected})
                                     ShowScrollbar: =false
                                     TabIndex: =0
                                     TemplatePadding: =6
-                                    TemplateSize: =86
+                                    TemplateSize: =92
                                   Children:
                                     - conDadSetRow:
                                         Control: GroupContainer
@@ -1820,9 +1901,9 @@ Screens:
                                           DropShadow: =DropShadow.None
                                           Fill: =If(ThisItem.'Portal Setting' = locAdmSet.'Portal Setting', nfColorInfoBg, nfColorSurface)
                                           Height: =Parent.TemplateHeight
-                                          LayoutAlignItems: =LayoutAlignItems.Stretch
-                                          LayoutDirection: =LayoutDirection.Vertical
-                                          LayoutGap: =2
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
                                           PaddingBottom: =12
                                           PaddingLeft: =12
                                           PaddingRight: =12
@@ -1833,67 +1914,94 @@ Screens:
                                           RadiusTopRight: =nfRadiusInner
                                           Width: =galDadSet.TemplateWidth
                                         Children:
-                                          - conDadSetTop:
+                                          - conDadSetRowMain:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
-                                                FillPortions: =0
-                                                Height: =26
-                                                LayoutAlignItems: =LayoutAlignItems.Center
-                                                LayoutDirection: =LayoutDirection.Horizontal
-                                                LayoutGap: =8
+                                                FillPortions: =1
+                                                Height: =Max(0, conDadSetTop.Height + 2 + txtDadSetDesc.Height + 2 - 2)
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =2
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
                                               Children:
-                                                - txtDadSetKey:
-                                                    Control: ModernText
+                                                - conDadSetTop:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
                                                     Properties:
-                                                      AccessibleLabel: =Self.Text
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Color: =nfColorText
-                                                      FillPortions: =1
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =22
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =0
+                                                      Height: =26
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =8
+                                                      LayoutMinHeight: =0
                                                       LayoutMinWidth: =0
-                                                      PaddingBottom: =0
-                                                      PaddingLeft: =0
-                                                      PaddingRight: =0
-                                                      PaddingTop: =0
-                                                      Size: =14
-                                                      Text: =ThisItem.Key
-                                                      Wrap: =false
-                                                - txtDadSetVal:
+                                                    Children:
+                                                      - txtDadSetKey:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Color: =nfColorText
+                                                            FillPortions: =1
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =22
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =ThisItem.Key
+                                                            Wrap: =false
+                                                      - txtDadSetVal:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            Align: =Align.Right
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Color: =nfColorSky
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =22
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =13
+                                                            Text: =ThisItem.Value
+                                                            Width: =Min(240, Parent.Width * 0.4)
+                                                            Wrap: =false
+                                                - txtDadSetDesc:
                                                     Control: ModernText
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
-                                                      Align: =Align.Right
-                                                      AlignInContainer: =AlignInContainer.Center
-                                                      Color: =nfColorSky
-                                                      FontWeight: =FontWeight.Semibold
-                                                      Height: =22
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =nfColorMuted
+                                                      Height: =36
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =13
-                                                      Text: =ThisItem.Value
-                                                      Width: =Min(240, Parent.Width * 0.4)
-                                                      Wrap: =false
-                                          - txtDadSetDesc:
-                                              Control: ModernText
+                                                      Size: =12
+                                                      Text: =Coalesce(ThisItem.Description, "") & " (" & ThisItem.'Value Type' & ")"
+                                                      Wrap: =true
+                                          - btnDadSetRowEdit:
+                                              Control: ModernButton
                                               Properties:
-                                                AccessibleLabel: =Self.Text
-                                                AlignInContainer: =AlignInContainer.Stretch
-                                                Color: =nfColorMuted
+                                                AccessibleLabel: ="Edit " & ThisItem.Key
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
                                                 Height: =36
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                PaddingTop: =0
-                                                Size: =12
-                                                Text: =Coalesce(ThisItem.Description, "") & " (" & ThisItem.'Value Type' & ")"
-                                                Wrap: =true
+                                                OnSelect: |-
+                                                  =UpdateContext({locAdmSet: ThisItem})
+                                                Text: ="Edit"
+                                                Width: =72
                         - conDadAudit:
                             Control: GroupContainer
                             Variant: AutoLayout
