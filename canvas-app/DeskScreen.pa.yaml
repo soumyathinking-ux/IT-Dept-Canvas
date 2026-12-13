@@ -607,7 +607,7 @@ Screens:
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
                                     FillPortions: =0
-                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDskAttTitle.Height + 12 + txtDskAttSub.Height + 12 + If(galDskAttention.Visible, galDskAttention.Height + 12, 0) + If(txtDskAttEmpty.Visible, txtDskAttEmpty.Height + 12, 0) - 12)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDskAttCardTitle.Height + 12 + txtDskAttCardSub.Height + 12 + If(galDskAttention.Visible, galDskAttention.Height + 12, 0) + If(txtDskAttEmpty.Visible, txtDskAttEmpty.Height + 12, 0) - 12)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =12
@@ -622,7 +622,7 @@ Screens:
                                     RadiusTopLeft: =nfRadiusCard
                                     RadiusTopRight: =nfRadiusCard
                                   Children:
-                                    - txtDskAttTitle:
+                                    - txtDskAttCardTitle:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -637,7 +637,7 @@ Screens:
                                           Size: =18
                                           Text: ="Needs attention"
                                           Wrap: =false
-                                    - txtDskAttSub:
+                                    - txtDskAttCardSub:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -816,7 +816,7 @@ Screens:
                               DropShadow: =DropShadow.Semilight
                               Fill: =nfColorSurface
                               FillPortions: =0
-                              Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDskQTitle.Height + 12 + galDskViews.Height + 12 + inpDskSearch.Height + 12 + txtDskQCaption.Height + 12 + If(galDskQueue.Visible, galDskQueue.Height + 12, 0) + If(txtDskQEmpty.Visible, txtDskQEmpty.Height + 12, 0) - 12)
+                              Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDskQCardTitle.Height + 12 + galDskViews.Height + 12 + inpDskSearch.Height + 12 + txtDskQCaption.Height + 12 + If(galDskQueue.Visible, galDskQueue.Height + 12, 0) + If(txtDskQEmpty.Visible, txtDskQEmpty.Height + 12, 0) - 12)
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =12
@@ -832,7 +832,7 @@ Screens:
                               RadiusTopRight: =nfRadiusCard
                               Visible: =locDskTab = "queue"
                             Children:
-                              - txtDskQTitle:
+                              - txtDskQCardTitle:
                                   Control: ModernText
                                   Properties:
                                     AccessibleLabel: =Self.Text

@@ -421,7 +421,7 @@ Screens:
                             Properties:
                               DropShadow: =DropShadow.None
                               FillPortions: =0
-                              Height: =Max(0, conDtkHeader.Height + 20 + conDtkStages.Height + 20 + htmDtkRules.Height + 20 + conDtkTriage.Height + 20 + conDtkInvest.Height + 20 + conDtkResolve.Height + 20 + conDtkClose.Height + 20 + conDtkActions.Height + 20 + conDtkNotes.Height + 20 - 20)
+                              Height: =Max(0, conDtkTicketCard.Height + 20 + conDtkStages.Height + 20 + htmDtkRules.Height + 20 + conDtkTriage.Height + 20 + conDtkInvest.Height + 20 + conDtkResolve.Height + 20 + conDtkClose.Height + 20 + conDtkActions.Height + 20 + conDtkNotes.Height + 20 - 20)
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =20
@@ -429,7 +429,7 @@ Screens:
                               LayoutMinWidth: =0
                               Visible: =!IsBlank(gblDeskTicket)
                             Children:
-                              - conDtkHeader:
+                              - conDtkTicketCard:
                                   Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
@@ -550,7 +550,7 @@ Screens:
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
                                     FillPortions: =0
-                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkStagesTitle.Height + 12 + txtDtkStagesSub.Height + 12 + galDtkStages.Height + 12 - 12)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkStagesCardTitle.Height + 12 + txtDtkStagesCardSub.Height + 12 + galDtkStages.Height + 12 - 12)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =12
@@ -565,7 +565,7 @@ Screens:
                                     RadiusTopLeft: =nfRadiusCard
                                     RadiusTopRight: =nfRadiusCard
                                   Children:
-                                    - txtDtkStagesTitle:
+                                    - txtDtkStagesCardTitle:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -580,7 +580,7 @@ Screens:
                                           Size: =18
                                           Text: ="IT Ticket Lifecycle"
                                           Wrap: =false
-                                    - txtDtkStagesSub:
+                                    - txtDtkStagesCardSub:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -701,7 +701,7 @@ Screens:
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
                                     FillPortions: =0
-                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkTriageTitle.Height + 10 + If(txtDtkLockNote.Visible, txtDtkLockNote.Height + 10, 0) + txtDtkCatLbl.Height + 10 + galDtkCategory.Height + 10 + txtDtkPriLbl.Height + 10 + galDtkPriority.Height + 10 + txtDtkSvcLbl.Height + 10 + galDtkService.Height + 10 + txtDtkTriLbl.Height + 10 + galDtkTriage.Height + 10 - 10)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkTriageCardTitle.Height + 10 + If(txtDtkLockNote.Visible, txtDtkLockNote.Height + 10, 0) + txtDtkCatLbl.Height + 10 + galDtkCategory.Height + 10 + txtDtkPriLbl.Height + 10 + galDtkPriority.Height + 10 + txtDtkSvcLbl.Height + 10 + galDtkService.Height + 10 + txtDtkTriLbl.Height + 10 + galDtkTriageDone.Height + 10 - 10)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =10
@@ -716,7 +716,7 @@ Screens:
                                     RadiusTopLeft: =nfRadiusCard
                                     RadiusTopRight: =nfRadiusCard
                                   Children:
-                                    - txtDtkTriageTitle:
+                                    - txtDtkTriageCardTitle:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -926,13 +926,13 @@ Screens:
                                           Size: =14
                                           Text: ="Triage complete"
                                           Wrap: =false
-                                    - galDtkTriage:
+                                    - galDtkTriageDone:
                                         Control: Gallery
                                         Variant: Vertical
                                         Properties:
                                           AccessibleLabel: ="Triage complete"
                                           FillPortions: =0
-                                          Height: =RoundUp(2 / Max(1, Min(2, RoundDown((galDtkTriage.Width - 4) / 120, 0))), 0) * 44 + 4
+                                          Height: =RoundUp(2 / Max(1, Min(2, RoundDown((galDtkTriageDone.Width - 4) / 120, 0))), 0) * 44 + 4
                                           Items: |-
                                             =Table({V: true, L: "Yes"}, {V: false, L: "No"})
                                           ShowScrollbar: =false
@@ -941,7 +941,7 @@ Screens:
                                           TemplateSize: =40
                                           WrapCount: =Max(1, Min(2, RoundDown((Self.Width - 4) / 120, 0)))
                                         Children:
-                                          - conDtkTriage:
+                                          - conDtkTriageDone:
                                               Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
@@ -950,9 +950,9 @@ Screens:
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                Width: =galDtkTriage.TemplateWidth
+                                                Width: =galDtkTriageDone.TemplateWidth
                                               Children:
-                                                - btnDtkTriage:
+                                                - btnDtkTriageDone:
                                                     Control: ModernButton
                                                     Properties:
                                                       AccessibleLabel: =ThisItem.L & If(ThisItem.V = locTriage, ", selected", "")
@@ -975,7 +975,7 @@ Screens:
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
                                     FillPortions: =0
-                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkInvTitle.Height + 10 + txtDtkStatusLbl.Height + 10 + galDtkStatus.Height + 10 + If(txtDtkHoldLbl.Visible, txtDtkHoldLbl.Height + 10, 0) + If(galDtkHold.Visible, galDtkHold.Height + 10, 0) + If(txtDtkHoldErr.Visible, txtDtkHoldErr.Height + 10, 0) + txtDtkFrLbl.Height + 10 + conDtkFr.Height + 10 - 10)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkInvCardTitle.Height + 10 + txtDtkStatusLbl.Height + 10 + galDtkStatus.Height + 10 + If(txtDtkHoldLbl.Visible, txtDtkHoldLbl.Height + 10, 0) + If(galDtkHold.Visible, galDtkHold.Height + 10, 0) + If(txtDtkHoldErr.Visible, txtDtkHoldErr.Height + 10, 0) + txtDtkFrLbl.Height + 10 + conDtkFr.Height + 10 - 10)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =10
@@ -990,7 +990,7 @@ Screens:
                                     RadiusTopLeft: =nfRadiusCard
                                     RadiusTopRight: =nfRadiusCard
                                   Children:
-                                    - txtDtkInvTitle:
+                                    - txtDtkInvCardTitle:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -1199,7 +1199,7 @@ Screens:
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
                                     FillPortions: =0
-                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkResTitle.Height + 10 + txtDtkDescLbl.Height + 10 + inpDtkDesc.Height + 10 + If(txtDtkDescErr.Visible, txtDtkDescErr.Height + 10, 0) + txtDtkResLbl.Height + 10 + inpDtkResolution.Height + 10 + If(txtDtkResErr.Visible, txtDtkResErr.Height + 10, 0) + txtDtkResOnLbl.Height + 10 + conDtkResOn.Height + 10 + If(txtDtkResOnErr.Visible, txtDtkResOnErr.Height + 10, 0) + txtDtkArtLbl.Height + 10 + txtDtkArtCurrent.Height + 10 + inpDtkArtSearch.Height + 10 + galDtkArticles.Height + 10 - 10)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkResCardTitle.Height + 10 + txtDtkDescLbl.Height + 10 + inpDtkDesc.Height + 10 + If(txtDtkDescErr.Visible, txtDtkDescErr.Height + 10, 0) + txtDtkResLbl.Height + 10 + inpDtkResolution.Height + 10 + If(txtDtkResErr.Visible, txtDtkResErr.Height + 10, 0) + txtDtkResOnLbl.Height + 10 + conDtkResOn.Height + 10 + If(txtDtkResOnErr.Visible, txtDtkResOnErr.Height + 10, 0) + txtDtkArtLbl.Height + 10 + txtDtkArtCurrent.Height + 10 + inpDtkArtSearch.Height + 10 + galDtkArticles.Height + 10 - 10)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =10
@@ -1214,7 +1214,7 @@ Screens:
                                     RadiusTopLeft: =nfRadiusCard
                                     RadiusTopRight: =nfRadiusCard
                                   Children:
-                                    - txtDtkResTitle:
+                                    - txtDtkResCardTitle:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -1502,7 +1502,7 @@ Screens:
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
                                     FillPortions: =0
-                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkClsTitle.Height + 10 + txtDtkConfLbl.Height + 10 + galDtkConfirmed.Height + 10 - 10)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkClsCardTitle.Height + 10 + txtDtkConfLbl.Height + 10 + galDtkConfirmed.Height + 10 - 10)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =10
@@ -1517,7 +1517,7 @@ Screens:
                                     RadiusTopLeft: =nfRadiusCard
                                     RadiusTopRight: =nfRadiusCard
                                   Children:
-                                    - txtDtkClsTitle:
+                                    - txtDtkClsCardTitle:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -1672,7 +1672,7 @@ Screens:
                                     DropShadow: =DropShadow.Semilight
                                     Fill: =nfColorSurface
                                     FillPortions: =0
-                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkNotesTitle.Height + 10 + txtDtkNotesSub.Height + 10 + If(galDtkNotes.Visible, galDtkNotes.Height + 10, 0) + If(txtDtkNotesEmpty.Visible, txtDtkNotesEmpty.Height + 10, 0) + txtDtkAddNoteLbl.Height + 10 + inpDtkNoteSubject.Height + 10 + galDtkNoteType.Height + 10 + inpDtkNoteMinutes.Height + 10 + inpDtkNoteBody.Height + 10 + conDtkNoteActions.Height + 10 - 10)
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkNotesCardTitle.Height + 10 + txtDtkNotesCardSub.Height + 10 + If(galDtkNotes.Visible, galDtkNotes.Height + 10, 0) + If(txtDtkNotesEmpty.Visible, txtDtkNotesEmpty.Height + 10, 0) + txtDtkAddNoteLbl.Height + 10 + inpDtkNoteSubject.Height + 10 + galDtkNoteType.Height + 10 + inpDtkNoteMinutes.Height + 10 + inpDtkNoteBody.Height + 10 + conDtkNoteActions.Height + 10 - 10)
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =10
@@ -1687,7 +1687,7 @@ Screens:
                                     RadiusTopLeft: =nfRadiusCard
                                     RadiusTopRight: =nfRadiusCard
                                   Children:
-                                    - txtDtkNotesTitle:
+                                    - txtDtkNotesCardTitle:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
@@ -1702,7 +1702,7 @@ Screens:
                                           Size: =18
                                           Text: ="Work notes"
                                           Wrap: =false
-                                    - txtDtkNotesSub:
+                                    - txtDtkNotesCardSub:
                                         Control: ModernText
                                         Properties:
                                           AccessibleLabel: =Self.Text
