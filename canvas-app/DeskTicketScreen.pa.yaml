@@ -533,7 +533,7 @@ Screens:
                                           AccessibleLabel: =Self.Text
                                           AlignInContainer: =AlignInContainer.Stretch
                                           Color: =nfColorMuted
-                                          Height: =40
+                                          Height: =If(App.Width >= 760, 40, 80)
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
