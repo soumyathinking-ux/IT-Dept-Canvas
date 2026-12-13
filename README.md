@@ -1,12 +1,12 @@
 # IT Service Desk Portal (Power Platform solution)
 
-A complete IT service desk built on Microsoft Power Platform, packaged as one Dataverse solution (`ITServiceDeskPortal`, publisher prefix `itd`). Employees use a responsive **canvas app** to raise tickets, read the knowledge base, check service health and see their devices. Agents and administrators work from a **model-driven console**, an **admin agent** in Copilot Studio, and a **Power BI** report, while **Power Automate flows** enforce SLAs, keep data clean and notify the right people.
+A complete IT service desk built on Microsoft Power Platform, packaged as one Dataverse solution (`ITServiceDeskPortal`, publisher prefix `itd`). Employees use a responsive **canvas app** to raise tickets, read the knowledge base, check service health and see their devices. Agents and administrators work from a **model-driven console** (or the same console as screens inside the canvas app), an **admin agent** in Copilot Studio, and a **Power BI** report, while **Power Automate flows** enforce SLAs, keep data clean and notify the right people.
 
 ## What's in the solution
 
 | Part | Folder | What it does |
 | --- | --- | --- |
-| Canvas app (employees) | [`canvas-app/`](canvas-app) | 9-screen self-service portal on Dataverse and SharePoint, with Entra ID sign-in checked against a Dataverse access list, and an admin-only Admin Assistant screen where IT administrators chat with the admin agent. |
+| Canvas app (employees) | [`canvas-app/`](canvas-app) | 12-screen all-in-one portal on Dataverse and SharePoint, with Entra ID sign-in checked against a Dataverse access list. Employees get self-service; service desk staff get the console's queue, ticket stages, rules, notes and administration as canvas screens; IT administrators also get an in-app chat with the admin agent. |
 | Model-driven app (staff) | [`model-driven-app/`](model-driven-app) | IT Service Desk Console, built and published: three-area sitemap, 7 forms, a ticket lifecycle business process flow, 7 business rules, 18 views, 8 charts, a 6-tile operations dashboard, and agent and admin security roles. |
 | Power Automate flows | [`flows/`](flows) | 12 solution-aware flows across Dataverse and SharePoint: ticket triage and SLA timers, breach escalation, status notices, auto-close of resolved tickets, outage announcement sync, warranty expiry alerts, sign-in lockout guard, a settings guard with audit, the three flows the admin agent calls, and the chat flow behind the in-app Admin Assistant. |
 | Copilot Studio admin agent | [`copilot-agent/`](copilot-agent) | Classic, topic-based agent for IT admins. 17 hand-built topics for tickets, service status, knowledge base, devices, settings and summaries. Every change checks the admin role, asks for a yes and writes an audit record. It never deletes anything. |
@@ -48,6 +48,12 @@ All data shown is sample data from a development environment.
 | ![Service status: overall health banner, per-service status and announcements](docs/screenshots/service-status.png) | ![My devices: device cards with status and warranty bars](docs/screenshots/my-devices.png) |
 | **Admin assistant (IT administrators only)** | **Admin assistant on a phone** |
 | ![Admin assistant: an IT administrator asks the IT Admin Agent for open tickets and SLA breaches inside the portal](docs/screenshots/admin-assistant.png) | ![Admin assistant at phone width: icon menu, wrapped suggestion chips and an icon-only Send and New chat](docs/screenshots/admin-assistant-phone.png) |
+| **Service desk overview (staff)** | **Ticket queue (staff)** |
+| ![Service desk overview: six KPI tiles with View links, plus open tickets by priority and category](docs/screenshots/service-desk-overview.jpg) | ![Ticket queue: eight saved filters with counts, search, and a ticket row with status, priority and SLA badges](docs/screenshots/service-desk-queue.jpg) |
+| **Ticket with lifecycle stages (staff)** | **Administration (IT administrators)** |
+| ![Ticket screen: header with badges, and the four lifecycle stages Triage, Investigate, Resolve and Close. Requester email blurred](docs/screenshots/service-desk-ticket.jpg) | ![Administration: users and access, service status, knowledge, portal settings, audit log and sign-in log tabs. Email blurred](docs/screenshots/service-desk-admin.jpg) |
+| **Ticket queue on a phone** | |
+| ![Ticket queue at phone width: filters stacked, badges wrap onto a second line](docs/screenshots/service-desk-phone.jpg) | |
 
 ## Canvas app (employees)
 
@@ -64,6 +70,9 @@ All data shown is sample data from a development environment.
 | **ServiceStatusScreen** | Overall health banner, per-service status with messages, and active announcements. Refreshable. |
 | **MyDevicesScreen** | Card grid of hardware assigned to the user, with in-repair and warranty-expired filters and "report a problem" on each device. |
 | **AdminAssistantScreen** | IT administrators only. A chat with the IT Admin Agent inside the portal: suggestion chips, message history, Send and New chat. It calls the *ITSD Admin - Agent chat* flow, which checks the caller's admin role again before every message. The *Admin Assistant* link appears in every page's menu only for IT Administrators; anyone else who opens the screen sees an "administrators only" notice. |
+| **DeskScreen** | Service desk staff (Service Desk Agent or IT Administrator) only. The console's home inside the canvas app: an **Overview** with six KPI tiles (open, waiting for triage, on hold, SLA breached, high and critical, resolved today) and open tickets by priority and category, plus a **Queue** with eight saved filters that mirror the console's views, search, and a row per ticket with status, priority and SLA badges. |
+| **DeskTicketScreen** | Works one ticket through the same four stages as the console's business process flow (Triage, Investigate, Resolve, Close). Applies the console's 7 business rules in the screen (for example, Critical priority makes the description required; On Hold shows and requires a hold reason), shows the work notes, and writes every saved change to the **Audit Logs** table. |
+| **DeskAdminScreen** | IT administrators only. Users and access (portal role and access status), service status, knowledge articles, portal settings, and read-only audit and sign-in logs, as in the console's Administration area. Every save writes an audit record. |
 
 #### Design ("Midnight Aurora" theme)
 
@@ -82,6 +91,21 @@ All data shown is sample data from a development environment.
 - Accessible labels on every element, keyboard tab stops and readable screen names.
 - Compiles with **zero errors and zero warnings**, and passes the App Checker and accessibility checker with no issues.
 - No delegation warnings: per-user data is queried with delegable filters, and the small SharePoint lists are cached per screen.
+
+### Service desk console inside the canvas app
+
+The model-driven **IT Service Desk Console** stays as it is. The canvas app now carries the same staff work as canvas screens, so the solution also runs as one all-in-one canvas app:
+
+| Console feature | In the canvas app |
+| --- | --- |
+| Operations dashboard | DeskScreen > Overview: KPI tiles and priority and category bars |
+| Ticket views | DeskScreen > Queue: eight filters with live counts and search |
+| Ticket form and lifecycle flow | DeskTicketScreen: Triage, Investigate, Resolve and Close stages, each complete when its fields are filled |
+| 7 business rules | Applied in the screen's own formulas (required fields, shown and hidden fields, locks) |
+| Areas and work notes | Notes list and add-note box on the ticket |
+| Administration area and audit log | DeskAdminScreen: six tabs; every save writes to Audit Logs |
+
+The *Service Desk* link appears in every page's menu only for Service Desk Agents and IT Administrators (`nfIsDeskStaff` in `App.Formulas`); the Administration tab needs an IT Administrator (`nfIsItAdmin`). Dataverse security roles still apply underneath. Ticket lists load up to the app's data row limit (500 by default) and the audit tab shows the latest 200 entries, which suits a desk of this size; a larger desk should move the queue filters to delegable server-side queries.
 
 ## Data model
 

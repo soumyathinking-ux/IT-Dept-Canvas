@@ -1,0 +1,2058 @@
+Screens:
+  DeskTicketScreen:
+    Properties:
+      Fill: =nfColorPage
+      LoadingSpinner: =LoadingSpinner.Data
+      LoadingSpinnerColor: =nfColorSky
+      OnVisible: |-
+        =If(nfIsDeskStaff && !IsBlank(gblDeskTicket),
+          Refresh('IT Tickets');
+          Set(gblDeskTicket, LookUp('IT Tickets', 'IT Ticket' = gblDeskTicket.'IT Ticket'));
+          UpdateContext({
+            locStatus: gblDeskTicket.'Ticket Status', locPriority: gblDeskTicket.Priority, locCategory: gblDeskTicket.Category,
+            locService: gblDeskTicket.'Affected Service', locTriage: gblDeskTicket.'Triage Complete' = 'Triage Complete (IT Tickets)'.Yes,
+            locHold: gblDeskTicket.'Hold Reason', locFirstResp: gblDeskTicket.'First Response On', locResolvedOn: gblDeskTicket.'Resolved On',
+            locArticle: gblDeskTicket.'Resolution Article', locConfirmed: gblDeskTicket.'Requester Confirmed Fix' = 'Requester Confirmed Fix (IT Tickets)'.Yes,
+            locAttempted: false, locNoteType: Blank(), locNoteAttempted: false
+          });
+          ClearCollect(colDeskNotes, Sort(Filter('Ticket Notes', Ticket.'IT Ticket' = gblDeskTicket.'IT Ticket'), 'Created On', SortOrder.Descending));
+          ClearCollect(colDeskArticles, Sort(Filter('Knowledge Articles', 'Is Published' = 'Is Published (Knowledge Articles)'.Yes), Title));
+          ClearCollect(colDeskServices, Sort('IT Services', 'Sort Order'))
+        )
+    Children:
+      - conDtkRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfColorPage
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conDtkHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =116
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                Children:
+                  - conDtkTopBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfColorNavy
+                        FillPortions: =0
+                        Height: =64
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =If(App.Width >= 960, 40, 16)
+                        PaddingRight: =If(App.Width >= 960, 40, 16)
+                      Children:
+                        - conDtkBrand:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - conDtkLogoTile:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfColorSky
+                                    FillPortions: =0
+                                    Height: =40
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    Width: =40
+                                  Children:
+                                    - icoDtkLogo:
+                                        Control: ModernIcon
+                                        Properties:
+                                          AccessibleLabel: ="IT Service Desk logo"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =24
+                                          Icon: ="Toolbox"
+                                          IconColor: =RGBA(255, 255, 255, 1)
+                                          Width: =24
+                              - txtDtkBrand:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="IT Service Desk"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =30
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =19
+                                    Text: ="IT Service Desk"
+                                    Visible: =App.Width >= 480
+                                    Width: =180
+                                    Wrap: =false
+                        - conDtkUserArea:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Width: =If(IsBlank(gblPortalUser), 112, 36 + 12 + If(App.Width >= 760, 220 + 12, 0) + If(App.Width >= 480, 120, 44))
+                            Children:
+                              - avtDtkUser:
+                                  Control: ModernAvatar
+                                  Properties:
+                                    AccessibleLabel: ="Profile photo of " & User().FullName
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Badge: =PresenceBadge.None
+                                    Height: =36
+                                    LayoutMinHeight: =36
+                                    LayoutMinWidth: =36
+                                    Name: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Shape: =AvatarShape.Circular
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =36
+                              - txtDtkUserName:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Signed in as " & Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Align: =Align.Right
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: =Coalesce(gblPortalUser.'Full Name', User().FullName)
+                                    Visible: =!IsBlank(gblPortalUser) && App.Width >= 760
+                                    Width: =220
+                                    Wrap: =false
+                              - btnDtkSignOut:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Sign out of the IT portal"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =nfColorSkyLight
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Icon: ="ArrowExit"
+                                    OnSelect: |-
+                                      =Set(gblPortalUser, Blank());
+                                      Set(gblDenyReason, Blank());
+                                      Set(gblLastSignIn, Blank());
+                                      Set(gblTicketPrefill, Blank());
+                                      Set(gblFocusTicketNumber, Blank());
+                                      Set(gblKbFocusArticle, Blank());
+                                      Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: =If(App.Width >= 480, "Sign out", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 480, 120, 44)
+                              - btnDtkSignIn:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Go to the sign-in page"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    OnSelect: =Navigate(LoginScreen, ScreenTransition.Fade)
+                                    Text: ="Sign in"
+                                    Visible: =IsBlank(gblPortalUser)
+                                    Width: =112
+                  - conDtkNavBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfColorNavy2
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =If(App.Width >= 960, 40, 16)
+                        PaddingRight: =If(App.Width >= 960, 40, 16)
+                      Children:
+                        - conDtkNavLinks:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =4
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - btnDtkNavHome:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Home"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Home")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Home", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 88, 44)
+                              - btnDtkNavMyTickets:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="My Tickets"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "TextBulletListSquare")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(MyTicketsScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "My Tickets", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 112, 44)
+                              - btnDtkNavKb:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Knowledge Base"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Library")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(KnowledgeBaseScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Knowledge Base", "")
+                                    Width: =If(App.Width >= 960, 136, 44)
+                              - btnDtkNavStatus:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Service Status"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "PulseSquare")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(ServiceStatusScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Service Status", "")
+                                    Width: =If(App.Width >= 960, 132, 44)
+                              - btnDtkNavDevices:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="My Devices"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Laptop")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(MyDevicesScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "My Devices", "")
+                                    Visible: =!IsBlank(gblPortalUser)
+                                    Width: =If(App.Width >= 960, 116, 44)
+                              - btnDtkNavDesk:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Service Desk (current page)"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Icon: =If(App.Width >= 1200, "", "AppsList")
+                                    Layout: =If(App.Width >= 1200, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(DeskScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 1200, "Service Desk", "")
+                                    Visible: =nfIsDeskStaff
+                                    Width: =If(App.Width >= 1200, 124, 44)
+                              - btnDtkNavAdmin:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Admin Assistant"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Color: =nfColorNavText
+                                    Height: =44
+                                    Icon: =If(App.Width >= 960, "", "Chat")
+                                    Layout: =If(App.Width >= 960, ButtonLayout.TextOnly, ButtonLayout.IconOnly)
+                                    OnSelect: =Navigate(AdminAssistantScreen, ScreenTransition.None)
+                                    Text: =If(App.Width >= 960, "Admin Assistant", "")
+                                    Visible: =nfIsItAdmin
+                                    Width: =If(App.Width >= 960, 148, 44)
+                        - btnDtkNavNewTicket:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="New ticket"
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =nfColorSkyLight
+                              Color: =RGBA(255, 255, 255, 1)
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Icon: ="Add"
+                              OnSelect: |-
+                                =Set(gblTicketPrefill, Blank());
+                                Navigate(NewTicketScreen, ScreenTransition.None)
+                              Text: =If(App.Width >= 960, "New ticket", "")
+                              Visible: =!IsBlank(gblPortalUser)
+                              Width: =If(App.Width >= 960, 132, 44)
+            - conDtkBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =Max(If(conDtkContent.Visible, conDtkContent.Height, txtDtkNoAccess.Height) + 56, DeskTicketScreen.Height - 172)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =32
+                  PaddingTop: =24
+                Children:
+                  - conDtkContent:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Max(0, conDtkTop.Height + 20 + If(txtDtkMissing.Visible, txtDtkMissing.Height + 20, 0) + If(conDtkForm.Visible, conDtkForm.Height + 20, 0) - 20)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =20
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Visible: =nfIsDeskStaff
+                        Width: =Min(1200, App.Width - 2 * If(App.Width >= 960, 40, 16))
+                      Children:
+                        - conDtkTop:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - btnDtkBack:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Back to the ticket queue"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =nfColorSky
+                                    Color: =nfColorSky
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =40
+                                    Icon: ="ArrowLeft"
+                                    OnSelect: |-
+                                      =Navigate(DeskScreen, ScreenTransition.None, {locDskTab: "queue"})
+                                    Text: =If(App.Width >= 480, "Back to queue", "")
+                                    Width: =If(App.Width >= 480, 150, 44)
+                        - txtDtkMissing:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =nfColorMuted
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: ="Choose a ticket from the queue first."
+                              Visible: =IsBlank(gblDeskTicket)
+                              Wrap: =false
+                        - conDtkForm:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =Max(0, conDtkTicketCard.Height + 20 + conDtkStages.Height + 20 + htmDtkRules.Height + 20 + conDtkTriage.Height + 20 + conDtkInvest.Height + 20 + conDtkResolve.Height + 20 + conDtkClose.Height + 20 + conDtkActions.Height + 20 + conDtkNotes.Height + 20 - 20)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =20
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Visible: =!IsBlank(gblDeskTicket)
+                            Children:
+                              - conDtkTicketCard:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =0
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + conDtkHdrTop.Height + 8 + txtDtkTitle.Height + 8 + txtDtkMeta.Height + 8 - 8)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - conDtkHdrTop:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =26
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =8
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - txtDtkNumber:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =14
+                                                Text: =gblDeskTicket.'Ticket Number'
+                                                Width: =110
+                                                Wrap: =false
+                                          - bdgDtkStatus:
+                                              Control: ModernBadge
+                                              Properties:
+                                                AccessibleLabel: =Text(gblDeskTicket.'Ticket Status')
+                                                Align: =Align.Center
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =BadgeAppearance.Filled
+                                                Color: =Switch(gblDeskTicket.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoFg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleFg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningFg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessFg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralFg, nfColorNeutralFg)
+                                                Content: =Text(gblDeskTicket.'Ticket Status')
+                                                Fill: =Switch(gblDeskTicket.'Ticket Status', 'Ticket Status (IT Tickets)'.New, nfColorInfoBg, 'Ticket Status (IT Tickets)'.'In Progress', nfColorPurpleBg, 'Ticket Status (IT Tickets)'.'On Hold', nfColorWarningBg, 'Ticket Status (IT Tickets)'.Resolved, nfColorSuccessBg, 'Ticket Status (IT Tickets)'.Closed, nfColorNeutralBg, nfColorNeutralBg)
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                Width: =104
+                                          - bdgDtkPriority:
+                                              Control: ModernBadge
+                                              Properties:
+                                                AccessibleLabel: =Text(gblDeskTicket.Priority)
+                                                Align: =Align.Center
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =BadgeAppearance.Filled
+                                                Color: =Switch(gblDeskTicket.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralFg, 'Priority (IT Tickets)'.Medium, nfColorInfoFg, 'Priority (IT Tickets)'.High, nfColorWarningFg, 'Priority (IT Tickets)'.Critical, nfColorDangerFg, nfColorNeutralFg)
+                                                Content: =Text(gblDeskTicket.Priority)
+                                                Fill: =Switch(gblDeskTicket.Priority, 'Priority (IT Tickets)'.Low, nfColorNeutralBg, 'Priority (IT Tickets)'.Medium, nfColorInfoBg, 'Priority (IT Tickets)'.High, nfColorWarningBg, 'Priority (IT Tickets)'.Critical, nfColorDangerBg, nfColorNeutralBg)
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                Width: =84
+                                    - txtDtkTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =If(App.Width >= 760, 32, 60)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =22
+                                          Text: =gblDeskTicket.Title
+                                          Wrap: =true
+                                    - txtDtkMeta:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =If(App.Width >= 760, 40, 80)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Requested by " & Coalesce(gblDeskTicket.'Requester Name', "unknown") & " (" & Coalesce(gblDeskTicket.'Requester Email', "no email") & ") · opened " & Text(gblDeskTicket.'Created On', "d mmm yyyy, h:mm AM/PM") & If(IsBlank(gblDeskTicket.'SLA Due On'), "", " · SLA due " & Text(gblDeskTicket.'SLA Due On', "d mmm yyyy, h:mm AM/PM") & If(gblDeskTicket.'SLA Due On' < Now() && !(gblDeskTicket.'Ticket Status' = 'Ticket Status (IT Tickets)'.Resolved || gblDeskTicket.'Ticket Status' = 'Ticket Status (IT Tickets)'.Closed), " (breached)", ""))
+                                          Wrap: =true
+                              - conDtkStages:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =0
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkStagesCardTitle.Height + 12 + txtDtkStagesCardSub.Height + 12 + galDtkStages.Height + 12 - 12)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDtkStagesCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="IT Ticket Lifecycle"
+                                          Wrap: =false
+                                    - txtDtkStagesCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="The same four stages as the staff console. A stage completes when its fields are filled in."
+                                          Wrap: =false
+                                    - galDtkStages:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Ticket lifecycle stages: Triage, Investigate, Resolve, Close"
+                                          FillPortions: =0
+                                          Height: =RoundUp(4 / If(App.Width >= 640, 4, 2), 0) * (64 + 4) + 4
+                                          Items: |-
+                                            =With({
+                                              d1: locTriage && !IsBlank(locCategory) && !IsBlank(locPriority),
+                                              d2: !IsBlank(locFirstResp) && (locStatus = 'Ticket Status (IT Tickets)'.Resolved || locStatus = 'Ticket Status (IT Tickets)'.Closed),
+                                              d3: !IsBlank(Trim(inpDtkResolution.Text)) && !IsBlank(locResolvedOn),
+                                              d4: locStatus = 'Ticket Status (IT Tickets)'.Closed && locConfirmed},
+                                              Table(
+                                                {N: 1, Name: "Triage", Done: d1, Current: !d1},
+                                                {N: 2, Name: "Investigate", Done: d2, Current: d1 && !d2},
+                                                {N: 3, Name: "Resolve", Done: d3, Current: d1 && d2 && !d3},
+                                                {N: 4, Name: "Close", Done: d4, Current: d1 && d2 && d3 && !d4}))
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =64
+                                          WrapCount: =If(App.Width >= 640, 4, 2)
+                                        Children:
+                                          - conDtkStage:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                BorderColor: =If(ThisItem.Current, nfColorSky, If(ThisItem.Done, nfColorSuccessBg, nfColorBorder))
+                                                BorderThickness: =1
+                                                DropShadow: =DropShadow.None
+                                                Fill: =If(ThisItem.Current, nfColorSky, If(ThisItem.Done, nfColorSuccessBg, nfColorSurface))
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =2
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                PaddingBottom: =10
+                                                PaddingLeft: =10
+                                                PaddingRight: =10
+                                                PaddingTop: =10
+                                                RadiusBottomLeft: =nfRadiusInner
+                                                RadiusBottomRight: =nfRadiusInner
+                                                RadiusTopLeft: =nfRadiusInner
+                                                RadiusTopRight: =nfRadiusInner
+                                                Width: =galDtkStages.TemplateWidth
+                                              Children:
+                                                - txtDtkStageName:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Align: =Align.Center
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =If(ThisItem.Current, RGBA(255, 255, 255, 1), If(ThisItem.Done, nfColorSuccessFg, nfColorMuted))
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =22
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =14
+                                                      Text: =If(ThisItem.Done, "✓ ", ThisItem.N & ". ") & ThisItem.Name
+                                                      Wrap: =false
+                                                - txtDtkStageState:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Align: =Align.Center
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =If(ThisItem.Current, RGBA(255, 255, 255, 1), nfColorMuted)
+                                                      Height: =18
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =12
+                                                      Text: =If(ThisItem.Current, "Current stage", If(ThisItem.Done, "Complete", "Not started"))
+                                                      Wrap: =false
+                              - htmDtkRules:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    AutoHeight: =true
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    HtmlText: |-
+                                      =With({rows: Table(
+                                        {On: locPriority = 'Priority (IT Tickets)'.Critical, T: "Critical priority: a description is required."},
+                                        {On: locStatus = 'Ticket Status (IT Tickets)'.Resolved, T: "Resolved: resolution and resolved time are required."},
+                                        {On: locStatus = 'Ticket Status (IT Tickets)'.Closed, T: "Closed: resolution is required; priority, category and service are locked."},
+                                        {On: locStatus = 'Ticket Status (IT Tickets)'.'On Hold', T: "On Hold: hold reason is shown and required."},
+                                        {On: !(locStatus = 'Ticket Status (IT Tickets)'.'On Hold'), T: "Not on hold: hold reason is hidden and cleared on save."})},
+                                        "<div style=""" & nfCssFont & "background:#EEF2FF;border:1px solid #C7D2FE;border-radius:12px;padding:14px 16px;box-sizing:border-box;width:100%;"">" &
+                                        "<div style=""font-size:13px;font-weight:600;color:#312E81;margin:0 0 6px 0;"">Form rules in effect</div>" &
+                                        Concat(Filter(rows, On), "<div style=""font-size:13px;line-height:20px;color:#3730A3;"">• " & T & "</div>") & "</div>")
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                              - conDtkTriage:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =0
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkTriageCardTitle.Height + 10 + If(txtDtkLockNote.Visible, txtDtkLockNote.Height + 10, 0) + txtDtkCatLbl.Height + 10 + galDtkCategory.Height + 10 + txtDtkPriLbl.Height + 10 + galDtkPriority.Height + 10 + txtDtkSvcLbl.Height + 10 + galDtkService.Height + 10 + txtDtkTriLbl.Height + 10 + galDtkTriageDone.Height + 10 - 10)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =10
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDtkTriageCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="1. Triage"
+                                          Wrap: =false
+                                    - txtDtkLockNote:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorWarningFg
+                                          Height: =18
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Priority, category and affected service are locked while the ticket is Closed."
+                                          Visible: =locStatus = 'Ticket Status (IT Tickets)'.Closed
+                                          Wrap: =false
+                                    - txtDtkCatLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Category"
+                                          Wrap: =false
+                                    - galDtkCategory:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Category choices"
+                                          FillPortions: =0
+                                          Height: =RoundUp(CountRows(Choices('IT Category')) / Max(1, Min(4, RoundDown((galDtkCategory.Width - 4) / 152, 0))), 0) * 44 + 4
+                                          Items: =Choices('IT Category')
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =40
+                                          WrapCount: =Max(1, Min(4, RoundDown((Self.Width - 4) / 152, 0)))
+                                        Children:
+                                          - conDtkCategory:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                Width: =galDtkCategory.TemplateWidth
+                                              Children:
+                                                - btnDtkCategory:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =Text(ThisItem.Value) & If(ThisItem.Value = locCategory, ", selected", "")
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =If(ThisItem.Value = locCategory, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =If(ThisItem.Value = locCategory, RGBA(255, 255, 255, 1), nfColorSky)
+                                                      DisplayMode: =If(locStatus = 'Ticket Status (IT Tickets)'.Closed, DisplayMode.Disabled, DisplayMode.Edit)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =40
+                                                      OnSelect: |-
+                                                        =UpdateContext({locCategory: ThisItem.Value})
+                                                      Text: =Text(ThisItem.Value)
+                                                      Width: =Parent.Width
+                                    - txtDtkPriLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Priority"
+                                          Wrap: =false
+                                    - galDtkPriority:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Priority choices"
+                                          FillPortions: =0
+                                          Height: =RoundUp(CountRows(Choices('IT Tickets'.Priority)) / Max(1, Min(4, RoundDown((galDtkPriority.Width - 4) / 152, 0))), 0) * 44 + 4
+                                          Items: =Choices('IT Tickets'.Priority)
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =40
+                                          WrapCount: =Max(1, Min(4, RoundDown((Self.Width - 4) / 152, 0)))
+                                        Children:
+                                          - conDtkPriority:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                Width: =galDtkPriority.TemplateWidth
+                                              Children:
+                                                - btnDtkPriority:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =Text(ThisItem.Value) & If(ThisItem.Value = locPriority, ", selected", "")
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =If(ThisItem.Value = locPriority, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =If(ThisItem.Value = locPriority, RGBA(255, 255, 255, 1), nfColorSky)
+                                                      DisplayMode: =If(locStatus = 'Ticket Status (IT Tickets)'.Closed, DisplayMode.Disabled, DisplayMode.Edit)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =40
+                                                      OnSelect: |-
+                                                        =UpdateContext({locPriority: ThisItem.Value})
+                                                      Text: =Text(ThisItem.Value)
+                                                      Width: =Parent.Width
+                                    - txtDtkSvcLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Affected service"
+                                          Wrap: =false
+                                    - galDtkService:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Affected service choices"
+                                          FillPortions: =0
+                                          Height: =RoundUp(CountRows(colDeskServices) / Max(1, Min(4, RoundDown((galDtkService.Width - 4) / 200, 0))), 0) * 44 + 4
+                                          Items: =colDeskServices
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =40
+                                          WrapCount: =Max(1, Min(4, RoundDown((Self.Width - 4) / 200, 0)))
+                                        Children:
+                                          - conDtkService:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                Width: =galDtkService.TemplateWidth
+                                              Children:
+                                                - btnDtkService:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =ThisItem.'Service Name' & If(ThisItem.'IT Service' = locService.'IT Service', ", selected", "")
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =If(ThisItem.'IT Service' = locService.'IT Service', ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =If(ThisItem.'IT Service' = locService.'IT Service', RGBA(255, 255, 255, 1), nfColorSky)
+                                                      DisplayMode: =If(locStatus = 'Ticket Status (IT Tickets)'.Closed, DisplayMode.Disabled, DisplayMode.Edit)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =40
+                                                      OnSelect: |-
+                                                        =UpdateContext({locService: ThisItem})
+                                                      Text: =ThisItem.'Service Name'
+                                                      Width: =Parent.Width
+                                    - txtDtkTriLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Triage complete"
+                                          Wrap: =false
+                                    - galDtkTriageDone:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Triage complete"
+                                          FillPortions: =0
+                                          Height: =RoundUp(2 / Max(1, Min(2, RoundDown((galDtkTriageDone.Width - 4) / 120, 0))), 0) * 44 + 4
+                                          Items: |-
+                                            =Table({V: true, L: "Yes"}, {V: false, L: "No"})
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =40
+                                          WrapCount: =Max(1, Min(2, RoundDown((Self.Width - 4) / 120, 0)))
+                                        Children:
+                                          - conDtkTriageDone:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                Width: =galDtkTriageDone.TemplateWidth
+                                              Children:
+                                                - btnDtkTriageDone:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =ThisItem.L & If(ThisItem.V = locTriage, ", selected", "")
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =If(ThisItem.V = locTriage, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =If(ThisItem.V = locTriage, RGBA(255, 255, 255, 1), nfColorSky)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =40
+                                                      OnSelect: |-
+                                                        =UpdateContext({locTriage: ThisItem.V})
+                                                      Text: =ThisItem.L
+                                                      Width: =Parent.Width
+                              - conDtkInvest:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =0
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkInvCardTitle.Height + 10 + txtDtkStatusLbl.Height + 10 + galDtkStatus.Height + 10 + If(txtDtkHoldLbl.Visible, txtDtkHoldLbl.Height + 10, 0) + If(galDtkHold.Visible, galDtkHold.Height + 10, 0) + If(txtDtkHoldErr.Visible, txtDtkHoldErr.Height + 10, 0) + txtDtkFrLbl.Height + 10 + conDtkFr.Height + 10 - 10)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =10
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDtkInvCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="2. Investigate"
+                                          Wrap: =false
+                                    - txtDtkStatusLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Status"
+                                          Wrap: =false
+                                    - galDtkStatus:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Ticket status choices"
+                                          FillPortions: =0
+                                          Height: =RoundUp(CountRows(Choices('IT Tickets'.'Ticket Status')) / Max(1, Min(5, RoundDown((galDtkStatus.Width - 4) / 140, 0))), 0) * 44 + 4
+                                          Items: =Choices('IT Tickets'.'Ticket Status')
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =40
+                                          WrapCount: =Max(1, Min(5, RoundDown((Self.Width - 4) / 140, 0)))
+                                        Children:
+                                          - conDtkStatus:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                Width: =galDtkStatus.TemplateWidth
+                                              Children:
+                                                - btnDtkStatus:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =Text(ThisItem.Value) & If(ThisItem.Value = locStatus, ", selected", "")
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =If(ThisItem.Value = locStatus, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =If(ThisItem.Value = locStatus, RGBA(255, 255, 255, 1), nfColorSky)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =40
+                                                      OnSelect: |-
+                                                        =UpdateContext({locStatus: ThisItem.Value, locResolvedOn: If(ThisItem.Value = 'Ticket Status (IT Tickets)'.Resolved && IsBlank(locResolvedOn), Now(), locResolvedOn)})
+                                                      Text: =Text(ThisItem.Value)
+                                                      Width: =Parent.Width
+                                    - txtDtkHoldLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Hold reason *"
+                                          Visible: =locStatus = 'Ticket Status (IT Tickets)'.'On Hold'
+                                          Wrap: =false
+                                    - galDtkHold:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Hold reason choices"
+                                          FillPortions: =0
+                                          Height: =RoundUp(CountRows(Choices('IT Tickets'.'Hold Reason')) / Max(1, Min(4, RoundDown((galDtkHold.Width - 4) / 180, 0))), 0) * 44 + 4
+                                          Items: =Choices('IT Tickets'.'Hold Reason')
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =40
+                                          Visible: =locStatus = 'Ticket Status (IT Tickets)'.'On Hold'
+                                          WrapCount: =Max(1, Min(4, RoundDown((Self.Width - 4) / 180, 0)))
+                                        Children:
+                                          - conDtkHold:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                Width: =galDtkHold.TemplateWidth
+                                              Children:
+                                                - btnDtkHold:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =Text(ThisItem.Value) & If(ThisItem.Value = locHold, ", selected", "")
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =If(ThisItem.Value = locHold, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =If(ThisItem.Value = locHold, RGBA(255, 255, 255, 1), nfColorSky)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =40
+                                                      OnSelect: |-
+                                                        =UpdateContext({locHold: ThisItem.Value})
+                                                      Text: =Text(ThisItem.Value)
+                                                      Width: =Parent.Width
+                                    - txtDtkHoldErr:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorDangerFg
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =18
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Choose a hold reason. On Hold tickets need one."
+                                          Visible: =locAttempted && (locStatus = 'Ticket Status (IT Tickets)'.'On Hold' && IsBlank(locHold))
+                                          Wrap: =false
+                                    - txtDtkFrLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="First response"
+                                          Wrap: =false
+                                    - conDtkFr:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =40
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =8
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - txtDtkFrValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Color: =nfColorText
+                                                FillPortions: =1
+                                                Height: =22
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =14
+                                                Text: =If(IsBlank(locFirstResp), "Not recorded yet", Text(locFirstResp, "d mmm yyyy, h:mm AM/PM"))
+                                                Wrap: =false
+                                          - btnDtkFrNow:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Record the first response time as now"
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =36
+                                                OnSelect: |-
+                                                  =UpdateContext({locFirstResp: Now()})
+                                                Text: ="Record now"
+                                                Visible: =IsBlank(locFirstResp)
+                                                Width: =132
+                              - conDtkResolve:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =0
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkResCardTitle.Height + 10 + txtDtkDescLbl.Height + 10 + inpDtkDesc.Height + 10 + If(txtDtkDescErr.Visible, txtDtkDescErr.Height + 10, 0) + txtDtkResLbl.Height + 10 + inpDtkResolution.Height + 10 + If(txtDtkResErr.Visible, txtDtkResErr.Height + 10, 0) + txtDtkResOnLbl.Height + 10 + conDtkResOn.Height + 10 + If(txtDtkResOnErr.Visible, txtDtkResOnErr.Height + 10, 0) + txtDtkArtLbl.Height + 10 + txtDtkArtCurrent.Height + 10 + inpDtkArtSearch.Height + 10 + galDtkArticles.Height + 10 - 10)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =10
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDtkResCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="3. Resolve"
+                                          Wrap: =false
+                                    - txtDtkDescLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Description" & If(locPriority = 'Priority (IT Tickets)'.Critical, " *", "")
+                                          Wrap: =false
+                                    - inpDtkDesc:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Ticket description"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Default: =gblDeskTicket.Description
+                                          Height: =110
+                                          TriggerOutput: =TriggerOutput.Delayed
+                                          Type: =TextInputType.Multiline
+                                          ValidationState: =If(locAttempted && locPriority = 'Priority (IT Tickets)'.Critical && IsBlank(Trim(Self.Text)), ValidationState.Error, ValidationState.None)
+                                    - txtDtkDescErr:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorDangerFg
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =18
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Add a description. Critical tickets need one."
+                                          Visible: =locAttempted && (locPriority = 'Priority (IT Tickets)'.Critical && IsBlank(Trim(inpDtkDesc.Text)))
+                                          Wrap: =false
+                                    - txtDtkResLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Resolution" & If((locStatus = 'Ticket Status (IT Tickets)'.Resolved || locStatus = 'Ticket Status (IT Tickets)'.Closed), " *", "")
+                                          Wrap: =false
+                                    - inpDtkResolution:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Resolution"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Default: =gblDeskTicket.Resolution
+                                          Height: =110
+                                          Placeholder: ="What fixed the problem?"
+                                          TriggerOutput: =TriggerOutput.Delayed
+                                          Type: =TextInputType.Multiline
+                                          ValidationState: =If(locAttempted && (locStatus = 'Ticket Status (IT Tickets)'.Resolved || locStatus = 'Ticket Status (IT Tickets)'.Closed) && IsBlank(Trim(Self.Text)), ValidationState.Error, ValidationState.None)
+                                    - txtDtkResErr:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorDangerFg
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =18
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Add the resolution. Resolved and Closed tickets need one."
+                                          Visible: =locAttempted && ((locStatus = 'Ticket Status (IT Tickets)'.Resolved || locStatus = 'Ticket Status (IT Tickets)'.Closed) && IsBlank(Trim(inpDtkResolution.Text)))
+                                          Wrap: =false
+                                    - txtDtkResOnLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Resolved on" & If(locStatus = 'Ticket Status (IT Tickets)'.Resolved, " *", "")
+                                          Wrap: =false
+                                    - conDtkResOn:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =40
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =8
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - txtDtkResOnValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Color: =nfColorText
+                                                FillPortions: =1
+                                                Height: =22
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =14
+                                                Text: =If(IsBlank(locResolvedOn), "Not set", Text(locResolvedOn, "d mmm yyyy, h:mm AM/PM"))
+                                                Wrap: =false
+                                          - btnDtkResOnNow:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Set the resolved time to now"
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =36
+                                                OnSelect: |-
+                                                  =UpdateContext({locResolvedOn: Now()})
+                                                Text: ="Set to now"
+                                                Width: =120
+                                          - btnDtkResOnClear:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Clear the resolved time"
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Transparent
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =nfColorSky
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =36
+                                                OnSelect: |-
+                                                  =UpdateContext({locResolvedOn: Blank()})
+                                                Text: ="Clear"
+                                                Visible: =!IsBlank(locResolvedOn)
+                                                Width: =88
+                                    - txtDtkResOnErr:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorDangerFg
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =18
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Set the resolved time. Resolved tickets need one."
+                                          Visible: =locAttempted && (locStatus = 'Ticket Status (IT Tickets)'.Resolved && IsBlank(locResolvedOn))
+                                          Wrap: =false
+                                    - txtDtkArtLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Resolution article"
+                                          Wrap: =false
+                                    - txtDtkArtCurrent:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: |-
+                                            =If(IsBlank(locArticle), "No article linked", "Linked: " & locArticle.Title)
+                                          Wrap: =false
+                                    - inpDtkArtSearch:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Search published articles"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =44
+                                          Placeholder: ="Search published articles"
+                                          TriggerOutput: =TriggerOutput.Delayed
+                                          Type: =TextInputType.Search
+                                    - galDtkArticles:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Published knowledge articles"
+                                          FillPortions: =0
+                                          Height: =CountRows(FirstN(Filter(colDeskArticles, IsBlank(Trim(inpDtkArtSearch.Text)) || Trim(inpDtkArtSearch.Text) in Title), 5)) * (50 + 4) + 4
+                                          Items: =FirstN(Filter(colDeskArticles, IsBlank(Trim(inpDtkArtSearch.Text)) || Trim(inpDtkArtSearch.Text) in Title), 5)
+                                          OnSelect: |-
+                                            =UpdateContext({locArticle: If(galDtkArticles.Selected.'Knowledge Article' = locArticle.'Knowledge Article', Blank(), galDtkArticles.Selected)})
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =50
+                                        Children:
+                                          - conDtkArtRow:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                BorderColor: =If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', nfColorSky, nfColorBorder)
+                                                BorderThickness: =If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', 2, 1)
+                                                DropShadow: =DropShadow.None
+                                                Fill: =If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', nfColorInfoBg, nfColorSurface)
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutGap: =12
+                                                PaddingBottom: =8
+                                                PaddingLeft: =8
+                                                PaddingRight: =8
+                                                PaddingTop: =8
+                                                RadiusBottomLeft: =nfRadiusInner
+                                                RadiusBottomRight: =nfRadiusInner
+                                                RadiusTopLeft: =nfRadiusInner
+                                                RadiusTopRight: =nfRadiusInner
+                                                Width: =galDtkArticles.TemplateWidth
+                                              Children:
+                                                - conDtkArtRowMain:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =1
+                                                      Height: =Max(0, txtDtkArtTitle.Height + 0 - 0)
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutGap: =0
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                    Children:
+                                                      - txtDtkArtTitle:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Stretch
+                                                            Color: =nfColorText
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =20
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =13
+                                                            Text: =ThisItem.Title
+                                                            Wrap: =false
+                                                - btnDtkArtLink:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', "Unlink ", "Link ") & ThisItem.Title
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      Appearance: =ButtonAppearance.Outline
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =nfColorSky
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =30
+                                                      OnSelect: |-
+                                                        =UpdateContext({locArticle: If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', Blank(), ThisItem)})
+                                                      Text: =If(ThisItem.'Knowledge Article' = locArticle.'Knowledge Article', "Unlink", "Link")
+                                                      Width: =80
+                              - conDtkClose:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =0
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkClsCardTitle.Height + 10 + txtDtkConfLbl.Height + 10 + galDtkConfirmed.Height + 10 - 10)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =10
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDtkClsCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="4. Close"
+                                          Wrap: =false
+                                    - txtDtkConfLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Requester confirmed the fix"
+                                          Wrap: =false
+                                    - galDtkConfirmed:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Requester confirmed the fix"
+                                          FillPortions: =0
+                                          Height: =RoundUp(2 / Max(1, Min(2, RoundDown((galDtkConfirmed.Width - 4) / 120, 0))), 0) * 44 + 4
+                                          Items: |-
+                                            =Table({V: true, L: "Yes"}, {V: false, L: "No"})
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =40
+                                          WrapCount: =Max(1, Min(2, RoundDown((Self.Width - 4) / 120, 0)))
+                                        Children:
+                                          - conDtkConfirmed:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                Width: =galDtkConfirmed.TemplateWidth
+                                              Children:
+                                                - btnDtkConfirmed:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =ThisItem.L & If(ThisItem.V = locConfirmed, ", selected", "")
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =If(ThisItem.V = locConfirmed, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =If(ThisItem.V = locConfirmed, RGBA(255, 255, 255, 1), nfColorSky)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =40
+                                                      OnSelect: |-
+                                                        =UpdateContext({locConfirmed: ThisItem.V})
+                                                      Text: =ThisItem.L
+                                                      Width: =Parent.Width
+                              - conDtkActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =48
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - btnDtkSave:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Save changes to this ticket"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: =ButtonAppearance.Primary
+                                          BasePaletteColor: =nfColorSky
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          OnSelect: |-
+                                            =UpdateContext({locAttempted: true});
+                                            With({errs: Filter(Table(
+                                                {Msg: "Add a description. Critical tickets need one.", Bad: locPriority = 'Priority (IT Tickets)'.Critical && IsBlank(Trim(inpDtkDesc.Text))},
+                                                {Msg: "Choose a hold reason.", Bad: locStatus = 'Ticket Status (IT Tickets)'.'On Hold' && IsBlank(locHold)},
+                                                {Msg: "Add the resolution.", Bad: (locStatus = 'Ticket Status (IT Tickets)'.Resolved || locStatus = 'Ticket Status (IT Tickets)'.Closed) && IsBlank(Trim(inpDtkResolution.Text))},
+                                                {Msg: "Set the resolved time.", Bad: locStatus = 'Ticket Status (IT Tickets)'.Resolved && IsBlank(locResolvedOn)}
+                                              ), Bad)},
+                                              If(CountRows(errs) > 0,
+                                                Notify("Fix " & CountRows(errs) & If(CountRows(errs) = 1, " field", " fields") & " before saving: " & First(errs).Msg, NotificationType.Error),
+                                                With({oldStatus: Text(gblDeskTicket.'Ticket Status'), oldPriority: Text(gblDeskTicket.Priority),
+                                                      saved: IfError(
+                                                        Patch('IT Tickets', LookUp('IT Tickets', 'IT Ticket' = gblDeskTicket.'IT Ticket'), {
+                                                          'Ticket Status': locStatus, Priority: locPriority, Category: locCategory, 'Affected Service': locService,
+                                                          'Triage Complete': If(locTriage, 'Triage Complete (IT Tickets)'.Yes, 'Triage Complete (IT Tickets)'.No),
+                                                          'Hold Reason': If(locStatus = 'Ticket Status (IT Tickets)'.'On Hold', locHold, Blank()),
+                                                          'First Response On': locFirstResp, 'Resolved On': locResolvedOn,
+                                                          Description: inpDtkDesc.Text, Resolution: inpDtkResolution.Text,
+                                                          'Resolution Article': locArticle,
+                                                          'Requester Confirmed Fix': If(locConfirmed, 'Requester Confirmed Fix (IT Tickets)'.Yes, 'Requester Confirmed Fix (IT Tickets)'.No)
+                                                        }),
+                                                        Notify("The ticket wasn't saved: " & FirstError.Message, NotificationType.Error); Blank())},
+                                                  If(!IsBlank(saved),
+                                                    IfError(Patch('Audit Logs', Defaults('Audit Logs'), {
+                                                      Summary: Left(saved.'Ticket Number' & " updated in the canvas service desk", 100),
+                                                      Action: "Ticket.Update", 'Actor Email': nfMyEmail, 'Target Table': "itd_ticket", 'Target Record': saved.'Ticket Number',
+                                                      'Old Value': "Status " & oldStatus & ", priority " & oldPriority,
+                                                      'New Value': "Status " & Text(saved.'Ticket Status') & ", priority " & Text(saved.Priority),
+                                                      Outcome: "Succeeded", Source: "Canvas app: Service Desk"}), true);
+                                                    Set(gblDeskTicket, saved);
+                                                    UpdateContext({locAttempted: false});
+                                                    Notify(saved.'Ticket Number' & " saved.", NotificationType.Success)
+                                                  ))))
+                                          Text: ="Save changes"
+                                          Width: =150
+                                    - btnDtkReset:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Undo unsaved changes"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: =ButtonAppearance.Outline
+                                          BasePaletteColor: =nfColorSky
+                                          Color: =nfColorSky
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          OnSelect: |-
+                                            =UpdateContext({locStatus: gblDeskTicket.'Ticket Status', locPriority: gblDeskTicket.Priority, locCategory: gblDeskTicket.Category,
+                                              locService: gblDeskTicket.'Affected Service', locTriage: gblDeskTicket.'Triage Complete' = 'Triage Complete (IT Tickets)'.Yes,
+                                              locHold: gblDeskTicket.'Hold Reason', locFirstResp: gblDeskTicket.'First Response On', locResolvedOn: gblDeskTicket.'Resolved On',
+                                              locArticle: gblDeskTicket.'Resolution Article', locConfirmed: gblDeskTicket.'Requester Confirmed Fix' = 'Requester Confirmed Fix (IT Tickets)'.Yes, locAttempted: false});
+                                            Reset(inpDtkDesc); Reset(inpDtkResolution)
+                                          Text: ="Undo changes"
+                                          Width: =140
+                              - conDtkNotes:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =nfColorBorder
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =nfColorSurface
+                                    FillPortions: =0
+                                    Height: =Max(0, 2 * (If(App.Width >= 760, 20, 16)) + txtDtkNotesCardTitle.Height + 10 + txtDtkNotesCardSub.Height + 10 + If(galDtkNotes.Visible, galDtkNotes.Height + 10, 0) + If(txtDtkNotesEmpty.Visible, txtDtkNotesEmpty.Height + 10, 0) + txtDtkAddNoteLbl.Height + 10 + inpDtkNoteSubject.Height + 10 + galDtkNoteType.Height + 10 + inpDtkNoteMinutes.Height + 10 + inpDtkNoteBody.Height + 10 + conDtkNoteActions.Height + 10 - 10)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =10
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =If(App.Width >= 760, 20, 16)
+                                    PaddingLeft: =If(App.Width >= 760, 20, 16)
+                                    PaddingRight: =If(App.Width >= 760, 20, 16)
+                                    PaddingTop: =If(App.Width >= 760, 20, 16)
+                                    RadiusBottomLeft: =nfRadiusCard
+                                    RadiusBottomRight: =nfRadiusCard
+                                    RadiusTopLeft: =nfRadiusCard
+                                    RadiusTopRight: =nfRadiusCard
+                                  Children:
+                                    - txtDtkNotesCardTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =18
+                                          Text: ="Work notes"
+                                          Wrap: =false
+                                    - txtDtkNotesCardSub:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Internal notes, requester updates, escalations and vendor contacts for this ticket."
+                                          Wrap: =false
+                                    - galDtkNotes:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Work notes on this ticket, newest first"
+                                          FillPortions: =0
+                                          Height: =CountRows(colDeskNotes) * (118 + 6) + 6
+                                          Items: =colDeskNotes
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =6
+                                          TemplateSize: =118
+                                          Visible: =CountRows(colDeskNotes) > 0
+                                        Children:
+                                          - conDtkNoteRow:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                BorderColor: =nfColorBorder
+                                                BorderThickness: =1
+                                                DropShadow: =DropShadow.None
+                                                Fill: =nfColorSurface
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =4
+                                                PaddingBottom: =12
+                                                PaddingLeft: =12
+                                                PaddingRight: =12
+                                                PaddingTop: =12
+                                                RadiusBottomLeft: =nfRadiusInner
+                                                RadiusBottomRight: =nfRadiusInner
+                                                RadiusTopLeft: =nfRadiusInner
+                                                RadiusTopRight: =nfRadiusInner
+                                                Width: =galDtkNotes.TemplateWidth
+                                              Children:
+                                                - conDtkNoteTop:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =0
+                                                      Height: =26
+                                                      LayoutAlignItems: =LayoutAlignItems.Center
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =8
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                    Children:
+                                                      - txtDtkNoteSubject:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Color: =nfColorText
+                                                            FillPortions: =1
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =22
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingRight: =0
+                                                            PaddingTop: =0
+                                                            Size: =14
+                                                            Text: =ThisItem.Subject
+                                                            Wrap: =false
+                                                      - bdgDtkNoteType:
+                                                          Control: ModernBadge
+                                                          Properties:
+                                                            AccessibleLabel: =Text(ThisItem.'Note Type')
+                                                            Align: =Align.Center
+                                                            AlignInContainer: =AlignInContainer.Center
+                                                            Appearance: =BadgeAppearance.Filled
+                                                            Color: =nfColorInfoFg
+                                                            Content: =Text(ThisItem.'Note Type')
+                                                            Fill: =nfColorInfoBg
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =24
+                                                            PaddingLeft: =8
+                                                            PaddingRight: =8
+                                                            Width: =136
+                                                - txtDtkNoteMeta:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =nfColorMuted
+                                                      Height: =18
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =12
+                                                      Text: =Text(ThisItem.'Created On', "d mmm yyyy, h:mm AM/PM") & If(IsBlank(ThisItem.'Time Spent (Minutes)'), "", " · " & ThisItem.'Time Spent (Minutes)' & " min")
+                                                      Wrap: =false
+                                                - txtDtkNoteBody:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =nfColorText
+                                                      Height: =42
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =13
+                                                      Text: =ThisItem.Body
+                                                      Wrap: =true
+                                    - txtDtkNotesEmpty:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorMuted
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="No notes yet."
+                                          Visible: =CountRows(colDeskNotes) = 0
+                                          Wrap: =false
+                                    - txtDtkAddNoteLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfColorText
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =24
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =16
+                                          Text: ="Add a note"
+                                          Wrap: =false
+                                    - inpDtkNoteSubject:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Note subject"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =44
+                                          MaxLength: =100
+                                          Placeholder: ="Subject"
+                                          TriggerOutput: =TriggerOutput.Delayed
+                                          ValidationState: =If(locNoteAttempted && IsBlank(Trim(Self.Text)), ValidationState.Error, ValidationState.None)
+                                    - galDtkNoteType:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Note type choices"
+                                          FillPortions: =0
+                                          Height: =RoundUp(CountRows(Choices('Ticket Notes'.'Note Type')) / Max(1, Min(4, RoundDown((galDtkNoteType.Width - 4) / 170, 0))), 0) * 44 + 4
+                                          Items: =Choices('Ticket Notes'.'Note Type')
+                                          ShowScrollbar: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =4
+                                          TemplateSize: =40
+                                          WrapCount: =Max(1, Min(4, RoundDown((Self.Width - 4) / 170, 0)))
+                                        Children:
+                                          - conDtkNoteType:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                Width: =galDtkNoteType.TemplateWidth
+                                              Children:
+                                                - btnDtkNoteType:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: =Text(ThisItem.Value) & If(ThisItem.Value = locNoteType, ", selected", "")
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =If(ThisItem.Value = locNoteType, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                                      BasePaletteColor: =nfColorSky
+                                                      Color: =If(ThisItem.Value = locNoteType, RGBA(255, 255, 255, 1), nfColorSky)
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =40
+                                                      OnSelect: |-
+                                                        =UpdateContext({locNoteType: ThisItem.Value})
+                                                      Text: =Text(ThisItem.Value)
+                                                      Width: =Parent.Width
+                                    - inpDtkNoteMinutes:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Time spent in minutes"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =44
+                                          Placeholder: ="Minutes spent (optional)"
+                                          TriggerOutput: =TriggerOutput.Delayed
+                                    - inpDtkNoteBody:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Note text"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Height: =90
+                                          Placeholder: ="What happened?"
+                                          TriggerOutput: =TriggerOutput.Delayed
+                                          Type: =TextInputType.Multiline
+                                    - conDtkNoteActions:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =40
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =8
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - btnDtkAddNote:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Add this note to the ticket"
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Primary
+                                                BasePaletteColor: =nfColorSky
+                                                Color: =RGBA(255, 255, 255, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =40
+                                                Icon: ="Add"
+                                                OnSelect: |-
+                                                  =UpdateContext({locNoteAttempted: true});
+                                                  If(IsBlank(Trim(inpDtkNoteSubject.Text)) || IsBlank(locNoteType),
+                                                    Notify("Add a subject and choose a note type.", NotificationType.Error),
+                                                    With({n: IfError(Patch('Ticket Notes', Defaults('Ticket Notes'), {
+                                                        Subject: Trim(inpDtkNoteSubject.Text), Body: inpDtkNoteBody.Text, 'Note Type': locNoteType,
+                                                        'Time Spent (Minutes)': If(IsBlank(Trim(inpDtkNoteMinutes.Text)), Blank(), Value(inpDtkNoteMinutes.Text)),
+                                                        Ticket: LookUp('IT Tickets', 'IT Ticket' = gblDeskTicket.'IT Ticket')}),
+                                                        Notify("The note wasn't added: " & FirstError.Message, NotificationType.Error); Blank())},
+                                                      If(!IsBlank(n),
+                                                        ClearCollect(colDeskNotes, Sort(Filter('Ticket Notes', Ticket.'IT Ticket' = gblDeskTicket.'IT Ticket'), 'Created On', SortOrder.Descending));
+                                                        Reset(inpDtkNoteSubject); Reset(inpDtkNoteBody); Reset(inpDtkNoteMinutes);
+                                                        UpdateContext({locNoteType: Blank(), locNoteAttempted: false});
+                                                        Notify("Note added.", NotificationType.Success))))
+                                                Text: ="Add note"
+                                                Width: =132
+                  - txtDtkNoAccess:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorMuted
+                        Height: =48
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: ="This page is for service desk staff only."
+                        Visible: =!nfIsDeskStaff
+                        Width: =Min(600, App.Width - 32)
+                        Wrap: =true
+            - conDtkFooter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfColorNavy
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(App.Width >= 960, 40, 16)
+                  PaddingRight: =If(App.Width >= 960, 40, 16)
+                Children:
+                  - txtDtkCopyright:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
+                        FillPortions: =1
+                        Height: =20
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: ="© " & Year(Today()) & " IT Department · Internal use only"
+                        Wrap: =false
+                  - txtDtkFooterContact:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Align: =Align.Right
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfColorFooterText
+                        Height: =20
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: |-
+                          =If(IsBlank(nfPrimaryContact), "",
+                            "Service desk: " & nfPrimaryContact.'Channel Name' & " · " & nfPrimaryContact.'Support Hours')
+                        Visible: =App.Width >= 760 && !IsBlank(nfPrimaryContact)
+                        Width: =380
+                        Wrap: =false
