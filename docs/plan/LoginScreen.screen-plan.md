@@ -24,7 +24,7 @@ Shared contracts: `/home/user/it-dept-app/canvas-app-shared.md` (Named State, Sh
 
 ## Changes
 
-1. Replace credential entry with an identity block "Signed in as" photo/name/email (S1-ID-*). Example: shows the user's photo, "Soumya …", "Soumyaoffice@0p1k4.onmicrosoft.com".
+1. Replace credential entry with an identity block "Signed in as" photo/name/email (S1-ID-*). Example: shows the user's photo, "Soumya …", "admin@contoso.onmicrosoft.com".
 2. Repurpose `btnS1SignIn` as "Continue to portal" implementing the shared sign-in routine exactly (shared plan "Shared sign-in routine"), with Screen1 routing tail: Granted -> `Navigate(HomeScreen, ScreenTransition.Fade)`, Denied -> `Navigate(AccessDeniedScreen, ScreenTransition.Fade)`. Clear the local error at attempt start; disable the button and show "Checking access…" while busy; on lookup/log error show the error text and stay.
 3. `txtS1LoginSub` text -> `"You're signed in with your Microsoft work account. Continue to verify your access to the IT portal."` (height may need 2–3 lines; budget it).
 4. `txtS1HelpNote` text -> bound to `nfPrimaryContact`: `"Need access? Contact " & nfPrimaryContact.'Channel Name'` plus `" · " & Phone` only when Phone is non-blank; when `nfPrimaryContact` is blank: `"Need access? Contact the IT Service Desk."`.
