@@ -120,7 +120,7 @@ table Date
 		mode: import
 		source = ```
 				VAR _first = DATE(YEAR(MINX(Tickets, Tickets[Created Date])), 1, 1)
-				VAR _last  = DATE(YEAR(TODAY()) + 1, 12, 31)
+				VAR _last  = DATE(YEAR(TODAY()), 12, 31)
 				RETURN
 				ADDCOLUMNS(
 				    CALENDAR(COALESCE(_first, DATE(YEAR(TODAY()), 1, 1)), _last),

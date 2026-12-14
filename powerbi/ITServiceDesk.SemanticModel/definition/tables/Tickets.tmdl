@@ -96,6 +96,16 @@ table Tickets
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Recorded Resolved On'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 0ff33f1c-67ce-5f10-821a-3159e88cf3cf
+		summarizeBy: none
+		sourceColumn: Recorded Resolved On
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Created Date' = DATEVALUE(Tickets[Created On])
 		dataType: dateTime
 		isHidden
@@ -122,7 +132,7 @@ table Tickets
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Resolved On' = IF(Tickets[Is Done], Tickets[Last Updated On])
+	column 'Resolved On' = IF(Tickets[Is Done], COALESCE(Tickets[Recorded Resolved On], Tickets[Last Updated On]))
 		dataType: dateTime
 		formatString: dd mmm yyyy hh:nn
 		lineageTag: fb7bff10-e766-56d0-9336-7c62d6791879
@@ -130,7 +140,7 @@ table Tickets
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Resolved Date' = IF(Tickets[Is Done], DATEVALUE(Tickets[Last Updated On]))
+	column 'Resolved Date' = IF(Tickets[Is Done], DATEVALUE(Tickets[Resolved On]))
 		dataType: dateTime
 		isHidden
 		formatString: dd mmm yyyy
@@ -201,10 +211,10 @@ table Tickets
 				let
 				    Source = CommonDataService.Database(DataverseUrl),
 				    Data = Source{[Schema = "dbo", Item = "itd_ticket"]}[Data],
-				    Kept = Table.SelectColumns(Data, {"itd_ticketid", "itd_ticketnumber", "itd_name", "itd_priority", "itd_ticketstatus", "itd_category", "itd_requestername", "owneridname", "createdon", "modifiedon", "itd_sladueon"}, MissingField.UseNull),
-				    Renamed = Table.RenameColumns(Kept, {{"itd_ticketid", "Ticket Id"}, {"itd_ticketnumber", "Ticket Number"}, {"itd_name", "Title"}, {"itd_priority", "Priority Key"}, {"itd_ticketstatus", "Status Key"}, {"itd_category", "Category Key"}, {"itd_requestername", "Requester"}, {"owneridname", "Owner"}, {"createdon", "Created On"}, {"modifiedon", "Last Updated On"}, {"itd_sladueon", "SLA Due On"}}),
-				    Typed = Table.TransformColumnTypes(Renamed, {{"Ticket Id", type text}, {"Priority Key", Int64.Type}, {"Status Key", Int64.Type}, {"Category Key", Int64.Type}, {"Created On", type datetime}, {"Last Updated On", type datetime}, {"SLA Due On", type datetime}}),
-				    ToIST = Table.TransformColumns(Typed, {{"Created On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}, {"Last Updated On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}, {"SLA Due On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}})
+				    Kept = Table.SelectColumns(Data, {"itd_ticketid", "itd_ticketnumber", "itd_name", "itd_priority", "itd_ticketstatus", "itd_category", "itd_requestername", "owneridname", "createdon", "modifiedon", "itd_sladueon", "itd_resolvedon"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Kept, {{"itd_ticketid", "Ticket Id"}, {"itd_ticketnumber", "Ticket Number"}, {"itd_name", "Title"}, {"itd_priority", "Priority Key"}, {"itd_ticketstatus", "Status Key"}, {"itd_category", "Category Key"}, {"itd_requestername", "Requester"}, {"owneridname", "Owner"}, {"createdon", "Created On"}, {"modifiedon", "Last Updated On"}, {"itd_sladueon", "SLA Due On"}, {"itd_resolvedon", "Recorded Resolved On"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Ticket Id", type text}, {"Priority Key", Int64.Type}, {"Status Key", Int64.Type}, {"Category Key", Int64.Type}, {"Created On", type datetime}, {"Last Updated On", type datetime}, {"SLA Due On", type datetime}, {"Recorded Resolved On", type datetime}}),
+				    ToIST = Table.TransformColumns(Typed, {{"Created On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}, {"Last Updated On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}, {"SLA Due On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}, {"Recorded Resolved On", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(_, 0), 5, 30)), type datetime}})
 				in
 				    ToIST
 

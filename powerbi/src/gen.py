@@ -94,7 +94,7 @@ table("Category", [
 
 DATE_DAX = """
 VAR _first = DATE(YEAR(MINX(Tickets, Tickets[Created Date])), 1, 1)
-VAR _last  = DATE(YEAR(TODAY()) + 1, 12, 31)
+VAR _last  = DATE(YEAR(TODAY()), 12, 31)
 RETURN
 ADDCOLUMNS(
     CALENDAR(COALESCE(_first, DATE(YEAR(TODAY()), 1, 1)), _last),
@@ -140,11 +140,12 @@ table("Tickets", [
     col("Created On", "dateTime", "Created On", fmt="dd mmm yyyy hh:nn"),
     col("Last Updated On", "dateTime", "Last Updated On", fmt="dd mmm yyyy hh:nn"),
     col("SLA Due On", "dateTime", "SLA Due On", fmt="dd mmm yyyy hh:nn"),
+    col("Recorded Resolved On", "dateTime", "Recorded Resolved On", fmt="dd mmm yyyy hh:nn", hidden=True),
     col("Created Date", "dateTime", expr="DATEVALUE(Tickets[Created On])", fmt="dd mmm yyyy", hidden=True),
     col("SLA Due Date", "dateTime", expr="IF(NOT ISBLANK(Tickets[SLA Due On]), DATEVALUE(Tickets[SLA Due On]))", fmt="dd mmm yyyy", hidden=True),
     col("Is Done", "boolean", expr='RELATED(\'Status\'[Stage]) = "Done"', folder="Flags"),
-    col("Resolved On", "dateTime", expr="IF(Tickets[Is Done], Tickets[Last Updated On])", fmt="dd mmm yyyy hh:nn"),
-    col("Resolved Date", "dateTime", expr="IF(Tickets[Is Done], DATEVALUE(Tickets[Last Updated On]))", fmt="dd mmm yyyy", hidden=True),
+    col("Resolved On", "dateTime", expr="IF(Tickets[Is Done], COALESCE(Tickets[Recorded Resolved On], Tickets[Last Updated On]))", fmt="dd mmm yyyy hh:nn"),
+    col("Resolved Date", "dateTime", expr="IF(Tickets[Is Done], DATEVALUE(Tickets[Resolved On]))", fmt="dd mmm yyyy", hidden=True),
     col("Resolution Hours", "double", expr="IF(Tickets[Is Done], DATEDIFF(Tickets[Created On], Tickets[Resolved On], MINUTE) / 60.0)", fmt="#,0.0", summ="none"),
     col("Age Hours", "double", expr="DATEDIFF(Tickets[Created On], IF(Tickets[Is Done], Tickets[Resolved On], NOW()), MINUTE) / 60.0", fmt="#,0.0", summ="none"),
     col("Met SLA", "boolean", expr="""
@@ -161,11 +162,11 @@ table("Tickets", [
     col("Age Band Sort", "int64", expr="""
             SWITCH(TRUE(), Tickets[Age Hours] < 4, 1, Tickets[Age Hours] < 24, 2, Tickets[Age Hours] < 72, 3, Tickets[Age Hours] < 168, 4, 5)""", hidden=True),
 ], ("m", dv_m("itd_ticket",
-    ["itd_ticketid", "itd_ticketnumber", "itd_name", "itd_priority", "itd_ticketstatus", "itd_category", "itd_requestername", "owneridname", "createdon", "modifiedon", "itd_sladueon"],
+    ["itd_ticketid", "itd_ticketnumber", "itd_name", "itd_priority", "itd_ticketstatus", "itd_category", "itd_requestername", "owneridname", "createdon", "modifiedon", "itd_sladueon", "itd_resolvedon"],
     [("itd_ticketid", "Ticket Id"), ("itd_ticketnumber", "Ticket Number"), ("itd_name", "Title"), ("itd_priority", "Priority Key"), ("itd_ticketstatus", "Status Key"),
-     ("itd_category", "Category Key"), ("itd_requestername", "Requester"), ("owneridname", "Owner"), ("createdon", "Created On"), ("modifiedon", "Last Updated On"), ("itd_sladueon", "SLA Due On")],
+     ("itd_category", "Category Key"), ("itd_requestername", "Requester"), ("owneridname", "Owner"), ("createdon", "Created On"), ("modifiedon", "Last Updated On"), ("itd_sladueon", "SLA Due On"), ("itd_resolvedon", "Recorded Resolved On")],
     [("Ticket Id", "type text"), ("Priority Key", "Int64.Type"), ("Status Key", "Int64.Type"), ("Category Key", "Int64.Type"),
-     ("Created On", "type datetime"), ("Last Updated On", "type datetime"), ("SLA Due On", "type datetime")])))
+     ("Created On", "type datetime"), ("Last Updated On", "type datetime"), ("SLA Due On", "type datetime"), ("Recorded Resolved On", "type datetime")])))
 
 table("Services", [
     col("Service", "string", "Service"),
